@@ -1,0 +1,63 @@
+# Research data
+/data/
+/1_Satellite_data_acquisition/data/
+/2_Satellite_data_preparation/data/
+
+# Exclude all data directories in current and future modules
+**/data/
+
+# Backups
+backup_*/
+**/backup_*/
+
+# Trained models and checkpoints
+**/models/
+**/checkpoints/
+*.keras
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.joblib
+
+# Large datasets
+*.parquet
+*.npz
+*.npy
+*.pkl
+*.pickle
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+.env
+.env.*
+
+# Credentials
+credentials.json
+service-account*.json
+*.pem
+*.key
+
+# Compressed files
+*.zip
+*.tar
+*.gz
+*.7z
+
+# Optuna databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+.DS_Store
+Thumbs.db
