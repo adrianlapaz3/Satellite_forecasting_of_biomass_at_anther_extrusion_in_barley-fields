@@ -61,3 +61,38 @@ service-account*.json
 # Temporary files
 .DS_Store
 Thumbs.db
+
+# Vast.ai local configuration and temporary files
+3_vast_config.local.sh
+.vast/
+.vast_control/
+.vast_downloads/
+.vast_notebook_backup/
+
+# Notebook recovery
+.recovered_module3/
+
+# Backup and temporary files
+*.bak
+*.log
+*:Zone.Identifier
+
+# Vast.ai infrastructure
+/3_vast_*
+/README_VAST.md
+.vast*/
+.recovered_module3/
+
+# Temporary training test
+/3_NDVI_Seq2Seq_modelling/3_entrenarPrueba.py
+
+# Backups and temporary files
+*.bak
+*.log
+*:Zone.Identifier
+
+# Additional compressed files
+*.rar
+*.xz
+*.bz2
+*.zst
