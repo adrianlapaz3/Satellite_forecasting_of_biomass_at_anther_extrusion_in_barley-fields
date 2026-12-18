@@ -250,3 +250,62 @@ def exportPartitions(outputDirectory, partitions, groups, edges, overlaps, avail
                 os.replace(path, output / path.name)
         os.replace(stage / manifestPath.name, manifestPath)
     return manifest
+
+
+TEMPORAL_POLICY = "temporalHoldout2026"
+TEMPORAL_SEASONS = {"train": [2019, 2020, 2021, 2022, 2023],
+                    "validation": [2026], "test": [2024, 2025]}
+
+
+def validateTemporalPartitions(partitions, seasonRoles=TEMPORAL_SEASONS):
+    """Require entire seasons, unique fields and exactly the prescribed roles."""
+    if set(seasonRoles) != {"train", "validation", "test"}:
+        raise ValueError("Expected train, validation and test roles.")
+    allYears = [year for years in seasonRoles.values() for year in years]
+    if any(not years for years in seasonRoles.values()) or len(allYears) != len(set(allYears)):
+        raise ValueError("Season roles must be nonempty and disjoint.")
+    if partitions.fieldId.isna().any() or partitions.fieldId.duplicated().any():
+        raise ValueError("Missing or duplicate field IDs.")
+    if set(partitions.partition) != set(seasonRoles) or partitions.growingSeason.isna().any():
+        raise ValueError("Missing or unexpected partition/season.")
+    for role, years in seasonRoles.items():
+        actual = set(partitions.loc[partitions.partition.eq(role), "growingSeason"])
+        if actual != set(years):
+            raise ValueError(f"{role}: expected {years}, got {sorted(actual)}.")
+    if "spatialGroupId" in partitions:
+        if partitions.loc[partitions.partition.ne("test"), "spatialGroupId"].isna().any():
+            raise ValueError("Missing development spatial diagnostic group.")
+        if partitions.loc[partitions.partition.eq("test"), "spatialGroupId"].notna().any():
+            raise ValueError("Test geometries must not influence development grouping.")
+
+
+def createTemporalFieldPartitions(fields, minimumOverlapFraction=.50, minimumOverlapArea=1.,
+                                  equalAreaCrs="EPSG:6933"):
+    """Fixed temporal allocation; spatial overlap is diagnostic, never an allocation rule."""
+    if fields.fieldId.isna().any() or fields.fieldId.duplicated().any():
+        raise ValueError("Missing or duplicate field IDs.")
+    roles = {year: role for role, years in TEMPORAL_SEASONS.items() for year in years}
+    if not set(roles).issubset(set(fields.growingSeason)):
+        raise ValueError("Missing requested seasons.")
+    projected = projectFieldGeometries(fields[fields.growingSeason.isin(roles)], equalAreaCrs)
+    train = projected[projected.growingSeason.isin(TEMPORAL_SEASONS["train"])].copy()
+    validation = projected[projected.growingSeason.isin(TEMPORAL_SEASONS["validation"])].copy()
+    held = projected[projected.growingSeason.isin(TEMPORAL_SEASONS["test"])].copy()
+    dev = projected[projected.growingSeason.isin(TEMPORAL_SEASONS["train"] + TEMPORAL_SEASONS["validation"])].copy()
+    groups, edges = buildSpatialGroups(dev, minimumOverlapFraction, minimumOverlapArea)
+    base = pd.DataFrame(projected.drop(columns=["geometry", "polygonGeoJson"], errors="ignore"))
+    base["fieldAreaHectares"] = projected.geometry.area.to_numpy() / 10000
+    base["sowingMonth"] = pd.to_datetime(base.sowingDate).dt.month
+    partitions = base.merge(groups, on="fieldId", how="left", validate="one_to_one")
+    partitions["partition"] = partitions.growingSeason.map(roles)
+    partitions["spatialGroupSize"] = partitions.spatialGroupSize.astype("Int64")
+    partitions = partitions.sort_values(["growingSeason", "fieldId"]).reset_index(drop=True)
+    validateTemporalPartitions(partitions)
+    overlaps = []
+    for reference, query, label in [
+        (dev, held, "developmentToTest"), (train, held, "trainToTest"),
+        (train, validation, "trainToValidation"), (validation, held, "validationToTest")]:
+        overlap = calculateSpatialOverlap(reference, query, minimumOverlapArea, minimumOverlapFraction)
+        overlap.insert(0, "comparison", label)
+        overlaps.append(overlap)
+    return partitions, groups, edges, pd.concat(overlaps, ignore_index=True)

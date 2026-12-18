@@ -74,6 +74,14 @@ def exportForecastingDataset(sources, fields, weather, static, normalization, po
                         auxiliaryStorage='one weather matrix and static vector per field; expand at batch construction',
                         numberOfForecastPixels=int(index.numberForecastPixels.sum()),
                         numberOfSupervisedPixels=int(index.numberSupervisedPixels.sum()))
+        configuration = sources['partitionManifest']['configuration']
+        if configuration.get('partitionPolicy') == 'temporalHoldout2026':
+            from .dataSplitting import TEMPORAL_SEASONS, validateTemporalPartitions
+            validateTemporalPartitions(index)
+            supervised = index.loc[index.numberSupervisedPixels.gt(0)]
+            validateTemporalPartitions(supervised)
+            manifest.update(partitionPolicy=configuration['partitionPolicy'],
+                            partitionSeasons={p: configuration[p+'Seasons'] for p in TEMPORAL_SEASONS})
         (stage/'forecastingDatasetConfiguration.json').write_text(json.dumps(manifest,indent=2,allow_nan=False),encoding='utf-8')
         require(fingerprintSourceFiles(sources['sourcePaths']) == sourceFileSha256,
                 'Upstream manifest or table changed during export.')

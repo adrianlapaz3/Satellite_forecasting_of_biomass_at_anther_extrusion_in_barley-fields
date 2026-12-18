@@ -93,7 +93,7 @@ def loadForecastingSources(partitionDirectory, reconstructionDirectory, auxiliar
             'Unexpected encoder/decoder schema.')
     require(auxManifest['stage'] == 'preliminary' and auxManifest['finalModelInputs'] is False,
             'Expected preliminary auxiliary export with raw predictors.')
-    require(set(ndviManifest['fitSeasons']) == set(partitionManifest['configuration']['developmentSeasons']),
+    require(set(ndviManifest['fitSeasons']) == set(partitionManifest['configuration'].get('trainSeasons', partitionManifest['configuration']['developmentSeasons'])),
             'Unexpected NDVI fitting seasons.')
     summary = verifyFieldMetadata(pd.read_csv(ndviRoot / 'reconstructionSummary.csv', dtype={'fieldId': str}),
                                   partitions, 'NDVI summary', complete=True, unique=True)

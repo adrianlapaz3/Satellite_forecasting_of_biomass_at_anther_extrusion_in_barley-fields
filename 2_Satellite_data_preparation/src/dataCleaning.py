@@ -35,6 +35,12 @@ def loadFieldPartitions(partitionDirectory):
     actual = partitions.partition.replace({'train': 'development', 'validation': 'development'})
     if not np.array_equal(expected, actual) or set(partitions.growingSeason) != developmentSeasons | testSeasons:
         raise ValueError('Invalid temporal partition membership.')
+    if configuration.get('partitionPolicy') == 'temporalHoldout2026':
+        from .dataSplitting import TEMPORAL_SEASONS, validateTemporalPartitions
+        declared = {role: configuration[role + 'Seasons'] for role in TEMPORAL_SEASONS}
+        if declared != TEMPORAL_SEASONS:
+            raise ValueError('Unexpected temporal protocol.')
+        validateTemporalPartitions(partitions)
     partitions['fieldId'] = partitions.fieldId.astype(str)
     if partitions.fieldId.duplicated().any() or not partitions.fieldId.map(lambda x: bool(x) and x == x.strip() and x not in ('.', '..') and '/' not in x and '\\' not in x).all():
         raise ValueError('Invalid field identifiers.')

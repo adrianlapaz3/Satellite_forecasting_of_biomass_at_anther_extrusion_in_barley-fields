@@ -24,15 +24,8 @@ def allocateGpuGroups(experiments, gpuIds):
 
 
 def executeNotebook(path):
-    # The same code cells run in Jupyter or here, without maintaining duplicate pipelines.
-    notebook = json.loads(Path(path).read_text(encoding='utf-8'))
-    namespace = {'__name__': '__main__'}
-    for index, cell in enumerate(notebook['cells']):
-        if cell['cell_type'] == 'code':
-            source = ''.join(cell['source'])
-            if source.strip():
-                print(f'\n--- Notebook cell {index} ---', flush=True)
-                exec(compile(source, f'{path}:cell{index}', 'exec'), namespace)
+    from executeNotebook import executeNotebook as executeWithJournal
+    executeWithJournal(path)
 
 
 def runWave(root, stage, wave, logDirectory, threads, launcherLock):
@@ -128,6 +121,7 @@ def main():
             for wave in waves: print(stage, wave)
         return
     logDirectory = root/MODULE/'.executionLogs'/time.strftime('%Y%m%d-%H%M%S')
+    os.environ.setdefault('ARTICLE_NOTEBOOK_RESULTS', str(root/'.notebook_runs'/logDirectory.name))
     with parallel.CoordinatorLock(root/MODULE/'.gpuLauncher') as launcherLock:
         logDirectory.mkdir(parents=True, exist_ok=False)
         for stage in stages:
