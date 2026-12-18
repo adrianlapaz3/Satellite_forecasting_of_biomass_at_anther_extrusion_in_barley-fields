@@ -12,7 +12,7 @@ from scipy.special import expit
 from .prepareData import sha256File
 from .hyperparameterOptimization import canonicalDigest, writeJson
 from .experimentEvaluation import auditTestDataset, writeForecasts, summarizeForecasts
-from .referenceModels import TRAIN_SEASONS, readCompletedReference
+from .referenceModels import TRAIN_SEASONS, VALIDATION_SEASONS, readCompletedReference
 
 MODEL_NAME = 'Parametric_curve'
 PENALTIES = (0.001, 0.01, 0.1)
@@ -33,7 +33,7 @@ def readDevelopment(directory, partition, encoderName):
     x,y,m,e = (np.load(folder/f'{name}.npy', mmap_mode='r', allow_pickle=False) for name in names)
     fields = pd.read_csv(folder/'fieldMetadata.csv', dtype={'fieldId':str})
     n = len(e)
-    if (set(fields.growingSeason) != set(TRAIN_SEASONS) or not fields.partition.eq(partition).all()
+    if (set(fields.growingSeason) != set(TRAIN_SEASONS if partition == "train" else VALIDATION_SEASONS) or not fields.partition.eq(partition).all()
         or x.shape != (n,9) or y.shape != (n,12) or m.shape != y.shape or e.shape != (n,)
         or m.dtype != np.bool_ or e.dtype != np.bool_
         or n != fields.numberForecastPixels.sum() or e.sum() != fields.numberSupervisedPixels.sum()):
@@ -171,7 +171,7 @@ def freezeParametricProtocol(directory, outputDirectory, profile, population, va
         trainProfile=profile.to_dict(orient='records'),validationCandidates=validation.to_dict(orient='records'),
         selectedAdaptation=selected,selectionMetric='pooled primary observed Validation RRMSE',
         objective='mean encoder squared error plus penalty times squared distance from population coefficients',
-        trainSeasons=list(TRAIN_SEASONS),trainPopulation='supervised Train screened observed values',
+        trainSeasons=list(TRAIN_SEASONS),validationSeasons=list(VALIDATION_SEASONS),trainPopulation='supervised Train screened observed values',
         trainFileSha256={name:sha256File(compact/'train'/name) for name in TRAIN_FILES},
         validationFileSha256={name:sha256File(compact/'validation'/name) for name in VALIDATION_FILES},
         compactConfigurationSha256=sha256File(compact/'datasetConfiguration.json'),

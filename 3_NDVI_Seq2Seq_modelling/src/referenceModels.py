@@ -12,7 +12,8 @@ from .hyperparameterOptimization import canonicalDigest, writeJson
 from .experimentEvaluation import auditTestDataset, writeForecasts, summarizeForecasts
 
 REFERENCE_MODELS = ('Persistence', 'Climatological_mean', 'Anchored_climatology')
-TRAIN_SEASONS = (2019, 2020, 2021, 2022, 2023, 2026)
+TRAIN_SEASONS = (2019, 2020, 2021, 2022, 2023)
+VALIDATION_SEASONS = (2026,)
 
 
 def fitClimatology(compactDirectory, batchSize=65536):

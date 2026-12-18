@@ -12,7 +12,7 @@ import pandas as pd
 from .prepareData import CompactDataset, DIMENSIONS, sha256File
 from .hyperparameterOptimization import canonicalDigest, writeJson, validateDevelopmentRows
 from .experimentEvaluation import auditTestDataset, summarizeForecasts
-from .referenceModels import TRAIN_SEASONS, readCompletedReference
+from .referenceModels import TRAIN_SEASONS, VALIDATION_SEASONS, readCompletedReference
 
 EXPERIMENTS = tuple(DIMENSIONS)
 CANDIDATES = ({'num_leaves':31}, {'num_leaves':63}, {'num_leaves':127})
@@ -46,7 +46,7 @@ def freezeDevelopment(compactDirectory, samplingDirectory, outputDirectory, sett
     cfg=json.loads((compact/'datasetConfiguration.json').read_text())
     protocol=dict(protocolVersion=1, experiments=list(EXPERIMENTS), settings=settings, software=software,
         featureNames={e:featureNames(e) for e in EXPERIMENTS}, decoderBins=cfg['decoderBins'],
-        trainSeasons=list(TRAIN_SEASONS), trainEncoder='jointDevelopment', trainTargets='targetReconstructed', validationEncoder='M3', validationReferences='primary',
+        trainSeasons=list(TRAIN_SEASONS), validationSeasons=list(VALIDATION_SEASONS), trainEncoder='jointDevelopment', trainTargets='targetReconstructed', validationEncoder='M3', validationReferences='primary',
         selectionMetric='pooled observed Validation RRMSE', compactConfigurationSha256=sha256File(compact/'datasetConfiguration.json'),
         samplingConfigurationSha256=sha256File(sampling/'samplingConfiguration.json'), indexSha256=sc['indexSha256'],
         developmentFileSha256={p:{n:sha256File(compact/p/n) for n in ['fieldMetadata.csv',*cfg['arrayFiles'][p]]} for p in ('train','validation')},
@@ -83,7 +83,7 @@ def buildMatrix(data, rows, experiment, batchSize=65536):
 
 
 def verifyFullRows(data, indices):
-    if set(data.fields.growingSeason)!=set(TRAIN_SEASONS) or not data.fields.partition.eq(data.partition).all(): raise ValueError('Unexpected development population.')
+    if set(data.fields.growingSeason)!=set(TRAIN_SEASONS if data.partition == "train" else VALIDATION_SEASONS) or not data.fields.partition.eq(data.partition).all(): raise ValueError('Unexpected development population.')
     full=validateDevelopmentRows(data,indices[data.partition,'full'])
     if not np.array_equal(full,np.flatnonzero(data.arrays['isSupervisedEligible'])): raise ValueError('Full supervised index mismatch.')
     validateDevelopmentRows(data,indices[data.partition,'optimization'])

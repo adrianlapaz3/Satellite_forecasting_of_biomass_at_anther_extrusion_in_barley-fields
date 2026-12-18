@@ -185,6 +185,12 @@ def constructCompactDataset(dataset, destination, showProgress=True, expectedDev
                       normalization='reuseUpstreamTrainFittedParameters', testReconstruction=False,
                       arrayFiles={p: sorted(f.name for f in (stage/p).glob('*.npy')) for p in PARTITIONS},
                       partitionCounts={p: int(pd.read_csv(stage/p/'fieldMetadata.csv').numberForecastPixels.sum()) for p in PARTITIONS})
+        if manifest.get('partitionPolicy') == TEMPORAL_POLICY:
+            if manifest.get('partitionSeasons') != TEMPORAL_SEASONS:
+                raise ValueError('Unexpected temporal protocol.')
+            config.update(partitionPolicy=TEMPORAL_POLICY, partitionSeasons=TEMPORAL_SEASONS)
+            for partition in PARTITIONS:
+                verifyTemporalFields(pd.read_csv(stage/partition/'fieldMetadata.csv'), partition)
         (stage / 'datasetConfiguration.json').write_text(json.dumps(config, indent=2), encoding='utf-8')
         if destination.exists():
             raise FileExistsError(destination)
@@ -250,3 +256,38 @@ def buildTeacherForcingInputs(encoder, reconstructedTargets):
         raise ValueError('Teacher forcing requires complete development targets.')
     decoder = np.concatenate((x[:,-1,0:1], y[:,:-1]), axis=1)
     return decoder[...,None], y[...,None]
+
+
+TEMPORAL_POLICY = "temporalHoldout2026"
+TEMPORAL_SEASONS = {"train": [2019, 2020, 2021, 2022, 2023],
+                    "validation": [2026], "test": [2024, 2025]}
+
+
+def verifyTemporalFields(fields, partition):
+    expected = TEMPORAL_SEASONS[partition]
+    if (fields.empty or fields.fieldId.isna().any() or fields.fieldId.duplicated().any()
+            or not fields.partition.eq(partition).all()
+            or set(fields.growingSeason) != set(expected)):
+        raise ValueError(f"{partition}: field metadata does not match {expected}.")
+    if 'numberSupervisedPixels' in fields and set(fields.loc[
+            fields.numberSupervisedPixels.gt(0), 'growingSeason']) != set(expected):
+        raise ValueError(f"{partition}: missing supervised season.")
+
+
+def verifyTemporalCompact(directory, partitions=("train", "validation")):
+    """Validate the declared policy and actual field-season membership (no Test arrays)."""
+    directory = Path(directory)
+    configuration = json.loads((directory/"datasetConfiguration.json").read_text())
+    if (configuration.get("partitionPolicy") != TEMPORAL_POLICY
+            or configuration.get("partitionSeasons") != TEMPORAL_SEASONS):
+        raise ValueError("Expected revised 2026 temporal holdout; regenerate the compact dataset.")
+    if not isinstance(configuration.get("assignmentSha256"), str) or len(configuration["assignmentSha256"]) != 64:
+        raise ValueError("Missing frozen assignment digest.")
+    seen = set()
+    for role in partitions:
+        fields = pd.read_csv(directory/role/"fieldMetadata.csv", dtype={"fieldId":str})
+        verifyTemporalFields(fields, role)
+        if seen.intersection(fields.fieldId):
+            raise ValueError("A field ID occurs in multiple partitions.")
+        seen.update(fields.fieldId)
+    return configuration

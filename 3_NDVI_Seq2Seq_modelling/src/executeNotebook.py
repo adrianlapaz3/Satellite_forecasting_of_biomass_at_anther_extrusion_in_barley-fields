@@ -139,7 +139,7 @@ def executeNotebook(path, archive=None, root=None):
     archive = Path(archive or os.environ.get("ARTICLE_NOTEBOOK_RESULTS") or
                    root / ".notebook_runs" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%f")).resolve()
     relative = path.relative_to(root)
-    if relative.parts[0] != MODULE:
+    if relative.parts[0] not in (MODULE, "2_Satellite_data_preparation"):
         raise ValueError("Notebook must belong to the module")
     destination = archive / relative
     if destination.exists():
@@ -174,7 +174,7 @@ def executeNotebook(path, archive=None, root=None):
             client.checkpoint()
             env = dict(os.environ, MPLBACKEND="module://matplotlib_inline.backend_inline",
                        ARTICLE_ROOT=str(root), PYTHONUNBUFFERED="1")
-            client.execute(cwd=str(root), env=env)
+            client.execute(cwd=str(path.parent if relative.parts[0] == "2_Satellite_data_preparation" else root), env=env)
             validate_completed(nbformat.v4.new_notebook(cells=nb.cells[1:]), path)
             client.state = "COMPLETE"
             client.active = None

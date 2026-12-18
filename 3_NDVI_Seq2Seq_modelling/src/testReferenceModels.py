@@ -20,7 +20,7 @@ def buildFixture(root):
     y = np.full((6,12),.7,np.float32); y[1,0]=np.nan; y[5,:]=np.nan
     for name, a in dict(encoderObserved=e,targetObserved=y,targetObservedMask=np.isfinite(y),isSupervisedEligible=np.isfinite(y).any(axis=1)).items():
         np.save(train/f'{name}.npy',a)
-    pd.DataFrame([dict(fieldId=f'f{i}',growingSeason=s,partition='train',numberForecastPixels=1,numberSupervisedPixels=int(i<5)) for i,s in enumerate(reference.TRAIN_SEASONS)]).to_csv(train/'fieldMetadata.csv',index=False)
+    pd.DataFrame([dict(fieldId=f'f{i}',growingSeason=s,partition='train',numberForecastPixels=1,numberSupervisedPixels=int(i<5)) for i,s in enumerate((*reference.TRAIN_SEASONS, reference.TRAIN_SEASONS[-1]))]).to_csv(train/'fieldMetadata.csv',index=False)
     test=root/'test'; test.mkdir()
     x=np.broadcast_to(np.array([.2,.3,.4,.5,.6],np.float32)[:,None],(5,9)).copy()
     y=np.full((5,12),np.nan,np.float32); y[[0,1,3,4],0]=[.3,.4,.5,.6]; y[0,1]=.4

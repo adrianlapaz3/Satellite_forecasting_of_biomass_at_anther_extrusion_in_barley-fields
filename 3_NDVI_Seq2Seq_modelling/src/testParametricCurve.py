@@ -27,7 +27,7 @@ def buildFixture(root):
         y=x[:,9:].copy(); y[0,3]=np.nan; y[-1,:]=np.nan
         arrays=dict(encoderObserved=observed,ndviEncoder=x[:,:9],targetObserved=y,targetObservedMask=np.isfinite(y),isSupervisedEligible=np.isfinite(y).any(axis=1))
         for name,a in arrays.items(): np.save(folder/f'{name}.npy',a)
-        pd.DataFrame([dict(fieldId=f'{partition}{i}',growingSeason=s,partition=partition,numberForecastPixels=3,numberSupervisedPixels=3-int(i==5)) for i,s in enumerate(parametric.TRAIN_SEASONS)]).to_csv(folder/'fieldMetadata.csv',index=False)
+        pd.DataFrame([dict(fieldId=f'{partition}{i}',growingSeason=s,partition=partition,numberForecastPixels=3,numberSupervisedPixels=3-int(i==5)) for i,s in enumerate((*parametric.TRAIN_SEASONS, parametric.TRAIN_SEASONS[-1]) if partition=="train" else parametric.VALIDATION_SEASONS*6)]).to_csv(folder/'fieldMetadata.csv',index=False)
     test=root/'test'; test.mkdir()
     x=np.tile(curve[:9],(5,1)).astype(np.float32); y=np.full((5,12),np.nan,np.float32); y[[0,1,3,4],0]=[.3,.4,.5,.6]; y[0,1]=.4
     u=y.copy(); u[2,1]=.5

@@ -18,7 +18,7 @@ def fixture(root):
     rng=np.random.default_rng(12); compact=root/'compact'; sampling=root/'sampling'; sampling.mkdir(); compact.mkdir()
     files={}; counts={}; indexHashes={}
     for partition in ('train','validation','test'):
-        folder=compact/partition; folder.mkdir(); seasons=b.TRAIN_SEASONS if partition!='test' else (2024,2025)
+        folder=compact/partition; folder.mkdir(); seasons=b.TRAIN_SEASONS if partition=='train' else (b.VALIDATION_SEASONS if partition=='validation' else (2024,2025))
         n=len(seasons)*20; field=np.repeat(np.arange(len(seasons)),20).astype(np.int32)
         x=rng.uniform(.15,.8,(n,9)).astype(np.float32); joint=x+.02
         target=np.clip(x[:,-1:]+np.arange(12)[None,:]*.01+rng.normal(0,.02,(n,12)),0,1).astype(np.float32)
