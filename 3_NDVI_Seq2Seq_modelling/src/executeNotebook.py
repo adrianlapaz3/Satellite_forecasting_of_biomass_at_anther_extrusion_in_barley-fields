@@ -19,8 +19,9 @@ from jupyter_client.kernelspec import KernelSpecManager
 MODULE = "3_NDVI_Seq2Seq_modelling"
 BOOTSTRAP = """# Infrastructure only: render the real figures for notebook and article files.
 from matplotlib_inline.backend_inline import set_matplotlib_formats, InlineBackend
-set_matplotlib_formats('png', 'pdf')
+InlineBackend.instance().figure_formats = {'png', 'pdf'}
 InlineBackend.instance().print_figure_kwargs = {'bbox_inches': 'tight', 'dpi': 300}
+set_matplotlib_formats('png', 'pdf')
 """
 
 
