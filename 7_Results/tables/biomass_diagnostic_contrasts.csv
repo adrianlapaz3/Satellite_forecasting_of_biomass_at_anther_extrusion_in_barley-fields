@@ -1,0 +1,136 @@
+comparisonGroup,season,n,nFields,bootstrapValid,bootstrapRequested,configurationA,configurationB,modelA,modelB,configurationIdA,configurationIdB,difference,lower95,upper95,outcome
+diagnostic,Both,119,80,2000,2000,E1,E2,E1,E2,E1|42|hybrid|observed,E2|42|hybrid|observed,-0.9756156824683088,-2.495415304774416,0.5550802434705375,Not resolved
+diagnostic,Both,119,80,2000,2000,E1,E3,E1,E3,E1|42|hybrid|observed,E3|42|hybrid|observed,-1.8838207526053767,-4.142063431935868,0.1211728547630737,Not resolved
+diagnostic,Both,119,80,2000,2000,E1,E4,E1,E4,E1|42|hybrid|observed,E4|42|hybrid|observed,-1.112953203920192,-2.812896965206602,0.5371159516292769,Not resolved
+diagnostic,Both,119,80,2000,2000,E1,NDVI_obs,E1,Observed_reconstructed,E1|42|hybrid|observed,Observed_reconstructed|-1|hybrid|observed,2.228660082891242,-0.962115905730609,5.239252693052035,Not resolved
+diagnostic,Both,119,80,2000,2000,E1,E1 + Rs_obs,E1,E1,E1|42|hybrid|observed,E1|42|observed|observed,0.7092605625039816,-0.221522607159198,1.591097612176238,Not resolved
+diagnostic,Both,119,80,2000,2000,E1,E2 + Rs_obs,E1,E2,E1|42|hybrid|observed,E2|42|observed|observed,0.1033067767895303,-1.4929494713780558,1.6690997547670587,Not resolved
+diagnostic,Both,119,80,2000,2000,E1,E3 + Rs_obs,E1,E3,E1|42|hybrid|observed,E3|42|observed|observed,-0.735126130584856,-3.0964016999427946,1.323238257758679,Not resolved
+diagnostic,Both,119,80,2000,2000,E1,E4 + Rs_obs,E1,E4,E1|42|hybrid|observed,E4|42|observed|observed,0.1335756791739157,-1.6944243739459697,1.8466138245676067,Not resolved
+diagnostic,Both,119,80,2000,2000,E1,NDVI_obs + Rs_obs,E1,Observed_reconstructed,E1|42|hybrid|observed,Observed_reconstructed|-1|observed|observed,1.9569517927727984,-1.285588177584925,5.080126420097255,Not resolved
+diagnostic,Both,119,80,2000,2000,E2,E3,E2,E3,E2|42|hybrid|observed,E3|42|hybrid|observed,-0.9082050701370684,-2.036163810945351,0.145040338037885,Not resolved
+diagnostic,Both,119,80,2000,2000,E2,E4,E2,E4,E2|42|hybrid|observed,E4|42|hybrid|observed,-0.137337521451883,-1.0979109625037489,0.8153563997608632,Not resolved
+diagnostic,Both,119,80,2000,2000,E2,NDVI_obs,E2,Observed_reconstructed,E2|42|hybrid|observed,Observed_reconstructed|-1|hybrid|observed,3.204275765359551,-0.008391602484656,6.391456932287408,Not resolved
+diagnostic,Both,119,80,2000,2000,E2,E1 + Rs_obs,E2,E1,E2|42|hybrid|observed,E1|42|observed|observed,1.6848762449722905,-0.4251778551903339,3.7667159227424234,Not resolved
+diagnostic,Both,119,80,2000,2000,E2,E2 + Rs_obs,E2,E2,E2|42|hybrid|observed,E2|42|observed|observed,1.0789224592578393,0.2157680361912424,1.862282835151152,E2 + Rs_obs lower
+diagnostic,Both,119,80,2000,2000,E2,E3 + Rs_obs,E2,E3,E2|42|hybrid|observed,E3|42|observed|observed,0.2404895518834529,-1.0904340615882748,1.6584742093663385,Not resolved
+diagnostic,Both,119,80,2000,2000,E2,E4 + Rs_obs,E2,E4,E2|42|hybrid|observed,E4|42|observed|observed,1.1091913616422246,-0.1693662631388426,2.3895606757891805,Not resolved
+diagnostic,Both,119,80,2000,2000,E2,NDVI_obs + Rs_obs,E2,Observed_reconstructed,E2|42|hybrid|observed,Observed_reconstructed|-1|observed|observed,2.9325674752411075,-0.528128972416397,6.52088488714401,Not resolved
+diagnostic,Both,119,80,2000,2000,E3,E4,E3,E4,E3|42|hybrid|observed,E4|42|hybrid|observed,0.7708675486851853,-0.4194844221895203,1.9190714724125053,Not resolved
+diagnostic,Both,119,80,2000,2000,E3,NDVI_obs,E3,Observed_reconstructed,E3|42|hybrid|observed,Observed_reconstructed|-1|hybrid|observed,4.112480835496619,0.7598318855934952,7.647324533370666,NDVI_obs lower
+diagnostic,Both,119,80,2000,2000,E3,E1 + Rs_obs,E3,E1,E3|42|hybrid|observed,E1|42|observed|observed,2.593081315109359,0.1355659960733911,5.256611867524128,E1 + Rs_obs lower
+diagnostic,Both,119,80,2000,2000,E3,E2 + Rs_obs,E3,E2,E3|42|hybrid|observed,E2|42|observed|observed,1.987127529394908,0.6178423645060591,3.340321423794661,E2 + Rs_obs lower
+diagnostic,Both,119,80,2000,2000,E3,E3 + Rs_obs,E3,E3,E3|42|hybrid|observed,E3|42|observed|observed,1.1486946220205212,0.2999951036754921,1.9074327300756009,E3 + Rs_obs lower
+diagnostic,Both,119,80,2000,2000,E3,E4 + Rs_obs,E3,E4,E3|42|hybrid|observed,E4|42|observed|observed,2.017396431779293,0.6315203429927708,3.399981926295408,E4 + Rs_obs lower
+diagnostic,Both,119,80,2000,2000,E3,NDVI_obs + Rs_obs,E3,Observed_reconstructed,E3|42|hybrid|observed,Observed_reconstructed|-1|observed|observed,3.840772545378176,0.1866446356600781,7.65636027177589,NDVI_obs + Rs_obs lower
+diagnostic,Both,119,80,2000,2000,E4,NDVI_obs,E4,Observed_reconstructed,E4|42|hybrid|observed,Observed_reconstructed|-1|hybrid|observed,3.341613286811434,0.0580168352808124,6.707757698665445,NDVI_obs lower
+diagnostic,Both,119,80,2000,2000,E4,E1 + Rs_obs,E4,E1,E4|42|hybrid|observed,E1|42|observed|observed,1.822213766424173,-0.2823676076423148,4.048706643211887,Not resolved
+diagnostic,Both,119,80,2000,2000,E4,E2 + Rs_obs,E4,E2,E4|42|hybrid|observed,E2|42|observed|observed,1.2162599807097223,0.0007648450581641,2.4039336445866613,E2 + Rs_obs lower
+diagnostic,Both,119,80,2000,2000,E4,E3 + Rs_obs,E4,E3,E4|42|hybrid|observed,E3|42|observed|observed,0.3778270733353359,-0.9770363250512084,1.8501891978947296,Not resolved
+diagnostic,Both,119,80,2000,2000,E4,E4 + Rs_obs,E4,E4,E4|42|hybrid|observed,E4|42|observed|observed,1.2465288830941077,0.4239797339911734,2.000324458453303,E4 + Rs_obs lower
+diagnostic,Both,119,80,2000,2000,E4,NDVI_obs + Rs_obs,E4,Observed_reconstructed,E4|42|hybrid|observed,Observed_reconstructed|-1|observed|observed,3.0699049966929906,-0.4528337137896051,6.616401232822233,Not resolved
+diagnostic,Both,119,80,2000,2000,NDVI_obs,E1 + Rs_obs,Observed_reconstructed,E1,Observed_reconstructed|-1|hybrid|observed,E1|42|observed|observed,-1.5193995203872603,-4.422064919729123,1.6461139527185162,Not resolved
+diagnostic,Both,119,80,2000,2000,NDVI_obs,E2 + Rs_obs,Observed_reconstructed,E2,Observed_reconstructed|-1|hybrid|observed,E2|42|observed|observed,-2.125353306101712,-5.141196927942425,0.9382329674379905,Not resolved
+diagnostic,Both,119,80,2000,2000,NDVI_obs,E3 + Rs_obs,Observed_reconstructed,E3,Observed_reconstructed|-1|hybrid|observed,E3|42|observed|observed,-2.963786213476098,-6.418482272717582,0.1477593165957889,Not resolved
+diagnostic,Both,119,80,2000,2000,NDVI_obs,E4 + Rs_obs,Observed_reconstructed,E4,Observed_reconstructed|-1|hybrid|observed,E4|42|observed|observed,-2.095084403717326,-5.293318107480446,1.1028340849090197,Not resolved
+diagnostic,Both,119,80,2000,2000,NDVI_obs,NDVI_obs + Rs_obs,Observed_reconstructed,Observed_reconstructed,Observed_reconstructed|-1|hybrid|observed,Observed_reconstructed|-1|observed|observed,-0.2717082901184433,-1.1986711407269643,0.6733608202700977,Not resolved
+diagnostic,Both,119,80,2000,2000,E1 + Rs_obs,E2 + Rs_obs,E1,E2,E1|42|observed|observed,E2|42|observed|observed,-0.6059537857144512,-2.3432613655391057,1.1902108644506189,Not resolved
+diagnostic,Both,119,80,2000,2000,E1 + Rs_obs,E3 + Rs_obs,E1,E3,E1|42|observed|observed,E3|42|observed|observed,-1.4443866930888376,-3.9286309303209386,0.7750577941996716,Not resolved
+diagnostic,Both,119,80,2000,2000,E1 + Rs_obs,E4 + Rs_obs,E1,E4,E1|42|observed|observed,E4|42|observed|observed,-0.5756848833300658,-2.491129176694941,1.3240927193917047,Not resolved
+diagnostic,Both,119,80,2000,2000,E1 + Rs_obs,NDVI_obs + Rs_obs,E1,Observed_reconstructed,E1|42|observed|observed,Observed_reconstructed|-1|observed|observed,1.247691230268817,-1.814552476576692,4.274250440180326,Not resolved
+diagnostic,Both,119,80,2000,2000,E2 + Rs_obs,E3 + Rs_obs,E2,E3,E2|42|observed|observed,E3|42|observed|observed,-0.8384329073743864,-1.99966426771942,0.2704482636517759,Not resolved
+diagnostic,Both,119,80,2000,2000,E2 + Rs_obs,E4 + Rs_obs,E2,E4,E2|42|observed|observed,E4|42|observed|observed,0.0302689023843854,-0.9062073829457372,0.9772111211832956,Not resolved
+diagnostic,Both,119,80,2000,2000,E2 + Rs_obs,NDVI_obs + Rs_obs,E2,Observed_reconstructed,E2|42|observed|observed,Observed_reconstructed|-1|observed|observed,1.8536450159832685,-1.2306353825063807,4.965943701919434,Not resolved
+diagnostic,Both,119,80,2000,2000,E3 + Rs_obs,E4 + Rs_obs,E3,E4,E3|42|observed|observed,E4|42|observed|observed,0.8687018097587718,-0.3659985913722239,2.0117238653973355,Not resolved
+diagnostic,Both,119,80,2000,2000,E3 + Rs_obs,NDVI_obs + Rs_obs,E3,Observed_reconstructed,E3|42|observed|observed,Observed_reconstructed|-1|observed|observed,2.6920779233576546,-0.6192225630822235,6.215094111811874,Not resolved
+diagnostic,Both,119,80,2000,2000,E4 + Rs_obs,NDVI_obs + Rs_obs,E4,Observed_reconstructed,E4|42|observed|observed,Observed_reconstructed|-1|observed|observed,1.8233761135988829,-1.3271464345939303,5.022677704701605,Not resolved
+diagnostic,2024,64,34,2000,2000,E1,E2,E1,E2,E1|42|hybrid|observed,E2|42|hybrid|observed,0.8563505936718698,-1.0914430083338311,3.0662143986228365,Not resolved
+diagnostic,2024,64,34,2000,2000,E1,E3,E1,E3,E1|42|hybrid|observed,E3|42|hybrid|observed,0.2193835818711349,-2.096475670417713,2.358767287316057,Not resolved
+diagnostic,2024,64,34,2000,2000,E1,E4,E1,E4,E1|42|hybrid|observed,E4|42|hybrid|observed,0.304426395934847,-1.7797975609444192,2.224491289438729,Not resolved
+diagnostic,2024,64,34,2000,2000,E1,NDVI_obs,E1,Observed_reconstructed,E1|42|hybrid|observed,Observed_reconstructed|-1|hybrid|observed,0.7960734446313751,-4.723554238358386,5.8387425628601495,Not resolved
+diagnostic,2024,64,34,2000,2000,E1,E1 + Rs_obs,E1,E1,E1|42|hybrid|observed,E1|42|observed|observed,-0.2905099787373686,-1.3418820688226634,0.9085444283056492,Not resolved
+diagnostic,2024,64,34,2000,2000,E1,E2 + Rs_obs,E1,E2,E1|42|hybrid|observed,E2|42|observed|observed,1.3389502981243204,-0.7784372248453775,3.552063107181921,Not resolved
+diagnostic,2024,64,34,2000,2000,E1,E3 + Rs_obs,E1,E3,E1|42|hybrid|observed,E3|42|observed|observed,0.9330821707370625,-1.664167873470054,3.1475706731463235,Not resolved
+diagnostic,2024,64,34,2000,2000,E1,E4 + Rs_obs,E1,E4,E1|42|hybrid|observed,E4|42|observed|observed,1.4524822129069577,-0.7339679355835333,3.364947116534557,Not resolved
+diagnostic,2024,64,34,2000,2000,E1,NDVI_obs + Rs_obs,E1,Observed_reconstructed,E1|42|hybrid|observed,Observed_reconstructed|-1|observed|observed,1.3823765133742825,-3.767574517220877,6.392447401531049,Not resolved
+diagnostic,2024,64,34,2000,2000,E2,E3,E2,E3,E2|42|hybrid|observed,E3|42|hybrid|observed,-0.6369670118007349,-2.0193881219695946,0.6551601232961177,Not resolved
+diagnostic,2024,64,34,2000,2000,E2,E4,E2,E4,E2|42|hybrid|observed,E4|42|hybrid|observed,-0.5519241977370228,-2.0548902398429725,0.9398089172926084,Not resolved
+diagnostic,2024,64,34,2000,2000,E2,NDVI_obs,E2,Observed_reconstructed,E2|42|hybrid|observed,Observed_reconstructed|-1|hybrid|observed,-0.0602771490404947,-5.150800672083212,5.198413416968022,Not resolved
+diagnostic,2024,64,34,2000,2000,E2,E1 + Rs_obs,E2,E1,E2|42|hybrid|observed,E1|42|observed|observed,-1.1468605724092384,-4.218402177780102,1.714510912380342,Not resolved
+diagnostic,2024,64,34,2000,2000,E2,E2 + Rs_obs,E2,E2,E2|42|hybrid|observed,E2|42|observed|observed,0.4825997044524506,-0.5450691371375043,1.5024988568256463,Not resolved
+diagnostic,2024,64,34,2000,2000,E2,E3 + Rs_obs,E2,E3,E2|42|hybrid|observed,E3|42|observed|observed,0.0767315770651926,-1.7726766407227257,1.9031592433251583,Not resolved
+diagnostic,2024,64,34,2000,2000,E2,E4 + Rs_obs,E2,E4,E2|42|hybrid|observed,E4|42|observed|observed,0.5961316192350878,-0.9703348050945496,2.2336970806342182,Not resolved
+diagnostic,2024,64,34,2000,2000,E2,NDVI_obs + Rs_obs,E2,Observed_reconstructed,E2|42|hybrid|observed,Observed_reconstructed|-1|observed|observed,0.5260259197024126,-4.436748303855739,5.7364817368915055,Not resolved
+diagnostic,2024,64,34,2000,2000,E3,E4,E3,E4,E3|42|hybrid|observed,E4|42|hybrid|observed,0.085042814063712,-1.0264451665598022,1.2375861233743632,Not resolved
+diagnostic,2024,64,34,2000,2000,E3,NDVI_obs,E3,Observed_reconstructed,E3|42|hybrid|observed,Observed_reconstructed|-1|hybrid|observed,0.5766898627602401,-3.624499722419354,4.724674682269224,Not resolved
+diagnostic,2024,64,34,2000,2000,E3,E1 + Rs_obs,E3,E1,E3|42|hybrid|observed,E1|42|observed|observed,-0.5098935606085035,-3.243579752201787,2.418246746650321,Not resolved
+diagnostic,2024,64,34,2000,2000,E3,E2 + Rs_obs,E3,E2,E3|42|hybrid|observed,E2|42|observed|observed,1.1195667162531855,-0.3196114888099993,2.5807695634527428,Not resolved
+diagnostic,2024,64,34,2000,2000,E3,E3 + Rs_obs,E3,E3,E3|42|hybrid|observed,E3|42|observed|observed,0.7136985888659275,-0.3113347845092368,1.7730489922443675,Not resolved
+diagnostic,2024,64,34,2000,2000,E3,E4 + Rs_obs,E3,E4,E3|42|hybrid|observed,E4|42|observed|observed,1.2330986310358227,0.1490388092376727,2.4331601786232886,E4 + Rs_obs lower
+diagnostic,2024,64,34,2000,2000,E3,NDVI_obs + Rs_obs,E3,Observed_reconstructed,E3|42|hybrid|observed,Observed_reconstructed|-1|observed|observed,1.1629929315031475,-2.8284290869985083,5.353393348818136,Not resolved
+diagnostic,2024,64,34,2000,2000,E4,NDVI_obs,E4,Observed_reconstructed,E4|42|hybrid|observed,Observed_reconstructed|-1|hybrid|observed,0.4916470486965281,-4.288522147460204,5.167533273324643,Not resolved
+diagnostic,2024,64,34,2000,2000,E4,E1 + Rs_obs,E4,E1,E4|42|hybrid|observed,E1|42|observed|observed,-0.5949363746722156,-3.2225337550407485,2.237274588604123,Not resolved
+diagnostic,2024,64,34,2000,2000,E4,E2 + Rs_obs,E4,E2,E4|42|hybrid|observed,E2|42|observed|observed,1.0345239021894734,-0.8085937487015515,2.734452612898752,Not resolved
+diagnostic,2024,64,34,2000,2000,E4,E3 + Rs_obs,E4,E3,E4|42|hybrid|observed,E3|42|observed|observed,0.6286557748022155,-1.2368723528838388,2.3787894599110917,Not resolved
+diagnostic,2024,64,34,2000,2000,E4,E4 + Rs_obs,E4,E4,E4|42|hybrid|observed,E4|42|observed|observed,1.148055816972111,0.1336935795079144,2.127068410969412,E4 + Rs_obs lower
+diagnostic,2024,64,34,2000,2000,E4,NDVI_obs + Rs_obs,E4,Observed_reconstructed,E4|42|hybrid|observed,Observed_reconstructed|-1|observed|observed,1.0779501174394357,-3.5215140560702074,5.633346952019632,Not resolved
+diagnostic,2024,64,34,2000,2000,NDVI_obs,E1 + Rs_obs,Observed_reconstructed,E1,Observed_reconstructed|-1|hybrid|observed,E1|42|observed|observed,-1.0865834233687437,-6.06734053671274,4.407966644883027,Not resolved
+diagnostic,2024,64,34,2000,2000,NDVI_obs,E2 + Rs_obs,Observed_reconstructed,E2,Observed_reconstructed|-1|hybrid|observed,E2|42|observed|observed,0.5428768534929453,-4.5922581103620015,5.5366265512606425,Not resolved
+diagnostic,2024,64,34,2000,2000,NDVI_obs,E3 + Rs_obs,Observed_reconstructed,E3,Observed_reconstructed|-1|hybrid|observed,E3|42|observed|observed,0.1370087261056873,-4.06238588994444,4.256479822823917,Not resolved
+diagnostic,2024,64,34,2000,2000,NDVI_obs,E4 + Rs_obs,Observed_reconstructed,E4,Observed_reconstructed|-1|hybrid|observed,E4|42|observed|observed,0.6564087682755826,-3.8521948867636495,5.376815399762449,Not resolved
+diagnostic,2024,64,34,2000,2000,NDVI_obs,NDVI_obs + Rs_obs,Observed_reconstructed,Observed_reconstructed,Observed_reconstructed|-1|hybrid|observed,Observed_reconstructed|-1|observed|observed,0.5863030687429074,-0.4863219907163152,1.57253035001254,Not resolved
+diagnostic,2024,64,34,2000,2000,E1 + Rs_obs,E2 + Rs_obs,E1,E2,E1|42|observed|observed,E2|42|observed|observed,1.629460276861689,-0.7738437141845007,4.429479793157936,Not resolved
+diagnostic,2024,64,34,2000,2000,E1 + Rs_obs,E3 + Rs_obs,E1,E3,E1|42|observed|observed,E3|42|observed|observed,1.223592149474431,-1.639451867786395,3.886668670914952,Not resolved
+diagnostic,2024,64,34,2000,2000,E1 + Rs_obs,E4 + Rs_obs,E1,E4,E1|42|observed|observed,E4|42|observed|observed,1.7429921916443265,-0.7233511554488076,4.149986497196759,Not resolved
+diagnostic,2024,64,34,2000,2000,E1 + Rs_obs,NDVI_obs + Rs_obs,E1,Observed_reconstructed,E1|42|observed|observed,Observed_reconstructed|-1|observed|observed,1.672886492111651,-3.5967980078137285,6.519792402200311,Not resolved
+diagnostic,2024,64,34,2000,2000,E2 + Rs_obs,E3 + Rs_obs,E2,E3,E2|42|observed|observed,E3|42|observed|observed,-0.4058681273872579,-1.7702143639198675,0.8647610775545903,Not resolved
+diagnostic,2024,64,34,2000,2000,E2 + Rs_obs,E4 + Rs_obs,E2,E4,E2|42|observed|observed,E4|42|observed|observed,0.1135319147826372,-1.2301883668700386,1.4592985011738455,Not resolved
+diagnostic,2024,64,34,2000,2000,E2 + Rs_obs,NDVI_obs + Rs_obs,E2,Observed_reconstructed,E2|42|observed|observed,Observed_reconstructed|-1|observed|observed,0.043426215249962,-4.586346055890717,4.996371859265075,Not resolved
+diagnostic,2024,64,34,2000,2000,E3 + Rs_obs,E4 + Rs_obs,E3,E4,E3|42|observed|observed,E4|42|observed|observed,0.5194000421698952,-0.5289964204517064,1.6566739216579114,Not resolved
+diagnostic,2024,64,34,2000,2000,E3 + Rs_obs,NDVI_obs + Rs_obs,E3,Observed_reconstructed,E3|42|observed|observed,Observed_reconstructed|-1|observed|observed,0.44929434263722,-3.3584802147797004,4.384739138135927,Not resolved
+diagnostic,2024,64,34,2000,2000,E4 + Rs_obs,NDVI_obs + Rs_obs,E4,Observed_reconstructed,E4|42|observed|observed,Observed_reconstructed|-1|observed|observed,-0.0701056995326752,-4.380927301372517,4.254465883980201,Not resolved
+diagnostic,2025,55,46,2000,2000,E1,E2,E1,E2,E1|42|hybrid|observed,E2|42|hybrid|observed,-2.3533639075309623,-4.448053836183422,-0.5091685905508474,E1 lower
+diagnostic,2025,55,46,2000,2000,E1,E3,E1,E3,E1|42|hybrid|observed,E3|42|hybrid|observed,-3.4500915091455795,-6.798269495008165,-0.7321285806167549,E1 lower
+diagnostic,2025,55,46,2000,2000,E1,E4,E1,E4,E1|42|hybrid|observed,E4|42|hybrid|observed,-2.197353899493123,-4.675087439734835,0.1955138394053345,Not resolved
+diagnostic,2025,55,46,2000,2000,E1,NDVI_obs,E1,Observed_reconstructed,E1|42|hybrid|observed,Observed_reconstructed|-1|hybrid|observed,3.487145663362448,-0.047363268453796,6.986705193645046,Not resolved
+diagnostic,2025,55,46,2000,2000,E1,E1 + Rs_obs,E1,E1,E1|42|hybrid|observed,E1|42|observed|observed,1.5679339523503408,0.1957658993989662,2.664163139930487,E1 + Rs_obs lower
+diagnostic,2025,55,46,2000,2000,E1,E2 + Rs_obs,E1,E2,E1|42|hybrid|observed,E2|42|observed|observed,-0.8513896790396167,-3.0579661347685247,1.110395725555848,Not resolved
+diagnostic,2025,55,46,2000,2000,E1,E3 + Rs_obs,E1,E3,E1|42|hybrid|observed,E3|42|observed|observed,-1.998309132734665,-5.618126777197737,0.8289340749908718,Not resolved
+diagnostic,2025,55,46,2000,2000,E1,E4 + Rs_obs,E1,E4,E1|42|hybrid|observed,E4|42|observed|observed,-0.8814266147525167,-3.571723217431766,1.5947100009951576,Not resolved
+diagnostic,2025,55,46,2000,2000,E1,NDVI_obs + Rs_obs,E1,Observed_reconstructed,E1|42|hybrid|observed,Observed_reconstructed|-1|observed|observed,2.430046029514457,-2.028170840640341,6.72954653990561,Not resolved
+diagnostic,2025,55,46,2000,2000,E2,E3,E2,E3,E2|42|hybrid|observed,E3|42|hybrid|observed,-1.0967276016146172,-2.654489702169675,0.5016581670510686,Not resolved
+diagnostic,2025,55,46,2000,2000,E2,E4,E2,E4,E2|42|hybrid|observed,E4|42|hybrid|observed,0.156010008037839,-1.1483907906946895,1.4743316496874388,Not resolved
+diagnostic,2025,55,46,2000,2000,E2,NDVI_obs,E2,Observed_reconstructed,E2|42|hybrid|observed,Observed_reconstructed|-1|hybrid|observed,5.84050957089341,1.7689394763032107,9.654593366547852,NDVI_obs lower
+diagnostic,2025,55,46,2000,2000,E2,E1 + Rs_obs,E2,E1,E2|42|hybrid|observed,E1|42|observed|observed,3.921297859881303,1.4290496354498767,6.609910209682108,E1 + Rs_obs lower
+diagnostic,2025,55,46,2000,2000,E2,E2 + Rs_obs,E2,E2,E2|42|hybrid|observed,E2|42|observed|observed,1.5019742284913455,0.1855935068396147,2.5734215269393776,E2 + Rs_obs lower
+diagnostic,2025,55,46,2000,2000,E2,E3 + Rs_obs,E2,E3,E2|42|hybrid|observed,E3|42|observed|observed,0.3550547747962973,-1.652507776120884,2.3948382948773324,Not resolved
+diagnostic,2025,55,46,2000,2000,E2,E4 + Rs_obs,E2,E4,E2|42|hybrid|observed,E4|42|observed|observed,1.4719372927784455,-0.3273302622005123,3.2609817846591582,Not resolved
+diagnostic,2025,55,46,2000,2000,E2,NDVI_obs + Rs_obs,E2,Observed_reconstructed,E2|42|hybrid|observed,Observed_reconstructed|-1|observed|observed,4.78340993704542,-0.2630358281627146,9.482220229997523,Not resolved
+diagnostic,2025,55,46,2000,2000,E3,E4,E3,E4,E3|42|hybrid|observed,E4|42|hybrid|observed,1.2527376096524565,-0.5651060717626935,2.9690860789432945,Not resolved
+diagnostic,2025,55,46,2000,2000,E3,NDVI_obs,E3,Observed_reconstructed,E3|42|hybrid|observed,Observed_reconstructed|-1|hybrid|observed,6.937237172508027,2.025142111399853,11.78323605017018,NDVI_obs lower
+diagnostic,2025,55,46,2000,2000,E3,E1 + Rs_obs,E3,E1,E3|42|hybrid|observed,E1|42|observed|observed,5.01802546149592,1.729808334782423,8.658424120877195,E1 + Rs_obs lower
+diagnostic,2025,55,46,2000,2000,E3,E2 + Rs_obs,E3,E2,E3|42|hybrid|observed,E2|42|observed|observed,2.598701830105963,0.4812631534259614,4.48823362869996,E2 + Rs_obs lower
+diagnostic,2025,55,46,2000,2000,E3,E3 + Rs_obs,E3,E3,E3|42|hybrid|observed,E3|42|observed|observed,1.4517823764109146,0.2141681751524047,2.512389334574434,E3 + Rs_obs lower
+diagnostic,2025,55,46,2000,2000,E3,E4 + Rs_obs,E3,E4,E3|42|hybrid|observed,E4|42|observed|observed,2.568664894393063,0.2757787934232278,4.590126123282492,E4 + Rs_obs lower
+diagnostic,2025,55,46,2000,2000,E3,NDVI_obs + Rs_obs,E3,Observed_reconstructed,E3|42|hybrid|observed,Observed_reconstructed|-1|observed|observed,5.880137538660037,0.2199871411359753,11.685403889583355,NDVI_obs + Rs_obs lower
+diagnostic,2025,55,46,2000,2000,E4,NDVI_obs,E4,Observed_reconstructed,E4|42|hybrid|observed,Observed_reconstructed|-1|hybrid|observed,5.684499562855571,1.1306656072959884,10.141646980339818,NDVI_obs lower
+diagnostic,2025,55,46,2000,2000,E4,E1 + Rs_obs,E4,E1,E4|42|hybrid|observed,E1|42|observed|observed,3.765287851843464,0.966619389680943,6.582170903599967,E1 + Rs_obs lower
+diagnostic,2025,55,46,2000,2000,E4,E2 + Rs_obs,E4,E2,E4|42|hybrid|observed,E2|42|observed|observed,1.3459642204535065,-0.3280130710739558,2.992315686236731,Not resolved
+diagnostic,2025,55,46,2000,2000,E4,E3 + Rs_obs,E4,E3,E4|42|hybrid|observed,E3|42|observed|observed,0.1990447667584582,-1.6673237789440825,2.350827703246076,Not resolved
+diagnostic,2025,55,46,2000,2000,E4,E4 + Rs_obs,E4,E4,E4|42|hybrid|observed,E4|42|observed|observed,1.3159272847406065,0.0432712813872058,2.368886504040937,E4 + Rs_obs lower
+diagnostic,2025,55,46,2000,2000,E4,NDVI_obs + Rs_obs,E4,Observed_reconstructed,E4|42|hybrid|observed,Observed_reconstructed|-1|observed|observed,4.627399929007581,-0.610006993255105,9.752641062566934,Not resolved
+diagnostic,2025,55,46,2000,2000,NDVI_obs,E1 + Rs_obs,Observed_reconstructed,E1,Observed_reconstructed|-1|hybrid|observed,E1|42|observed|observed,-1.9192117110121067,-5.106309818630751,1.0956324627171574,Not resolved
+diagnostic,2025,55,46,2000,2000,NDVI_obs,E2 + Rs_obs,Observed_reconstructed,E2,Observed_reconstructed|-1|hybrid|observed,E2|42|observed|observed,-4.338535342402064,-7.752644419438387,-0.8244229052900197,NDVI_obs lower
+diagnostic,2025,55,46,2000,2000,NDVI_obs,E3 + Rs_obs,Observed_reconstructed,E3,Observed_reconstructed|-1|hybrid|observed,E3|42|observed|observed,-5.4854547960971125,-10.11431894178553,-1.122911903616291,NDVI_obs lower
+diagnostic,2025,55,46,2000,2000,NDVI_obs,E4 + Rs_obs,Observed_reconstructed,E4,Observed_reconstructed|-1|hybrid|observed,E4|42|observed|observed,-4.368572278114964,-8.39171806047389,-0.2754150847288742,NDVI_obs lower
+diagnostic,2025,55,46,2000,2000,NDVI_obs,NDVI_obs + Rs_obs,Observed_reconstructed,Observed_reconstructed,Observed_reconstructed|-1|hybrid|observed,Observed_reconstructed|-1|observed|observed,-1.05709963384799,-2.5102193995761364,0.5181789760089682,Not resolved
+diagnostic,2025,55,46,2000,2000,E1 + Rs_obs,E2 + Rs_obs,E1,E2,E1|42|observed|observed,E2|42|observed|observed,-2.419323631389957,-4.653569737428407,-0.5460791774919582,E1 + Rs_obs lower
+diagnostic,2025,55,46,2000,2000,E1 + Rs_obs,E3 + Rs_obs,E1,E3,E1|42|observed|observed,E3|42|observed|observed,-3.5662430850850058,-7.072886030049637,-0.7295981821869073,E1 + Rs_obs lower
+diagnostic,2025,55,46,2000,2000,E1 + Rs_obs,E4 + Rs_obs,E1,E4,E1|42|observed|observed,E4|42|observed|observed,-2.449360567102857,-5.042249547040564,0.0074177191834044,Not resolved
+diagnostic,2025,55,46,2000,2000,E1 + Rs_obs,NDVI_obs + Rs_obs,E1,Observed_reconstructed,E1|42|observed|observed,Observed_reconstructed|-1|observed|observed,0.8621120771641166,-3.0030772623668325,4.553869496609829,Not resolved
+diagnostic,2025,55,46,2000,2000,E2 + Rs_obs,E3 + Rs_obs,E2,E3,E2|42|observed|observed,E3|42|observed|observed,-1.1469194536950482,-2.7783966115498258,0.5336921903312442,Not resolved
+diagnostic,2025,55,46,2000,2000,E2 + Rs_obs,E4 + Rs_obs,E2,E4,E2|42|observed|observed,E4|42|observed|observed,-0.0300369357129,-1.3500207019761878,1.3089834282055923,Not resolved
+diagnostic,2025,55,46,2000,2000,E2 + Rs_obs,NDVI_obs + Rs_obs,E2,Observed_reconstructed,E2|42|observed|observed,Observed_reconstructed|-1|observed|observed,3.281435708554074,-1.1206883508954246,7.606340368996436,Not resolved
+diagnostic,2025,55,46,2000,2000,E3 + Rs_obs,E4 + Rs_obs,E3,E4,E3|42|observed|observed,E4|42|observed|observed,1.1168825179821482,-0.8452934738986679,2.9527295299944054,Not resolved
+diagnostic,2025,55,46,2000,2000,E3 + Rs_obs,NDVI_obs + Rs_obs,E3,Observed_reconstructed,E3|42|observed|observed,Observed_reconstructed|-1|observed|observed,4.428355162249122,-0.671686474603649,9.682674273709738,Not resolved
+diagnostic,2025,55,46,2000,2000,E4 + Rs_obs,NDVI_obs + Rs_obs,E4,Observed_reconstructed,E4|42|observed|observed,Observed_reconstructed|-1|observed|observed,3.311472644266974,-1.2480131271335653,7.908860206303521,Not resolved

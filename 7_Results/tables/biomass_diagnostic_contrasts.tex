@@ -1,0 +1,141 @@
+\begin{tabular}{llrrrrllllllrrrl}
+\hline
+comparisonGroup & Season & n & Fields & bootstrapValid & bootstrapRequested & configurationA & configurationB & modelA & modelB & configurationIdA & configurationIdB & Difference (pp) & lower95 & upper95 & Outcome \\
+\hline
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E1 & E2 & E1 & E2 & E1|42|hybrid|observed & E2|42|hybrid|observed & -0.98 & -2.50 & 0.56 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E1 & E3 & E1 & E3 & E1|42|hybrid|observed & E3|42|hybrid|observed & -1.88 & -4.14 & 0.12 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E1 & E4 & E1 & E4 & E1|42|hybrid|observed & E4|42|hybrid|observed & -1.11 & -2.81 & 0.54 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E1 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E1 & Observed\_reconstructed & E1|42|hybrid|observed & Observed\_reconstructed|-1|hybrid|observed & 2.23 & -0.96 & 5.24 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E1 & E1 + Rs\_obs & E1 & E1 & E1|42|hybrid|observed & E1|42|observed|observed & 0.71 & -0.22 & 1.59 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E1 & E2 + Rs\_obs & E1 & E2 & E1|42|hybrid|observed & E2|42|observed|observed & 0.10 & -1.49 & 1.67 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E1 & E3 + Rs\_obs & E1 & E3 & E1|42|hybrid|observed & E3|42|observed|observed & -0.74 & -3.10 & 1.32 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E1 & E4 + Rs\_obs & E1 & E4 & E1|42|hybrid|observed & E4|42|observed|observed & 0.13 & -1.69 & 1.85 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E1 & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E1 & Observed\_reconstructed & E1|42|hybrid|observed & Observed\_reconstructed|-1|observed|observed & 1.96 & -1.29 & 5.08 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E2 & E3 & E2 & E3 & E2|42|hybrid|observed & E3|42|hybrid|observed & -0.91 & -2.04 & 0.15 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E2 & E4 & E2 & E4 & E2|42|hybrid|observed & E4|42|hybrid|observed & -0.14 & -1.10 & 0.82 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E2 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E2 & Observed\_reconstructed & E2|42|hybrid|observed & Observed\_reconstructed|-1|hybrid|observed & 3.20 & -0.01 & 6.39 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E2 & E1 + Rs\_obs & E2 & E1 & E2|42|hybrid|observed & E1|42|observed|observed & 1.68 & -0.43 & 3.77 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E2 & E2 + Rs\_obs & E2 & E2 & E2|42|hybrid|observed & E2|42|observed|observed & 1.08 & 0.22 & 1.86 & E2 + Rs\_obs lower \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E2 & E3 + Rs\_obs & E2 & E3 & E2|42|hybrid|observed & E3|42|observed|observed & 0.24 & -1.09 & 1.66 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E2 & E4 + Rs\_obs & E2 & E4 & E2|42|hybrid|observed & E4|42|observed|observed & 1.11 & -0.17 & 2.39 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E2 & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E2 & Observed\_reconstructed & E2|42|hybrid|observed & Observed\_reconstructed|-1|observed|observed & 2.93 & -0.53 & 6.52 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E3 & E4 & E3 & E4 & E3|42|hybrid|observed & E4|42|hybrid|observed & 0.77 & -0.42 & 1.92 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E3 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E3 & Observed\_reconstructed & E3|42|hybrid|observed & Observed\_reconstructed|-1|hybrid|observed & 4.11 & 0.76 & 7.65 & NDVI\_obs lower \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E3 & E1 + Rs\_obs & E3 & E1 & E3|42|hybrid|observed & E1|42|observed|observed & 2.59 & 0.14 & 5.26 & E1 + Rs\_obs lower \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E3 & E2 + Rs\_obs & E3 & E2 & E3|42|hybrid|observed & E2|42|observed|observed & 1.99 & 0.62 & 3.34 & E2 + Rs\_obs lower \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E3 & E3 + Rs\_obs & E3 & E3 & E3|42|hybrid|observed & E3|42|observed|observed & 1.15 & 0.30 & 1.91 & E3 + Rs\_obs lower \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E3 & E4 + Rs\_obs & E3 & E4 & E3|42|hybrid|observed & E4|42|observed|observed & 2.02 & 0.63 & 3.40 & E4 + Rs\_obs lower \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E3 & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E3 & Observed\_reconstructed & E3|42|hybrid|observed & Observed\_reconstructed|-1|observed|observed & 3.84 & 0.19 & 7.66 & NDVI\_obs + Rs\_obs lower \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E4 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E4 & Observed\_reconstructed & E4|42|hybrid|observed & Observed\_reconstructed|-1|hybrid|observed & 3.34 & 0.06 & 6.71 & NDVI\_obs lower \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E4 & E1 + Rs\_obs & E4 & E1 & E4|42|hybrid|observed & E1|42|observed|observed & 1.82 & -0.28 & 4.05 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E4 & E2 + Rs\_obs & E4 & E2 & E4|42|hybrid|observed & E2|42|observed|observed & 1.22 & 0.00 & 2.40 & E2 + Rs\_obs lower \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E4 & E3 + Rs\_obs & E4 & E3 & E4|42|hybrid|observed & E3|42|observed|observed & 0.38 & -0.98 & 1.85 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E4 & E4 + Rs\_obs & E4 & E4 & E4|42|hybrid|observed & E4|42|observed|observed & 1.25 & 0.42 & 2.00 & E4 + Rs\_obs lower \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E4 & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E4 & Observed\_reconstructed & E4|42|hybrid|observed & Observed\_reconstructed|-1|observed|observed & 3.07 & -0.45 & 6.62 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E1 + Rs\_obs & Observed\_reconstructed & E1 & Observed\_reconstructed|-1|hybrid|observed & E1|42|observed|observed & -1.52 & -4.42 & 1.65 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E2 + Rs\_obs & Observed\_reconstructed & E2 & Observed\_reconstructed|-1|hybrid|observed & E2|42|observed|observed & -2.13 & -5.14 & 0.94 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E3 + Rs\_obs & Observed\_reconstructed & E3 & Observed\_reconstructed|-1|hybrid|observed & E3|42|observed|observed & -2.96 & -6.42 & 0.15 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E4 + Rs\_obs & Observed\_reconstructed & E4 & Observed\_reconstructed|-1|hybrid|observed & E4|42|observed|observed & -2.10 & -5.29 & 1.10 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & $\mathrm{NDVI}_{\mathrm{obs}}$ & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & Observed\_reconstructed & Observed\_reconstructed & Observed\_reconstructed|-1|hybrid|observed & Observed\_reconstructed|-1|observed|observed & -0.27 & -1.20 & 0.67 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E1 + Rs\_obs & E2 + Rs\_obs & E1 & E2 & E1|42|observed|observed & E2|42|observed|observed & -0.61 & -2.34 & 1.19 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E1 + Rs\_obs & E3 + Rs\_obs & E1 & E3 & E1|42|observed|observed & E3|42|observed|observed & -1.44 & -3.93 & 0.78 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E1 + Rs\_obs & E4 + Rs\_obs & E1 & E4 & E1|42|observed|observed & E4|42|observed|observed & -0.58 & -2.49 & 1.32 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E1 + Rs\_obs & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E1 & Observed\_reconstructed & E1|42|observed|observed & Observed\_reconstructed|-1|observed|observed & 1.25 & -1.81 & 4.27 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E2 + Rs\_obs & E3 + Rs\_obs & E2 & E3 & E2|42|observed|observed & E3|42|observed|observed & -0.84 & -2.00 & 0.27 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E2 + Rs\_obs & E4 + Rs\_obs & E2 & E4 & E2|42|observed|observed & E4|42|observed|observed & 0.03 & -0.91 & 0.98 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E2 + Rs\_obs & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E2 & Observed\_reconstructed & E2|42|observed|observed & Observed\_reconstructed|-1|observed|observed & 1.85 & -1.23 & 4.97 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E3 + Rs\_obs & E4 + Rs\_obs & E3 & E4 & E3|42|observed|observed & E4|42|observed|observed & 0.87 & -0.37 & 2.01 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E3 + Rs\_obs & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E3 & Observed\_reconstructed & E3|42|observed|observed & Observed\_reconstructed|-1|observed|observed & 2.69 & -0.62 & 6.22 & Not resolved \\
+diagnostic & Both & 119 & 80 & 2000 & 2000 & E4 + Rs\_obs & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E4 & Observed\_reconstructed & E4|42|observed|observed & Observed\_reconstructed|-1|observed|observed & 1.82 & -1.33 & 5.02 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E1 & E2 & E1 & E2 & E1|42|hybrid|observed & E2|42|hybrid|observed & 0.86 & -1.09 & 3.07 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E1 & E3 & E1 & E3 & E1|42|hybrid|observed & E3|42|hybrid|observed & 0.22 & -2.10 & 2.36 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E1 & E4 & E1 & E4 & E1|42|hybrid|observed & E4|42|hybrid|observed & 0.30 & -1.78 & 2.22 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E1 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E1 & Observed\_reconstructed & E1|42|hybrid|observed & Observed\_reconstructed|-1|hybrid|observed & 0.80 & -4.72 & 5.84 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E1 & E1 + Rs\_obs & E1 & E1 & E1|42|hybrid|observed & E1|42|observed|observed & -0.29 & -1.34 & 0.91 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E1 & E2 + Rs\_obs & E1 & E2 & E1|42|hybrid|observed & E2|42|observed|observed & 1.34 & -0.78 & 3.55 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E1 & E3 + Rs\_obs & E1 & E3 & E1|42|hybrid|observed & E3|42|observed|observed & 0.93 & -1.66 & 3.15 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E1 & E4 + Rs\_obs & E1 & E4 & E1|42|hybrid|observed & E4|42|observed|observed & 1.45 & -0.73 & 3.36 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E1 & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E1 & Observed\_reconstructed & E1|42|hybrid|observed & Observed\_reconstructed|-1|observed|observed & 1.38 & -3.77 & 6.39 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E2 & E3 & E2 & E3 & E2|42|hybrid|observed & E3|42|hybrid|observed & -0.64 & -2.02 & 0.66 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E2 & E4 & E2 & E4 & E2|42|hybrid|observed & E4|42|hybrid|observed & -0.55 & -2.05 & 0.94 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E2 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E2 & Observed\_reconstructed & E2|42|hybrid|observed & Observed\_reconstructed|-1|hybrid|observed & -0.06 & -5.15 & 5.20 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E2 & E1 + Rs\_obs & E2 & E1 & E2|42|hybrid|observed & E1|42|observed|observed & -1.15 & -4.22 & 1.71 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E2 & E2 + Rs\_obs & E2 & E2 & E2|42|hybrid|observed & E2|42|observed|observed & 0.48 & -0.55 & 1.50 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E2 & E3 + Rs\_obs & E2 & E3 & E2|42|hybrid|observed & E3|42|observed|observed & 0.08 & -1.77 & 1.90 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E2 & E4 + Rs\_obs & E2 & E4 & E2|42|hybrid|observed & E4|42|observed|observed & 0.60 & -0.97 & 2.23 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E2 & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E2 & Observed\_reconstructed & E2|42|hybrid|observed & Observed\_reconstructed|-1|observed|observed & 0.53 & -4.44 & 5.74 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E3 & E4 & E3 & E4 & E3|42|hybrid|observed & E4|42|hybrid|observed & 0.09 & -1.03 & 1.24 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E3 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E3 & Observed\_reconstructed & E3|42|hybrid|observed & Observed\_reconstructed|-1|hybrid|observed & 0.58 & -3.62 & 4.72 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E3 & E1 + Rs\_obs & E3 & E1 & E3|42|hybrid|observed & E1|42|observed|observed & -0.51 & -3.24 & 2.42 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E3 & E2 + Rs\_obs & E3 & E2 & E3|42|hybrid|observed & E2|42|observed|observed & 1.12 & -0.32 & 2.58 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E3 & E3 + Rs\_obs & E3 & E3 & E3|42|hybrid|observed & E3|42|observed|observed & 0.71 & -0.31 & 1.77 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E3 & E4 + Rs\_obs & E3 & E4 & E3|42|hybrid|observed & E4|42|observed|observed & 1.23 & 0.15 & 2.43 & E4 + Rs\_obs lower \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E3 & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E3 & Observed\_reconstructed & E3|42|hybrid|observed & Observed\_reconstructed|-1|observed|observed & 1.16 & -2.83 & 5.35 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E4 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E4 & Observed\_reconstructed & E4|42|hybrid|observed & Observed\_reconstructed|-1|hybrid|observed & 0.49 & -4.29 & 5.17 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E4 & E1 + Rs\_obs & E4 & E1 & E4|42|hybrid|observed & E1|42|observed|observed & -0.59 & -3.22 & 2.24 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E4 & E2 + Rs\_obs & E4 & E2 & E4|42|hybrid|observed & E2|42|observed|observed & 1.03 & -0.81 & 2.73 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E4 & E3 + Rs\_obs & E4 & E3 & E4|42|hybrid|observed & E3|42|observed|observed & 0.63 & -1.24 & 2.38 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E4 & E4 + Rs\_obs & E4 & E4 & E4|42|hybrid|observed & E4|42|observed|observed & 1.15 & 0.13 & 2.13 & E4 + Rs\_obs lower \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E4 & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E4 & Observed\_reconstructed & E4|42|hybrid|observed & Observed\_reconstructed|-1|observed|observed & 1.08 & -3.52 & 5.63 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E1 + Rs\_obs & Observed\_reconstructed & E1 & Observed\_reconstructed|-1|hybrid|observed & E1|42|observed|observed & -1.09 & -6.07 & 4.41 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E2 + Rs\_obs & Observed\_reconstructed & E2 & Observed\_reconstructed|-1|hybrid|observed & E2|42|observed|observed & 0.54 & -4.59 & 5.54 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E3 + Rs\_obs & Observed\_reconstructed & E3 & Observed\_reconstructed|-1|hybrid|observed & E3|42|observed|observed & 0.14 & -4.06 & 4.26 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E4 + Rs\_obs & Observed\_reconstructed & E4 & Observed\_reconstructed|-1|hybrid|observed & E4|42|observed|observed & 0.66 & -3.85 & 5.38 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & $\mathrm{NDVI}_{\mathrm{obs}}$ & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & Observed\_reconstructed & Observed\_reconstructed & Observed\_reconstructed|-1|hybrid|observed & Observed\_reconstructed|-1|observed|observed & 0.59 & -0.49 & 1.57 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E1 + Rs\_obs & E2 + Rs\_obs & E1 & E2 & E1|42|observed|observed & E2|42|observed|observed & 1.63 & -0.77 & 4.43 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E1 + Rs\_obs & E3 + Rs\_obs & E1 & E3 & E1|42|observed|observed & E3|42|observed|observed & 1.22 & -1.64 & 3.89 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E1 + Rs\_obs & E4 + Rs\_obs & E1 & E4 & E1|42|observed|observed & E4|42|observed|observed & 1.74 & -0.72 & 4.15 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E1 + Rs\_obs & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E1 & Observed\_reconstructed & E1|42|observed|observed & Observed\_reconstructed|-1|observed|observed & 1.67 & -3.60 & 6.52 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E2 + Rs\_obs & E3 + Rs\_obs & E2 & E3 & E2|42|observed|observed & E3|42|observed|observed & -0.41 & -1.77 & 0.86 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E2 + Rs\_obs & E4 + Rs\_obs & E2 & E4 & E2|42|observed|observed & E4|42|observed|observed & 0.11 & -1.23 & 1.46 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E2 + Rs\_obs & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E2 & Observed\_reconstructed & E2|42|observed|observed & Observed\_reconstructed|-1|observed|observed & 0.04 & -4.59 & 5.00 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E3 + Rs\_obs & E4 + Rs\_obs & E3 & E4 & E3|42|observed|observed & E4|42|observed|observed & 0.52 & -0.53 & 1.66 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E3 + Rs\_obs & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E3 & Observed\_reconstructed & E3|42|observed|observed & Observed\_reconstructed|-1|observed|observed & 0.45 & -3.36 & 4.38 & Not resolved \\
+diagnostic & 2024 & 64 & 34 & 2000 & 2000 & E4 + Rs\_obs & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E4 & Observed\_reconstructed & E4|42|observed|observed & Observed\_reconstructed|-1|observed|observed & -0.07 & -4.38 & 4.25 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E1 & E2 & E1 & E2 & E1|42|hybrid|observed & E2|42|hybrid|observed & -2.35 & -4.45 & -0.51 & E1 lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E1 & E3 & E1 & E3 & E1|42|hybrid|observed & E3|42|hybrid|observed & -3.45 & -6.80 & -0.73 & E1 lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E1 & E4 & E1 & E4 & E1|42|hybrid|observed & E4|42|hybrid|observed & -2.20 & -4.68 & 0.20 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E1 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E1 & Observed\_reconstructed & E1|42|hybrid|observed & Observed\_reconstructed|-1|hybrid|observed & 3.49 & -0.05 & 6.99 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E1 & E1 + Rs\_obs & E1 & E1 & E1|42|hybrid|observed & E1|42|observed|observed & 1.57 & 0.20 & 2.66 & E1 + Rs\_obs lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E1 & E2 + Rs\_obs & E1 & E2 & E1|42|hybrid|observed & E2|42|observed|observed & -0.85 & -3.06 & 1.11 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E1 & E3 + Rs\_obs & E1 & E3 & E1|42|hybrid|observed & E3|42|observed|observed & -2.00 & -5.62 & 0.83 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E1 & E4 + Rs\_obs & E1 & E4 & E1|42|hybrid|observed & E4|42|observed|observed & -0.88 & -3.57 & 1.59 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E1 & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E1 & Observed\_reconstructed & E1|42|hybrid|observed & Observed\_reconstructed|-1|observed|observed & 2.43 & -2.03 & 6.73 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E2 & E3 & E2 & E3 & E2|42|hybrid|observed & E3|42|hybrid|observed & -1.10 & -2.65 & 0.50 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E2 & E4 & E2 & E4 & E2|42|hybrid|observed & E4|42|hybrid|observed & 0.16 & -1.15 & 1.47 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E2 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E2 & Observed\_reconstructed & E2|42|hybrid|observed & Observed\_reconstructed|-1|hybrid|observed & 5.84 & 1.77 & 9.65 & NDVI\_obs lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E2 & E1 + Rs\_obs & E2 & E1 & E2|42|hybrid|observed & E1|42|observed|observed & 3.92 & 1.43 & 6.61 & E1 + Rs\_obs lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E2 & E2 + Rs\_obs & E2 & E2 & E2|42|hybrid|observed & E2|42|observed|observed & 1.50 & 0.19 & 2.57 & E2 + Rs\_obs lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E2 & E3 + Rs\_obs & E2 & E3 & E2|42|hybrid|observed & E3|42|observed|observed & 0.36 & -1.65 & 2.39 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E2 & E4 + Rs\_obs & E2 & E4 & E2|42|hybrid|observed & E4|42|observed|observed & 1.47 & -0.33 & 3.26 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E2 & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E2 & Observed\_reconstructed & E2|42|hybrid|observed & Observed\_reconstructed|-1|observed|observed & 4.78 & -0.26 & 9.48 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E3 & E4 & E3 & E4 & E3|42|hybrid|observed & E4|42|hybrid|observed & 1.25 & -0.57 & 2.97 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E3 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E3 & Observed\_reconstructed & E3|42|hybrid|observed & Observed\_reconstructed|-1|hybrid|observed & 6.94 & 2.03 & 11.78 & NDVI\_obs lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E3 & E1 + Rs\_obs & E3 & E1 & E3|42|hybrid|observed & E1|42|observed|observed & 5.02 & 1.73 & 8.66 & E1 + Rs\_obs lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E3 & E2 + Rs\_obs & E3 & E2 & E3|42|hybrid|observed & E2|42|observed|observed & 2.60 & 0.48 & 4.49 & E2 + Rs\_obs lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E3 & E3 + Rs\_obs & E3 & E3 & E3|42|hybrid|observed & E3|42|observed|observed & 1.45 & 0.21 & 2.51 & E3 + Rs\_obs lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E3 & E4 + Rs\_obs & E3 & E4 & E3|42|hybrid|observed & E4|42|observed|observed & 2.57 & 0.28 & 4.59 & E4 + Rs\_obs lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E3 & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E3 & Observed\_reconstructed & E3|42|hybrid|observed & Observed\_reconstructed|-1|observed|observed & 5.88 & 0.22 & 11.69 & NDVI\_obs + Rs\_obs lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E4 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E4 & Observed\_reconstructed & E4|42|hybrid|observed & Observed\_reconstructed|-1|hybrid|observed & 5.68 & 1.13 & 10.14 & NDVI\_obs lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E4 & E1 + Rs\_obs & E4 & E1 & E4|42|hybrid|observed & E1|42|observed|observed & 3.77 & 0.97 & 6.58 & E1 + Rs\_obs lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E4 & E2 + Rs\_obs & E4 & E2 & E4|42|hybrid|observed & E2|42|observed|observed & 1.35 & -0.33 & 2.99 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E4 & E3 + Rs\_obs & E4 & E3 & E4|42|hybrid|observed & E3|42|observed|observed & 0.20 & -1.67 & 2.35 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E4 & E4 + Rs\_obs & E4 & E4 & E4|42|hybrid|observed & E4|42|observed|observed & 1.32 & 0.04 & 2.37 & E4 + Rs\_obs lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E4 & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E4 & Observed\_reconstructed & E4|42|hybrid|observed & Observed\_reconstructed|-1|observed|observed & 4.63 & -0.61 & 9.75 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E1 + Rs\_obs & Observed\_reconstructed & E1 & Observed\_reconstructed|-1|hybrid|observed & E1|42|observed|observed & -1.92 & -5.11 & 1.10 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E2 + Rs\_obs & Observed\_reconstructed & E2 & Observed\_reconstructed|-1|hybrid|observed & E2|42|observed|observed & -4.34 & -7.75 & -0.82 & NDVI\_obs lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E3 + Rs\_obs & Observed\_reconstructed & E3 & Observed\_reconstructed|-1|hybrid|observed & E3|42|observed|observed & -5.49 & -10.11 & -1.12 & NDVI\_obs lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & $\mathrm{NDVI}_{\mathrm{obs}}$ & E4 + Rs\_obs & Observed\_reconstructed & E4 & Observed\_reconstructed|-1|hybrid|observed & E4|42|observed|observed & -4.37 & -8.39 & -0.28 & NDVI\_obs lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & $\mathrm{NDVI}_{\mathrm{obs}}$ & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & Observed\_reconstructed & Observed\_reconstructed & Observed\_reconstructed|-1|hybrid|observed & Observed\_reconstructed|-1|observed|observed & -1.06 & -2.51 & 0.52 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E1 + Rs\_obs & E2 + Rs\_obs & E1 & E2 & E1|42|observed|observed & E2|42|observed|observed & -2.42 & -4.65 & -0.55 & E1 + Rs\_obs lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E1 + Rs\_obs & E3 + Rs\_obs & E1 & E3 & E1|42|observed|observed & E3|42|observed|observed & -3.57 & -7.07 & -0.73 & E1 + Rs\_obs lower \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E1 + Rs\_obs & E4 + Rs\_obs & E1 & E4 & E1|42|observed|observed & E4|42|observed|observed & -2.45 & -5.04 & 0.01 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E1 + Rs\_obs & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E1 & Observed\_reconstructed & E1|42|observed|observed & Observed\_reconstructed|-1|observed|observed & 0.86 & -3.00 & 4.55 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E2 + Rs\_obs & E3 + Rs\_obs & E2 & E3 & E2|42|observed|observed & E3|42|observed|observed & -1.15 & -2.78 & 0.53 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E2 + Rs\_obs & E4 + Rs\_obs & E2 & E4 & E2|42|observed|observed & E4|42|observed|observed & -0.03 & -1.35 & 1.31 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E2 + Rs\_obs & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E2 & Observed\_reconstructed & E2|42|observed|observed & Observed\_reconstructed|-1|observed|observed & 3.28 & -1.12 & 7.61 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E3 + Rs\_obs & E4 + Rs\_obs & E3 & E4 & E3|42|observed|observed & E4|42|observed|observed & 1.12 & -0.85 & 2.95 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E3 + Rs\_obs & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E3 & Observed\_reconstructed & E3|42|observed|observed & Observed\_reconstructed|-1|observed|observed & 4.43 & -0.67 & 9.68 & Not resolved \\
+diagnostic & 2025 & 55 & 46 & 2000 & 2000 & E4 + Rs\_obs & $\mathrm{NDVI}_{\mathrm{obs}} + R_{s,\mathrm{obs}}$ & E4 & Observed\_reconstructed & E4|42|observed|observed & Observed\_reconstructed|-1|observed|observed & 3.31 & -1.25 & 7.91 & Not resolved \\
+\hline
+\end{tabular}
