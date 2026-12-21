@@ -18,13 +18,13 @@ Dependencies: NumPy, pandas, Matplotlib, Pillow, IPython and a pandas-compatible
 
 ## Evaluation and outputs
 
-- NDVI: aggregate and decoder-bin metrics on valid observed pixel-week positions (63–146 DAS); equal-field mean RRMSE with paired field-season bootstrap contrasts stratified by season; seed variability from five training replicates; reference-screening, sowing-window, cultivar and spatial-overlap diagnostics.
+- NDVI: aggregate and decoder-bin metrics on valid observed pixel-week positions (63–146 DAS); equal-field mean RRMSE with paired field-season bootstrap contrasts stratified by season; seed variability from five training replicates; reference-screening, sowing-window, cultivar and spatial-overlap diagnostics; an illustrative single-pixel trajectory and the pixel-level RRMSE map of the illustrative field, both copied from Module 3.6 (section 3.4 of the notebook).
 - Biomass at Z65: metrics for both test seasons pooled and separately for Seq2Seq E1–E4, LightGBM E1–E4, simple NDVI benchmarks passed through the same chain, and cross-season direct regressions (fit on one season, evaluated on the other). The regression on NDVI at 62 DAS plus days to observed Z65 ("REG NDVI62 + DAS Z65") shares the endpoint information used by the chain and is the fair comparator. NDVI_obs references (reconstructed observed NDVI) are retrospective diagnostics, excluded from the predictive ranking.
 - Point-pooled biomass RRMSE with field-cluster bootstrap intervals (2,000 resamples) and paired contrasts on common support; these differ from the NDVI equal-field scores.
 - Effective RUE (measured biomass / retrospective accumulated APAR) as a diagnostic ratio, biomass strata, endpoint sensitivity on available points and on fixed common support, radiation sensitivity and radiation validation.
 - Weekly maps and trajectory from the completed Module 6 run. Pixel percentiles are spatial variability, not confidence intervals; weekly maps are not validated by destructive sampling.
 
-`tables/` holds 58 CSV tables and their LaTeX fragments; `figures/` holds 21 PNG files with PDF copies. Spatial maps and the Module 3.6 diagnostic figures are copied from their upstream analyses, not recomputed. `data/resultsManifest.json` records source and output SHA-256 hashes and the optional diagnostics that were unavailable. Module 3 tables and copied figures must agree with the upstream manifest; Modules 3 and 5 must refer to the same compact dataset and seed; Module 6 must match the Module 5 configuration. Missing core artifacts stop execution. The notebook writes only its own outputs. No training data, model files or point-level measurements are bundled.
+`tables/` holds 58 CSV tables and their LaTeX fragments; `figures/` holds 22 PNG files with PDF copies. Spatial maps and the Module 3.6 diagnostic figures are copied from their upstream analyses, not recomputed. `data/resultsManifest.json` records source and output SHA-256 hashes and the optional diagnostics that were unavailable. Module 3 tables and copied figures must agree with the upstream manifest; Modules 3 and 5 must refer to the same compact dataset and seed; Module 6 must match the Module 5 configuration. Missing core artifacts stop execution. The notebook writes only its own outputs. No training data, model files or point-level measurements are bundled.
 
 ## Main results
 
@@ -33,6 +33,10 @@ Dependencies: NumPy, pandas, Matplotlib, Pillow, IPython and a pandas-compatible
 ![Seq2Seq metrics along the forecast horizon](figures/ndviHorizon_Seq2Seq_Both.png)
 
 Temporal evolution of metrics by experiment, pooled test seasons: R², KGE, RRMSE, SMAPE, MBE and PBIAS for E1–E4 at each decoder bin (bins 9–20, 63–146 DAS). KGE, Kling–Gupta efficiency; RRMSE, relative root mean square error; SMAPE, symmetric mean absolute percentage error; MBE, mean bias error; PBIAS, percent bias.
+
+![NDVI trajectory of one test pixel, Seq2Seq E1–E4](figures/singlePixelNdviTimeSeries.png)
+
+NDVI trajectory of one test pixel (field 17999, 2025, pixel 1507) for Seq2Seq E1–E4 (seed 42): encoder input (blue, bins 0–8), observed decoder values (green, bins 9–20, absent where no screened observation exists), autoregressive forecast (red) and the encoder bin reconstructed by M3 (grey). Dotted line, forecast issue at 62 DAS; upper axis, bin boundaries in DAS. The pixel identity is read from the Module 3.6 manifest (selection rule: most observed decoder bins, fewest reconstructed encoder bins, fixed before inspecting errors). NDVI, normalized difference vegetation index; DAS, days after sowing; M3, gap-filling method of Module 2.
 
 Pooled pixel-week metrics (`ndvi_metrics_Both.csv`, n = 32,851,485):
 
@@ -140,7 +144,7 @@ Weekly
 ## Figure index (`figures/`, PNG and PDF)
 
 - `ndviHorizon_Seq2Seq_{Both,2024,2025}.png`, `ndviHorizon_LightGBM_{Both,2024,2025}.png`: six metrics by decoder bin for E1–E4 and LightGBM E1–E4.
-- `benchmarkHorizonMetrics.png`, `trainingSeedVariability.png`, `contrastes_pareados_overlap.png`, `pixelLevelRrmseMap_field_17999.png`: copied Module 3.6 diagnostics (benchmark horizon, seed variability, paired contrasts by spatial overlap, pixel-level RRMSE map of the illustrative field).
+- `benchmarkHorizonMetrics.png`, `trainingSeedVariability.png`, `contrastes_pareados_overlap.png`, `singlePixelNdviTimeSeries.png`, `pixelLevelRrmseMap_field_17999.png`: copied Module 3.6 diagnostics (benchmark horizon, seed variability, paired contrasts by spatial overlap, single-pixel trajectory and pixel-level RRMSE map of the illustrative field).
 - `biomassObservedEstimated_{Seq2Seq,LightGBM,NDVI_benchmarks,direct,retrospective}.png`: observed versus estimated biomass by model family.
 - `biomassPredictiveComparison.png`: sorted pooled RRMSE bars.
 - `effectiveRUE.png`: effective RUE distribution by season.

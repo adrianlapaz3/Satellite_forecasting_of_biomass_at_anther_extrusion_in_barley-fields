@@ -5,11 +5,11 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator, StrMethodFormatter, PercentFormatter
-from .results import EXPERIMENTS, SEASONS, SHIFTS, name
+from .results import EXPERIMENTS, NDVI_MODELS, SEASONS, SHIFTS, name
 
 COLORS=dict(zip(EXPERIMENTS,["tab:blue","tab:orange","tab:green","tab:red"]))
 MARKERS=dict(zip(EXPERIMENTS,["o","s","^","D"]))
-SEASON_STYLE={2024:("tab:blue","o"),2025:("tab:orange","^")}
+SEASON_STYLE={2024:("tab:blue","o"),2025:("tab:orange","o")}
 UNIT=r"$\mathrm{kg\,ha^{-1}}$"
 
 
@@ -43,6 +43,49 @@ def horizon(h,season,folder,family="Seq2Seq",dpi=300):
         if i==0: ax.legend(frameon=False,fontsize=8)
     fig.suptitle(f"{family} NDVI forecasts — {season}",fontsize=11)
     return save(fig,folder,f"ndviHorizon_{family}_{season}",dpi)
+
+
+def benchmark_horizon(h,folder,dpi=300):
+    """Pooled horizon metrics with the original experiment colors and distinct model markers."""
+    pooled=h[h.growingSeason.eq("Both")]
+    baseline_colors={
+        "Parametric_curve":"#555555",
+        "Persistence":"#8c564b",
+        "Climatological_mean":"#9467bd",
+        "Anchored_climatology":"#17becf",
+    }
+    fig,axes=plt.subplots(2,1,figsize=(6,5.5),sharex=True,layout="constrained")
+    for ax,metric in zip(axes,("RRMSE","KGE")):
+        for model in NDVI_MODELS:
+            f=pooled[pooled.model.eq(model)].sort_values("weeklyBin")
+            if f.weeklyBin.tolist()!=list(range(9,21)):
+                plt.close(fig)
+                raise ValueError(f"Incomplete pooled horizon for {model}.")
+            if model in EXPERIMENTS:
+                color,style,marker=COLORS[model],"-","o"
+            elif model.startswith("LightGBM_"):
+                color,style,marker=COLORS[model.split("_",1)[1]],"--","^"
+            else:
+                color=baseline_colors[model]
+                style="--" if model=="Anchored_climatology" else "-"
+                marker=None
+            ax.plot(f.weeklyBin,f[metric],label=name(model),color=color,
+                    ls=style,marker=marker,lw=1.5,ms=3)
+        ax.set(ylabel=metric,xlim=(8.5,20.5),xticks=[10,12,14,16,18,20])
+        ax.tick_params(labelsize=8)
+        ax.yaxis.label.set_size(9)
+        if metric=="RRMSE":
+            ax.set_ylim(bottom=0)
+            ax.yaxis.set_major_formatter(PercentFormatter(100,decimals=0))
+    top=axes[0].secondary_xaxis("top")
+    top.set_xticks(np.arange(8.5,21,1))
+    top.set_xticklabels([str(b*7) for b in range(9,22)],rotation=45,ha="left",fontsize=7)
+    top.set_xlabel("DAS",fontsize=9)
+    axes[1].set_xlabel("Bin",fontsize=9)
+    # A longer sample line makes the dash pattern visible in the PDF and PNG.
+    axes[0].legend(fontsize=7,ncol=3,frameon=False,loc="upper left",
+                   handlelength=3.0,columnspacing=1.1)
+    return save(fig,folder,"benchmarkHorizonMetrics",dpi)
 
 
 def _math_label(label):

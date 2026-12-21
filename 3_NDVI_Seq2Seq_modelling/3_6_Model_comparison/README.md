@@ -56,7 +56,11 @@ Figure. Pixel-level RRMSE (%) over the twelve decoder bins for Seq2Seq E1–E4 (
 
 Figure. Huber loss (delta 0.05) per epoch of the primary seed (42) of E1–E4 on teacher-forced Train (2019–2023, green) and Validation (2026, red), from the `history.csv` files saved in 3.3 and verified against each `result.json`; curves end at the last epoch run before early stopping.
 
-The other notebook figures used by the manuscript are consolidated in `7_Results/figures`: `ndviHorizon_Seq2Seq_{Both,2024,2025}.png`, `ndviHorizon_LightGBM_{Both,2024,2025}.png`, `benchmarkHorizonMetrics.png`, `trainingSeedVariability.png`. The observed-versus-predicted hexbin densities, the single-pixel example, the field-performance figure and the per-bin NDVI maps of field 17999 are written by the notebook to `figures/` but are not bundled in this copy.
+<p align="center"><img src="figures/singlePixelNdviTimeSeries.png" width="640" alt="NDVI trajectory of one test pixel"></p>
+
+Figure. NDVI trajectory of one test pixel (field 17999, 2025, pixel 1507) for Seq2Seq E1–E4 (seed 42): encoder input (blue, bins 0–8), observed decoder values (green, bins 9–20, absent where no screened observation exists), autoregressive forecast (red) and the encoder bin reconstructed by M3 (grey). Dotted line, forecast issue at 62 DAS; upper axis, bin boundaries in DAS. Selection rule: maximum observed decoder bins, minimum reconstructed encoder bins, middle sorted pixel ID within the field, fixed before inspecting errors. NDVI, normalized difference vegetation index; DAS, days after sowing; M3, gap-filling method of module 2.
+
+All 17 figures written by the notebook are in `figures/` (PNG and PDF): `lossCurve`, `temporalEvolutionOfMetricsByExperiment_conSesgo{,_2024,_2025}`, `temporalEvolutionOfMetricsByLightGBM{,_2024,_2025}`, `benchmarkHorizonMetrics`, `observedPredictedNdvi`, `singlePixelNdviTimeSeries`, `trainingSeedVariability`, `fieldMeanRrmseBootstrap`, `contrastes_pareados_overlap`, `pixelLevelRrmseMap_field_17999` and `predictedAndObservedNdviMaps_field_17999_bins{09_12,13_16,17_20}`. The copies consolidated in `7_Results/figures` (`ndviHorizon_Seq2Seq_{Both,2024,2025}.png`, `ndviHorizon_LightGBM_{Both,2024,2025}.png`, `benchmarkHorizonMetrics.png`, `trainingSeedVariability.png`, `contrastes_pareados_overlap.png`, `pixelLevelRrmseMap_field_17999.png`) are the ones used by the manuscript.
 
 ## Outputs and validation
 

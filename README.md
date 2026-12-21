@@ -60,7 +60,11 @@ Valley filter for cloud-induced drops, per-bin interquartile outlier limits from
 | PP, PPac | log(1 + x) | z-score |
 | Q | clip to [p1, p99] | z-score |
 
-Qp was dropped from the encoder inputs in notebook 2_5 because its correlation with T is 0.99 at every aggregation level; the executed E3 and E4 therefore carry seven agroclimatic variables (the module-3 notebooks assert 8 and 11 encoder features). The figure with NDVI distributions per bin before and after cleaning is produced by notebook 2_2 (`2_Satellite_data_preparation/figures/dataCleaning/retrospective_run03/ndviDistributionsBeforeAfterCleaning.png`).
+Qp was dropped from the encoder inputs in notebook 2_5 because its correlation with T is 0.99 at every aggregation level; the executed E3 and E4 therefore carry seven agroclimatic variables (the module-3 notebooks assert 8 and 11 encoder features). The figure below, produced by notebook 2_2, shows the NDVI distributions per bin before and after the observation-level cleaning.
+
+![NDVI distributions before and after cleaning](2_Satellite_data_preparation/figures/dataCleaning/retrospective_run03/ndviDistributionsBeforeAfterCleaning.png)
+
+*Distributions of observed weekly NDVI per bin before (left) and after (right) cleaning, for the training (2019–2023), validation (2026) and test (2024–2025) partitions. Boxes, interquartile range and median; whiskers, 1.5 interquartile ranges; points, values beyond the whiskers. Blue, encoder bins 0–8; orange, decoder bins 9–20; the dashed line marks the forecast issue at 62 DAS.*
 
 ## Seq2Seq NDVI forecasting
 
@@ -118,6 +122,10 @@ RRMSE and KGE by test season (`ndvi_metrics_2024.csv`, `ndvi_metrics_2025.csv`):
 ![Metrics by decoder bin, Seq2Seq E1–E4](7_Results/figures/ndviHorizon_Seq2Seq_Both.png)
 
 *Forecast metrics (R², KGE, RRMSE, SMAPE, MBE, PBIAS) per decoder bin and DAS for Seq2Seq E1–E4, pooled test seasons. A positive MBE or PBIAS means the forecast overestimates NDVI in that bin.*
+
+![NDVI trajectory of one test pixel, Seq2Seq E1–E4](3_NDVI_Seq2Seq_modelling/3_6_Model_comparison/figures/singlePixelNdviTimeSeries.png)
+
+*NDVI trajectory of one test pixel (field 17999, 2025, pixel 1507) for Seq2Seq E1–E4 (seed 42): encoder input (blue, bins 0–8), observed decoder values (green, bins 9–20, absent where no screened observation exists), autoregressive forecast (red) and the encoder bin reconstructed by M3 (grey). Dotted line, forecast issue at 62 DAS; upper axis, bin boundaries in DAS. The pixel was selected before inspecting errors as the one of the field with the most observed decoder bins and the fewest reconstructed encoder bins (notebook 3.6).*
 
 ![Benchmark metrics by decoder bin](7_Results/figures/benchmarkHorizonMetrics.png)
 

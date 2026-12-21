@@ -33,6 +33,14 @@ Status of the acquisition inventory (notebook 1.1, run of 15 December 2026): 8,5
 | Daily NDVI available | 364 | 1,268 | 627 | 813 | 1,500 | 1,715 | 1,236 | 1,033 | 8,556 |
 | Daily weather available | 364 | 1,268 | 627 | 813 | 1,503 | 1,717 | 1,236 | 1,033 | 8,561 |
 
+![Field-level temporal quality control, field 17736 pixel 0](figures/ndviTemporalFiltering_17736_pixel0.png)
+
+*Field-level temporal quality control (notebook 1.1), field 17736, pixel 0, 2025 season. Grey dashed, pixel NDVI before the control; blue, retained pixel NDVI; red crosses, acquisitions flagged as isolated valleys of the field median NDVI (drop of at least 0.10 against both neighbours, neighbours at most 60 days apart); dotted line, sowing. For this pixel, 41 candidate observations, 38 retained, 3 flagged, 5 masked by QA60. NDVI, normalized difference vegetation index; QC, quality control.*
+
+![Pixel-level temporal quality control, field 17736 pixel 0](figures/ndviPixelFiltering_17736_pixel0_from20Das.png)
+
+*Pixel-level temporal quality control (notebook 1.1), same pixel. Grey dashed, series after the field-level control; blue, series after the pixel-level valley filter; red crosses, observations rejected as pixel valleys (25 and 113 DAS); shaded, protected period before 20 DAS where no valley is flagged; dotted line, sowing. 38 observations, 6 protected, 36 retained, 2 rejected (5.3 %). DAS, days after sowing; QC, quality control.*
+
 ## Weather and agroclimatic variables (notebook 1.2)
 
 Daily `T2M`, `PRECTOTCORR` and `ALLSKY_SFC_SW_DWN` are retrieved from the NASA POWER agroclimatology (AG) community for a representative point per field (arithmetic mean of the polygon vertices, `legacyVertexMean`). The configured download window is -10 to 62 DAS (73 days); files from the original acquisition cover a longer window and are reused as stored. Eight agroclimatic predictors are derived with a base temperature of 0 degrees C, so daily GDD equals mean temperature in every record audited (1,385,923 field-days, no day below 0 degrees C):
@@ -67,6 +75,10 @@ One record per field: UTM easting (E) and northing (N) in EPSG:32721 (WGS 84 / U
 ## Weekly binning (notebook 1.4)
 
 Daily values are aggregated to 22 bins of 7 days from 0 to 150 DAS (bin 21, 147-150 DAS, is partial and is discarded in module 2). Before averaging, a pixel-level temporal valley filter is applied to the daily NDVI retained after field-level control: an observation is flagged when it is at least 0.10 below the previous, the next and the mean of both neighbouring valid observations, the neighbours are at most 60 days apart and the observation is at or after 20 DAS; negative values surrounded by observations above 0.30 are also flagged. Up to three iterations are run. Observations before 20 DAS are protected because low NDVI at establishment can be real. Flagged values become missing. Across seasons the filter rejected between 0.58 % (2021) and 1.90 % (2026) of daily pixel observations. A bin is observed when at least one valid daily value remains; otherwise the original linear interpolation is applied and the bin is marked `isInterpolated = 1`, so module 2 can recover the observed bins by masking that flag. Both the valley filter and the interpolation use later observations, so operational forecasting would need to filter the input trajectory with data available up to 62 DAS only.
+
+![Weekly NDVI binning example, field 17736 pixel 0](figures/weeklyNdviInterpolationExample.png)
+
+*Weekly binning example (notebook 1.4), field 17736, pixel 0. Circles, observed weekly NDVI after quality control (bin mean of the retained daily values); cross, bin without valid observation filled by linear interpolation and flagged `isInterpolated = 1` (bin 4); dashed line, forecast issue at 62 DAS between bins 8 and 9. In this field 1,716 of 26,620 pixel-bins (6.45 %) are interpolated. NDVI, normalized difference vegetation index; DAS, days after sowing.*
 
 ## Output
 
