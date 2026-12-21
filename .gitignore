@@ -1,41 +1,34 @@
 # Research data
-/data/
-/1_Satellite_data_acquisition/data/
-/2_Satellite_data_preparation/data/
-
-# Exclude all data directories in current and future modules
-**/data/
-
-# Backups
-backup_*/
-**/backup_*/
-
-# Trained models and checkpoints
-**/models/
-**/checkpoints/
-*.keras
-*.h5
-*.hdf5
-*.pt
-*.pth
-*.joblib
-
-# Large datasets
+data/
 *.parquet
 *.npz
 *.npy
 *.pkl
 *.pickle
 
+# Trained models and checkpoints
+models/
+checkpoints/
+*.keras
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.joblib
+*.ckpt
+*.safetensors
+
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # Jupyter
 .ipynb_checkpoints/
 
-# Environments
+# Local environments
 .venv/
 venv/
 .env
@@ -52,30 +45,26 @@ service-account*.json
 *.tar
 *.gz
 *.7z
+*.rar
+*.xz
+*.bz2
+*.zst
 
 # Optuna databases
 *.db
 *.sqlite
 *.sqlite3
 
-# Temporary files
-.DS_Store
-Thumbs.db
-
-# Vast.ai local configuration and temporary files
-3_vast_config.local.sh
-.vast/
-.vast_control/
-.vast_downloads/
-.vast_notebook_backup/
-
-# Notebook recovery
-.recovered_module3/
-
-# Backup and temporary files
+# Backups and temporary files
+backup_*/
 *.bak
 *.log
 *:Zone.Identifier
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
 
 # Vast.ai infrastructure
 /3_vast_*
@@ -86,24 +75,10 @@ Thumbs.db
 # Temporary training test
 /3_NDVI_Seq2Seq_modelling/3_entrenarPrueba.py
 
-# Backups and temporary files
-*.bak
-*.log
-*:Zone.Identifier
-
-# Additional compressed files
-*.rar
-*.xz
-*.bz2
-*.zst
-
-# Manuscript under review (not part of the code release)
+# Manuscript under review
 /Article/
 
-# Editor settings
-/.vscode/
-
-# Internal protocol-B tooling (Spanish, mentions Vast)
+# Internal development tools
 /README_PROTOCOLO_B.md
 /README_GUARDADO_NOTEBOOKS.md
 /instalar_protocolo_B.py
