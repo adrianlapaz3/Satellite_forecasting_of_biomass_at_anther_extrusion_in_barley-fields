@@ -38,15 +38,17 @@ Values from the saved output of notebook 4.2 (section 4).
 
 Figure. Distributions of observed dry aboveground biomass (kg/ha) and days after sowing at Z65 for the 2024 and 2025 sampling points. AGB, aboveground biomass; DAS, days after sowing; Z65, Zadoks growth stage 65.
 
-## Point-level acquisition (notebook 4.3, missing in this copy)
+## Point-level acquisition (notebook 4.3)
 
-Notebook `4_3` is referenced by 4.1 and 4.4 but is not present in this copy of the repository. Its logic lives in `src/pointAcquisition.py`, which notebook 4.4 expects to have produced `data/esu/{early,reference,weather,dailyWeather,static}.parquet` and `data/esu/manifest.json`:
+`4_3_Satellite_data_acquisition.ipynb` drives `src/pointAcquisition.py` and produces `data/esu/{early,reference,weather,dailyWeather,static}.parquet` and `data/esu/manifest.json`. Each ESU is represented by the Sentinel-2 pixel containing its GPS centre; one raw series supplies two independently processed windows (0-62 DAS for the forecast, up to 160 DAS for retrospective analysis). Neither biomass nor the observed Z65 date enters any request. Saved run of 19 December 2026: 119 of 119 points acquired from Earth Engine (cache `gpsDailyV1`, 5 concurrent queries, median 2.0 s per point) and from NASA POWER, no failures; the coverage report is written to `data/acquisitionCoverage.csv`.
 
 - `inventory` reads `pointIndex.parquet` and rejects any inventory that is not exactly 64 + 55 points with unique identifiers and valid coordinates.
 - `sentinel` builds, per point, the Module 1 Sentinel-2 L2A collection (same collection id, cloud threshold, QA60 policy and 20 m resolution as in Module 1) from sowing to 160 DAS in Earth Engine, computes NDVI per acquisition and samples the single 20 m pixel containing the ESU centre on the B4 grid. Same-day tile overlaps keep the highest NDVI. No field-level statistic is computed, so the field-median filter of Module 1 does not apply to these series.
 - `power` downloads daily NASA POWER weather (temperature, precipitation, solar radiation) for -10 to 160 DAS at the point coordinates with the Module 1 downloader; `climate` derives the agroclimatic variables up to 62 DAS; `descriptors` projects UTM easting and northing and the sowing day of year.
 - `splitDaily` separates the daily NDVI at 62 DAS before any filtering or interpolation. `weekly` then applies the Module 1 pixel valley filter and 7-day binning independently to the early series (truncated at 62 DAS, 9 bins) and to the retrospective series (160 DAS, 21 bins used downstream). This is a known asymmetry: training encoders in Modules 1–2 were valley-filtered over the full season, whereas the point encoders are filtered after truncation.
 - Results are cached per point under `data/esu/<kind>/` with a SHA-256 key, and `export` writes the five tables plus a manifest with their hashes and the acquisition settings.
+
+Points with an observed (not interpolated) NDVI value per encoder bin in the saved run: 65, 51, 84, 86, 88, 102, 93, 73 and 90 for bins 0 to 8, out of 119.
 
 `src/pointInputs.py` is an older alternative that reused Module 1 field extractions and a legacy POWER cache; no notebook in this copy imports it. `src/sampling.py` holds the inventory checks, the biomass audit and the two figures above.
 
@@ -65,7 +67,7 @@ Notebook `4_3` is referenced by 4.1 and 4.4 but is not present in this copy of t
 
 1. `4_1_Plant_sampling_at_Z65.ipynb`: reads `data/samplingPoints.csv` at the project root (or `ARTICLE_ROOT`), writes `pointIndex.parquet`, `endpoints.parquet` and `figures/StudyArea.{png,pdf}`. The map needs internet access (OpenStreetMap HOT basemap via contextily) and the Module 1 field polygon inventory.
 2. `4_2_Biomass_determination.ipynb`: same source table; writes `observedBiomass.parquet`, `biomassSummary.csv` and `figures/biomassDasDistribution.{png,pdf}`.
-3. Point acquisition (notebook 4.3, absent here; `src/pointAcquisition.py`): requires an authenticated Earth Engine project (`ee.Initialize(project=...)`) and access to the NASA POWER daily point API; both are cached, so a complete `data/esu/` cache runs offline.
+3. `4_3_Satellite_data_acquisition.ipynb`: requires an authenticated Earth Engine project (`EARTH_ENGINE_PROJECT` or the project of notebook 1.1) and access to the NASA POWER daily point API; both are cached, so with `online = False` a complete `data/esu/` cache runs offline.
 4. `4_4_Satellite_data_preparation.ipynb`: requires the Module 2 outputs under `2_Satellite_data_preparation/data/` and the `data/esu/` tables; fails if the manifest hashes or the Module 2 protocol do not match.
 
 Local research data (`data/`) are excluded from the repository. The notebooks import the module package (`4_Biomass_data_acquisition.src`) and locate the repository root automatically.

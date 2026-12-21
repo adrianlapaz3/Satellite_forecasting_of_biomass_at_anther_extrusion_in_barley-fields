@@ -6,7 +6,7 @@
 
 Read the frozen Test artifacts of 3.4 (Seq2Seq E1–E4, six seeds each) and 3.5 (LightGBM E1–E4, parametric curve, persistence, climatological mean, anchored climatology), verify them against their manifests and compare the twelve models without fitting or selecting anything (`src/modelComparison.py`, figures in `src/visualization.py`). Test is 2024 and 2025 (4,339,664 forecast pixels; 32,851,485 primary observed decoder pixel-bins). Three distinct quantities are kept apart: pooled pixel-bin metrics, equal-weight field-level RRMSE with field-cluster bootstrap uncertainty, and training-seed variability of the Seq2Seq replicates.
 
-The notebook `3_6_Model_comparison.ipynb` is not bundled in this copy (authors' working copy only). Its exported tables and figures are the ones consolidated in `7_Results/tables` and `7_Results/figures`, from which every number below is taken.
+The notebook [`3_6_Model_comparison.ipynb`](3_6_Model_comparison.ipynb) is included with its saved outputs. It verifies the temporal partition protocol of the compact dataset, loads the 24 Seq2Seq runs (E1–E4 × seeds 42, 11, 22, 33, 44, 55) and the eight benchmark configurations, checks every evaluation protocol against the training protocol and `result.json` of each seed, and exports 72 tables and 34 figure files (PNG and PDF) to `data/tables` and `figures/`, fingerprinted in `data/comparisonManifest.json` next to `data/comparisonProtocol.json`. Of those exports only `figures/lossCurve.{png,pdf}` is bundled here; the tables and the remaining figures are the ones consolidated in `7_Results/tables` and `7_Results/figures`, from which every number below is taken. The notebook also records that, because development (Train 2019–2023 and Validation 2026) includes a season later than Test (2024–2025), the Test evaluation is retrospective rather than strictly forward in time.
 
 ## Procedure
 
@@ -14,7 +14,8 @@ The notebook `3_6_Model_comparison.ipynb` is not bundled in this copy (authors' 
 2. `fieldMatrix` builds the common field-season × model matrix of field RRMSE (primary references, seed 42 for Seq2Seq); a field-season needs at least 5 observed references. Coverage (`ndvi_field_coverage.csv`): 2,909 field-seasons, 2,908 eligible, 1 excluded (2025); 1,686 in 2024 and 1,222 in 2025.
 3. `bootstrapMeans`/`compareFields` resample field-seasons with replacement, stratified by season, 2,000 resamples, seed 42, equal field weights; percentile 95 % intervals for each model mean and for every pairwise difference (`ndvi_field_*_estimates.csv`, `ndvi_field_*_contrasts.csv` for Seq2Seq; `ndvi_all_field_estimates_*.csv`, `ndvi_all_field_contrasts_*.csv` for all twelve models).
 4. `seedSummary` gives mean ± SD over replicate seeds 11, 22, 33, 44, 55 (`ndvi_seed_variability.csv`); `screeningSensitivity` contrasts primary and complementary masks (`ndvi_reference_screening.csv`); `reproducibilityTables` recovers the settings and histories actually used.
-5. `strataAnalysis` averages field RRMSE by sowing window and cultivar from the original field inventory (`ndvi_strata.csv`, `sowingDateCorrelations.csv`); `overlapAnalysis` splits Test fields by their maximum polygon overlap with any development field (thresholds 0.10 and 0.50; 10,000 resamples per group) and bootstraps high-minus-low differences (`spatial_overlap.csv`, `spatialOverlapContrasts.csv`).
+5. `strataAnalysis` averages field RRMSE by sowing window and cultivar from the original field inventory (`ndvi_strata.csv`, `sowingDateCorrelations.csv`); `overlapAnalysis` splits Test fields by their maximum polygon overlap with any development field (thresholds 0.10 and 0.50; 10,000 resamples per group) and bootstraps high-minus-low differences (`spatial_overlap.csv`, `spatialOverlapContrasts.csv`). Both diagnostics ran to completion in the saved run.
+6. Figures (`src/visualization.py`, 1300 dpi): loss curves of the primary seed from the 3.3 `history.csv` files, horizon metrics by season for the Seq2Seq and LightGBM families, benchmark horizon metrics, observed-versus-predicted hexbin densities, a single-pixel example chosen by observed support (row 3271, field 13912, pixel 1, 2024, 9 valid decoder references), seed variability, field-level performance, the overlap contrasts and the pixel-level maps of field 17999 (coordinates joined from `1_Satellite_data_acquisition/data/dailyNdvi/17999_dailyNdviPolygon.parquet`, EPSG:32721).
 
 ## Main results, 2024 + 2025 pooled, primary references
 
@@ -43,23 +44,23 @@ Spatial recurrence (`spatialOverlapContrasts.csv`, threshold 0.10: 1,716 low-ove
 
 ## Figures
 
-![Paired contrasts by spatial overlap](../../7_Results/figures/contrastes_pareados_overlap.png)
+<p align="center"><img src="../../7_Results/figures/contrastes_pareados_overlap.png" width="640" alt="Paired contrasts by spatial overlap"></p>
 
-*Paired field-level RRMSE differences E2 − E1, E4 − E3 and E4 − E1 (percentage points, 2024 and 2025 pooled) for Test field-seasons with low (≤ 0.10) and high (> 0.10) maximum polygon overlap with development fields. Boxes: interquartile range and median; triangles: mean; whiskers without outliers. RRMSE, relative root mean square error.*
+Figure. Paired field-level RRMSE differences E2 − E1, E4 − E3 and E4 − E1 (percentage points, 2024 and 2025 pooled) for Test field-seasons with low (≤ 0.10) and high (> 0.10) maximum polygon overlap with development fields. Boxes: interquartile range and median; triangles: mean; whiskers without outliers. RRMSE, relative root mean square error.
 
-![Pixel-level RRMSE map, field 17999](../../7_Results/figures/pixelLevelRrmseMap_field_17999.png)
+<p align="center"><img src="../../7_Results/figures/pixelLevelRrmseMap_field_17999.png" width="640" alt="Pixel-level RRMSE map, field 17999"></p>
 
-*Pixel-level RRMSE (%) over the twelve decoder bins for Seq2Seq E1–E4 (seed 42) in the illustrative field 17999 (Sentinel-2, 20 m), from `pixelMetrics.npy`; the field was chosen for display, not by Test accuracy. RRMSE, relative root mean square error.*
+Figure. Pixel-level RRMSE (%) over the twelve decoder bins for Seq2Seq E1–E4 (seed 42) in the illustrative field 17999 (Sentinel-2, 20 m, EPSG:32721), from `pixelMetrics.npy`; the field was fixed before inspecting errors. RRMSE, relative root mean square error.
 
-![Training and validation loss curves](figures/lossCurve.png)
+<p align="center"><img src="figures/lossCurve.png" width="560" alt="Training and validation loss curves"></p>
 
-*Huber loss (delta 0.05) per epoch for the primary seed of E1–E4, training (teacher-forced) and Validation 2026, recovered from the saved `history.csv` files. The stopping epoch is chosen on autoregressive Validation RRMSE, not on this loss.*
+Figure. Huber loss (delta 0.05) per epoch of the primary seed (42) of E1–E4 on teacher-forced Train (2019–2023, green) and Validation (2026, red), from the `history.csv` files saved in 3.3 and verified against each `result.json`; curves end at the last epoch run before early stopping.
 
-Further figures used by the manuscript are in `7_Results/figures`: `ndviHorizon_Seq2Seq_{Both,2024,2025}.png`, `ndviHorizon_LightGBM_{Both,2024,2025}.png`, `benchmarkHorizonMetrics.png`. Observed-versus-predicted NDVI scatter plots and the per-bin NDVI maps of field 17999 are produced by the unbundled notebook and are not included in this copy.
+The other notebook figures used by the manuscript are consolidated in `7_Results/figures`: `ndviHorizon_Seq2Seq_{Both,2024,2025}.png`, `ndviHorizon_LightGBM_{Both,2024,2025}.png`, `benchmarkHorizonMetrics.png`, `trainingSeedVariability.png`. The observed-versus-predicted hexbin densities, the single-pixel example, the field-performance figure and the per-bin NDVI maps of field 17999 are written by the notebook to `figures/` but are not bundled in this copy.
 
 ## Outputs and validation
 
-The notebook writes CSV and LaTeX tabular fragments (`exportTable`) that 7_Results copies after manifest verification. Individual observed and predicted arrays, trained weights and `data/` directories are not bundled. `python 3_NDVI_Seq2Seq_modelling/src/testModelComparison.py` runs a synthetic end-to-end `unittest` suite (artifact loading, bootstrap statistics, plotting) without any ML runtime.
+The notebook writes CSV and LaTeX tabular fragments (`exportTable`) that 7_Results copies after manifest verification; it refuses to rerun if `comparisonProtocol.json` changed and removes the manifest until every output is complete. Its recorded limitations: field-season bootstrap intervals are conditional on the evaluated Test population and ignore training variability and cross-season spatial dependence; the primary/complementary sensitivity does not rerun the crop-domain filter; no capacity-matched Seq2Seq retraining is included. Individual observed and predicted arrays, trained weights and `data/` directories are not bundled. `python 3_NDVI_Seq2Seq_modelling/src/testModelComparison.py` runs a synthetic end-to-end `unittest` suite (artifact loading, bootstrap statistics, plotting) without any ML runtime.
 
 ## References
 

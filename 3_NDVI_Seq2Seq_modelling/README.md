@@ -23,24 +23,24 @@ Feature lists are read from `datasetConfiguration.json` (`experimentFeatures`), 
 
 ## Data partition (temporal protocol, run of 18 December 2026)
 
-| Partition | Seasons | Field-seasons | Pixels | Supervised trajectories |
+| Partition | Seasons | Field-seasons assigned (retained) | Pixels | Supervised trajectories |
 | --- | --- | --- | --- | --- |
-| Train | 2019–2023 | 4,575 | 6,117,844 | 6,103,907 |
-| Validation | 2026 | 1,033 | 1,589,790 | 1,582,263 |
-| Test | 2024–2025 | 2,953 | 4,339,664 | observed decoder pixel-bins: 32,851,485 |
+| Train | 2019–2023 | 4,575 (4,399) | 6,117,844 | 6,103,907 |
+| Validation | 2026 | 1,033 (1,011) | 1,589,790 | 1,582,263 |
+| Test | 2024–2025 | 2,953 (2,909) | 4,339,664 | observed decoder pixel-bins: 32,851,485 |
 
-Train fits weights; Validation (2026) selects hyperparameters (3.2) and the stopping epoch (3.3) and is therefore part of development, not an independent set. Spatial overlap between seasons is allowed and reported: 490 of the 1,033 validation fields overlap a training field and 357 share an identical polygon (notebook 2.1). Because 2026 is used in development, the evaluation on 2024–2025 is retrospective rather than a strictly forward-in-time forecast. Earlier results from the random 80:20 field split (2025 as sole test season) are superseded and must not be mixed with the numbers below.
+Retained field-seasons are those with at least one forecast-eligible pixel series after the module-2 filters (population table of notebook 2.5). Train fits weights; Validation (2026) selects hyperparameters (3.2) and the stopping epoch (3.3) and is therefore part of development, not an independent set. Spatial overlap between seasons is allowed and reported: 490 of the 1,033 validation fields overlap a training field and 357 share an identical polygon (notebook 2.1). Because 2026 is used in development, the evaluation on 2024–2025 is retrospective rather than a strictly forward-in-time forecast. Earlier results from the random 80:20 field split (2025 as sole test season) are superseded and must not be mixed with the numbers below.
 
 ## Stages
 
 | Stage | Role | Notebooks bundled here |
 | --- | --- | --- |
-| [3.1 Horizon and dataset construction](3_1_Horizon_construction/README.md) | Horizons, compact arrays, reconstructed targets, 10 % development sample | No (`3_1_Horizon_construction.ipynb`, `3_1_2_Modeling_dataset_construction.ipynb` are in the authors' working copy) |
+| [3.1 Horizon and dataset construction](3_1_Horizon_construction/README.md) | Horizons, compact arrays, reconstructed targets, 10 % development sample | `3_1_1_Horizon_construction`, `3_1_2_Modeling_dataset_construction` |
 | [3.2 Hyperparameter optimization](3_2_Hyperparameter_optimization/README.md) | Optuna TPE, 25 trials per experiment on the 10 % sample | `3_2_E1`–`3_2_E4` |
 | [3.3 Model training](3_3_Model_training/README.md) | Final fit per experiment, seed 42 plus five replicates | `3_3_E1`–`3_3_E4` |
 | [3.4 Experiment evaluation](3_4_Experiment_evaluation/README.md) | Autoregressive Test forecasts and metrics | `3_4_E1`–`3_4_E4` |
-| [3.5 Benchmark models](3_5_Benchmark_models/README.md) | Persistence, climatologies, parametric curve, LightGBM | `3_5_3_LightGBM` only (`3_5_1`, `3_5_2` not bundled) |
-| [3.6 Model comparison](3_6_Model_comparison/README.md) | Paired field contrasts, seed and overlap diagnostics | No (`3_6_Model_comparison.ipynb` not bundled) |
+| [3.5 Benchmark models](3_5_Benchmark_models/README.md) | Persistence, climatologies, parametric curve, LightGBM | `3_5_1_Reference_models`, `3_5_2_Parametric_curve`, `3_5_3_LightGBM` |
+| [3.6 Model comparison](3_6_Model_comparison/README.md) | Paired field contrasts, seed and overlap diagnostics | `3_6_Model_comparison` |
 
 ## Test results, pooled 2024–2025 (primary seed 42)
 

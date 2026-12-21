@@ -18,7 +18,7 @@ Status, 20 December 2026. All seven modules have been executed under the tempora
 
 ![Workflow of the study](figures/SystemArchitecture_APAR_RUE.png)
 
-*Workflow diagram of the manuscript, from data acquisition to Seq2Seq NDVI forecasting and APAR–RUE biomass estimation. The diagram shows six stages; the repository splits them into the seven folders listed above (module 6 adds the weekly maps and module 7 the consolidation). NDVI, normalized difference vegetation index; Rs, global solar radiation; PAR, photosynthetically active radiation; fAPARg, fraction of PAR absorbed by green canopy tissue; APAR, absorbed PAR; AAPAR, accumulated APAR; RUE, radiation use efficiency; DAS, days after sowing.*
+*Workflow diagram of the manuscript, from data acquisition to Seq2Seq NDVI forecasting and APAR–RUE biomass estimation. The six modules and their numbered steps correspond to the folders and notebooks 1 to 6 listed above; module 7 only consolidates their tables and figures. NDVI, normalized difference vegetation index; Val., validation; Z65, Zadoks growth stage 65 (anther extrusion); Rs, global solar radiation; PAR, photosynthetically active radiation; fAPARg, fraction of PAR absorbed by green canopy tissue; APAR, absorbed PAR; AAPAR, accumulated APAR; RUE, radiation use efficiency; DAS, days after sowing.*
 
 ## Study design and temporal partition
 
@@ -26,13 +26,13 @@ Commercial malting barley fields monitored by Maltería Uruguay S.A. over the 20
 
 The partition is by growing season, so that no field-season of a test season contributes to any fitted quantity.
 
-| Partition | Seasons | Field-seasons | Pixel series | Role |
+| Partition | Seasons | Field-seasons assigned (retained) | Pixel series | Role |
 | --- | --- | ---: | ---: | --- |
-| Training | 2019–2023 | 4,575 | 6,117,844 | Model fitting; all preprocessing statistics (outlier limits, z-scores, climatologies, gap-filling selection) |
-| Validation | 2026 | 1,033 | 1,589,790 | Optuna hyperparameter search and early stopping |
-| Test | 2024, 2025 | 2,953 | 4,339,664 | NDVI evaluation; the 119 biomass points fall in these two seasons |
+| Training | 2019–2023 | 4,575 (4,399) | 6,117,844 | Model fitting; all preprocessing statistics (outlier limits, z-scores, climatologies, gap-filling selection) |
+| Validation | 2026 | 1,033 (1,011) | 1,589,790 | Optuna hyperparameter search and early stopping |
+| Test | 2024, 2025 | 2,953 (2,909) | 4,339,664 | NDVI evaluation; the 119 biomass points fall in these two seasons |
 
-Counts come from the partition report of notebook 2_1 and the dataset manifest of module 2. The 2026 validation season is not spatially independent of training: 357 of its 1,033 field-seasons share an identical polygon with a 2019–2023 field. It is a validation set for selection, not a second test. An earlier design (random 80:20 split of 2020–2024 fields, 2025 as sole test season) was abandoned because a within-season validation did not control the generalization to unseen seasons; nothing from that design remains in the tables of this repository.
+Assigned counts come from the partition report of notebook 2_1; retained counts are the fields that keep at least one forecast-eligible pixel series after the quality filters of module 2 (population table of notebook 2_5), and the pixel series are counted over them. The 2026 validation season is not spatially independent of training: 357 of its 1,033 field-seasons share an identical polygon with a 2019–2023 field. It is a validation set for selection, not a second test. An earlier design (random 80:20 split of 2020–2024 fields, 2025 as sole test season) was abandoned because a within-season validation did not control the generalization to unseen seasons; nothing from that design remains in the tables of this repository.
 
 ![Study area](4_Biomass_data_acquisition/figures/StudyArea.png)
 
@@ -60,7 +60,7 @@ Valley filter for cloud-induced drops, per-bin interquartile outlier limits from
 | PP, PPac | log(1 + x) | z-score |
 | Q | clip to [p1, p99] | z-score |
 
-Qp was dropped from the encoder inputs in notebook 2_5 because its correlation with T is 0.99 at every aggregation level; the executed E3 and E4 therefore carry seven agroclimatic variables (the module-3 notebooks assert 8 and 11 encoder features). The manuscript figure with NDVI boxplots per bin before and after cleaning is produced by notebook 2_2 and is not bundled in this copy.
+Qp was dropped from the encoder inputs in notebook 2_5 because its correlation with T is 0.99 at every aggregation level; the executed E3 and E4 therefore carry seven agroclimatic variables (the module-3 notebooks assert 8 and 11 encoder features). The figure with NDVI distributions per bin before and after cleaning is produced by notebook 2_2 (`2_Satellite_data_preparation/figures/dataCleaning/retrospective_run03/ndviDistributionsBeforeAfterCleaning.png`).
 
 ## Seq2Seq NDVI forecasting
 
@@ -366,7 +366,7 @@ Weekly summary over the 2,943 pixels of the field (`weekly_biomass_17999_E3_seed
 
 ## Reproducibility and data availability
 
-The repository holds notebooks, source modules, derived tables and figures. Field polygons, management records, pixel series, trained weights, Optuna databases and point-level measurements are not included (`.gitignore` excludes every `data/` folder and model artifact); reproducing the numbers requires the confidential field database of Maltería Uruguay S.A. and the saved model artifacts. Notebooks that exist only in the authors' working copy and are absent here: 2_5, 3_1_1, 3_1_2, 3_5_1, 3_5_2 and 3_6, together with their manifests. The module READMEs state what each missing notebook does.
+The repository holds notebooks, source modules, derived tables and figures. Field polygons, management records, pixel series, trained weights, Optuna databases and point-level measurements are not included (`.gitignore` excludes every `data/` folder and model artifact); reproducing the numbers requires the confidential field database of Maltería Uruguay S.A. and the saved model artifacts. All notebooks of the seven modules are included (added on 21 December 2026: 2_5, 3_1_1, 3_1_2, 3_5_1, 3_5_2, 3_6 and 4_3); their manifests and `data/` outputs are not.
 
 Before public release, check that embedded notebook outputs and spatial figures contain no restricted field information.
 

@@ -96,3 +96,19 @@ Thumbs.db
 *.xz
 *.bz2
 *.zst
+
+# Manuscript under review (not part of the code release)
+/Article/
+
+# Editor settings
+/.vscode/
+
+# Internal protocol-B tooling (Spanish, mentions Vast)
+/README_PROTOCOLO_B.md
+/README_GUARDADO_NOTEBOOKS.md
+/instalar_protocolo_B.py
+/ejecutar_preparacion_B.py
+/verificar_protocolo_B.py
+/3_instalar_guardado_notebooks.py
+/expected_original_sha256.json
+/expected_sources.json

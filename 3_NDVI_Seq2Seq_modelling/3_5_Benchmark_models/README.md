@@ -8,17 +8,19 @@ Provide the comparison set for the Seq2Seq experiments on the same Test partitio
 
 ## Models
 
-### 3.5.1 Reference models (`src/referenceModels.py`)
+### 3.5.1 Reference models (`src/referenceModels.py`, [`3_5_1_Reference_models.ipynb`](3_5_1_Reference_models.ipynb))
 
 - Persistence: the last encoder value (bin 8) repeated over bins 9–20.
 - Climatological mean (main): per-bin mean of observed NDVI in supervised Train rows, equal weight per valid pixel position, bins 8–20 (`trainClimatology.csv`). Validation and Test never enter the climatology.
 - Anchored climatology (supplementary): last encoder value plus the Train climatology increment from bin 8 to bin j.
 
-The notebook `3_5_1_Reference_models.ipynb` is not bundled in this copy (authors' working copy only); the module and `testReferenceModels.py` describe its behaviour.
+The notebook (saved outputs included) estimates the Train climatology with `fitClimatology` (13 bins, 3.1–4.4 million observed pixel values per bin), verifies the three forecast functions on two illustrative encoders, freezes `referenceProtocol.json` (SHA-256 `4a20e080…`) and `trainClimatology.csv` before Test is opened, binds the Test fingerprints in `referenceEvaluationProtocol.json` and scores the three models on the 4,339,664 Test rows. Predictions outside [0, 1], retained unclipped: 0 for persistence and the climatological mean, 2,558,768 for anchored climatology. Exports: `evaluatedReferenceModels.json`, `referenceSummary.csv`, `referenceHorizonSummary.csv` and three figures (climatology, illustrative forecasts, metrics by decoder bin). Persistence and the climatological mean are the main references; anchored climatology is supplementary regardless of its Test score. The notebook states that, because development includes the 2026 season, the Test evaluation is retrospective rather than strictly forward in time; `testReferenceModels.py` covers the same functions synthetically.
 
-### 3.5.2 Parametric curve (`src/parametricCurve.py`)
+### 3.5.2 Parametric curve (`src/parametricCurve.py`, [`3_5_2_Parametric_curve.ipynb`](3_5_2_Parametric_curve.ipynb))
 
-A population double-logistic curve is fitted to the Train observed per-bin profile (bins 0–20). For each Test pixel the curve is adapted from the nine encoder values only, with a ridge penalty towards the population parameters. Six candidates (adaptation of amplitude only or basal level plus amplitude; penalty 0.001, 0.01, 0.1) are compared on pooled observed Validation RRMSE; the selected candidate is frozen in `parametricProtocol.json`. The notebook `3_5_2_Parametric_curve.ipynb` is not bundled.
+A population double-logistic curve is fitted to the Train observed per-bin profile (bins 0–20). For each Test pixel the curve is adapted from the nine encoder values only, with a ridge penalty towards the population parameters. Six candidates (adaptation of amplitude only or basal level plus amplitude; penalty 0.001, 0.01, 0.1) are compared on pooled observed Validation RRMSE; the selected candidate is frozen in `parametricProtocol.json`.
+
+The notebook (saved outputs included) fits the population curve by count-weighted nonlinear least squares to the 21 Train bin means from nine deterministic starts (all converged): basal 0.189, amplitude 0.699, rise midpoint 5.33, decline midpoint 20.12, rise scale 2.22 and decline scale 1.41 weekly bins, weighted RMSE to the means 0.0059. The shape stays fixed; only the coefficients are adapted per pixel by a vectorised constrained quadratic solve (b ≥ 0, A ≥ 0, b + A ≤ 1), so the curve need not pass through the last encoder value and no timing or senescence parameter is adjusted. Selection on the 1,582,263 supervised Validation pixels (8,162,832 primary references): amplitude only with penalty 0.1 wins (RRMSE 21.121 %), ahead of basal plus amplitude 0.1 (21.124 %), basal plus amplitude 0.01 (24.73 %), amplitude 0.01 (25.64 %), basal plus amplitude 0.001 (25.86 %) and amplitude 0.001 (26.36 %). The frozen protocol (SHA-256 `48ff0a32…`) is written with `trainProfile.csv` and `validationCandidates.csv`; the Test run (`parametricEvaluationProtocol.json`) produced 0 predictions outside [0, 1] and exports `evaluatedParametricModel.json`, `parametricSummary.csv`, `parametricHorizonSummary.csv` and four figures. The notebook also reports the complementary-reference RRMSE (26.80 % pooled, 27.00 % in 2024, 26.60 % in 2025).
 
 ### 3.5.3 LightGBM direct multi-horizon regressors (`src/lightgbmBenchmark.py`, [`3_5_3_LightGBM.ipynb`](3_5_3_LightGBM.ipynb))
 
@@ -50,7 +52,7 @@ Equal-weight field-level means and paired field-cluster bootstrap contrasts betw
 
 ## Run
 
-Execute `3_5_3_LightGBM.ipynb` from the repository root with `ARTICLE_ROOT` set; it reads the compact dataset and sampling indices from 3.1, trains the four experiments in independent CPU processes (32 LightGBM threads each), evaluates on Test and exports `evaluatedLightGBMModels.json`, `lightgbmSummary.csv` and `lightgbmHorizonSummary.csv`. Completed experiments are reused after fingerprint verification. The reference and parametric notebooks follow the same freeze-then-evaluate sequence through `freezeReferenceProtocol`/`evaluateReference` and `freezeParametricProtocol`/`evaluateParametric`. This folder's `figures/` directory is empty in this copy; the consolidated figures live in `7_Results/figures`.
+Execute `3_5_3_LightGBM.ipynb` from the repository root with `ARTICLE_ROOT` set; it reads the compact dataset and sampling indices from 3.1, trains the four experiments in independent CPU processes (32 LightGBM threads each), evaluates on Test and exports `evaluatedLightGBMModels.json`, `lightgbmSummary.csv` and `lightgbmHorizonSummary.csv`. Completed experiments are reused after fingerprint verification. `3_5_1_Reference_models.ipynb` and `3_5_2_Parametric_curve.ipynb` run the same way on CPU only (no GPU), reuse the compact dataset after `verifyTemporalCompact`, and follow the same freeze-then-evaluate sequence through `freezeReferenceProtocol`/`evaluateReference` and `freezeParametricProtocol`/`evaluateParametric`, writing to `data/Reference_models` and `data/Parametric_curve` (about 1.20 GB and 0.40 GB of NumPy arrays). This folder's `figures/` directory is empty in this copy; the three notebooks save their figures there when executed, and the consolidated figures live in `7_Results/figures`.
 
 ## Validation
 

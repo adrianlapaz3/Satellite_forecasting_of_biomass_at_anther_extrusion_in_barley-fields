@@ -4,7 +4,7 @@
 
 ## Protocol
 
-One Optuna study per experiment (TPE sampler, seed 42, 25 trials, no pruning) on the fixed 10 % per-field sample of Train (608,406 trajectories) and Validation (157,766 trajectories) built in stage 3.1. The objective is the autoregressive RRMSE on the observed Validation (2026) references. All trials share the same development indices and initialization seed; the first trial evaluates the initial candidate (hidden 128, learning rate 1e-3, L2 1e-4). Test is never read.
+One Optuna study per experiment (TPE sampler, seed 42, 10 start-up trials, constant-liar policy with a single ask-tell coordinator, 25 trials, no pruning) on the fixed 10 % per-field sample of Train (608,406 trajectories) and Validation (157,766 trajectories) built in stage 3.1. The objective is the autoregressive RRMSE on the observed Validation (2026) references of that sample (814,174 pixel-weeks). All trials share the same development indices and initialization seed; the first trial evaluates the initial candidate (hidden 128, learning rate 1e-3, L2 1e-4). The budget counts attempted trials; in the saved runs all 25 trials of each experiment completed. Test is never read.
 
 | Hyperparameter | Search space |
 | --- | --- |
@@ -29,6 +29,10 @@ Fixed settings: encoder 9 steps, decoder 12 steps, Huber loss (delta 0.05), grad
 
 Values are the `bestHyperparameters.json` outputs printed by each notebook. The subset RRMSE and epoch are diagnostic only: the final models (3.3) are retrained on the full supervised Train and select their own stopping epoch on the full Validation partition. The selected L2 values sit at the lower bound for E1 and near the upper bound for E2 and E3, so the L2 range could be revisited; this was not done in the current run.
 
+<p align="center"><img src="figures/3_2_E2/cell_23_output_03.png" width="640" alt="Optuna trials of E2"></p>
+
+Figure. Optuna study of E2: autoregressive Validation RRMSE (%) of each completed trial (points) and best value so far (step line) over the 25 trials; the minimum is trial 22 (11.88 %). RRMSE, relative root mean square error.
+
 ## Notebooks
 
 - [`3_2_E1.ipynb`](3_2_E1.ipynb)
@@ -36,7 +40,7 @@ Values are the `bestHyperparameters.json` outputs printed by each notebook. The 
 - [`3_2_E3.ipynb`](3_2_E3.ipynb)
 - [`3_2_E4.ipynb`](3_2_E4.ipynb)
 
-Each notebook verifies the 3.1 fingerprints and the temporal protocol (`partitionPolicy: temporalHoldout2026`), runs a development-only smoke fit, executes or resumes the study (`src/hyperparameterOptimization.py`; the coordinator is the sole Optuna database writer, workers may run on several GPUs through `src/parallelExecution.py`), then exports the selected configuration, scheduler policy and software versions for notebook 3.3. In `load` mode the notebook displays the saved trial table and history without refitting. The per-trial figures (`<E>_optunaTrials`, `<E>_bestTrialHistory`) are saved under `figures/`, which is not present in this repository copy; the study databases and trial weights stay in `data/`.
+Each notebook verifies the 3.1 fingerprints and the temporal protocol (`partitionPolicy: temporalHoldout2026`), runs a development-only smoke fit, executes or resumes the study (`src/hyperparameterOptimization.py`; the coordinator is the sole Optuna database writer, workers may run on several GPUs through `src/parallelExecution.py`), then exports the selected configuration, scheduler policy and software versions for notebook 3.3. In `load` mode the notebook displays the saved trial table and history without refitting. Each notebook saves two figures under [`figures/`](figures/): `<E>_optunaTrials` (objective of each completed trial and best-so-far trajectory) and `<E>_bestTrialHistory` (teacher-forced Train and Validation loss, and autoregressive Validation RRMSE with the selected epoch, for the best trial). The copies that correspond to the saved notebook outputs are `figures/3_2_E*/cell_23_output_03.png` (trials) and `cell_23_output_04.png` (best-trial history); the top-level `E*_optunaTrials.{png,pdf}` and `E*_bestTrialHistory.{png,pdf}` in this copy predate the executed notebooks and show objective values that differ from their trial tables (for example a minimum near 10.8 % for E2 instead of 11.88 %), so they should not be read as the current study. The study databases, `optimizationTrials.csv`, per-trial `history.csv` and trial weights stay in `data/`, which is not bundled.
 
 ## References
 
