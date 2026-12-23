@@ -1,67 +1,52 @@
-# 3.4. Experiment evaluation
+# Experiment evaluation
 
-[NDVI modelling overview](../README.md) · [Repository overview](../../README.md)
+## Revised NDVI evaluation
 
-## Protocol
+A post hoc sowing-date review identified one field dated 9 December 2024. All 402 trajectories from this field were excluded from every configuration. The original record is preserved separately. The 2019–2023 training seasons and 2026 validation season are unchanged. The retrospective Test seasons are 2024 and 2025. The retained Test population contains 4,339,262 forecast trajectories and 4,335,474 supervised trajectories across 2,908 and 2,907 field-seasons, respectively.
 
-The six frozen Seq2Seq networks of each experiment (primary seed 42; replicate seeds 11, 22, 33, 44, 55, trained in 3.3) are evaluated once on the Test partition. The temporal partition is: Train 2019–2023; Validation 2026 (Optuna search and stopping epoch; 357 of its 1,033 field-seasons share a polygon with a Train field, so it is a development set, not an independent hold-out); Test 2024 and 2025 entire. Because development includes 2026, the Test evaluation is retrospective rather than strictly forward in time. No model is fitted, selected or recalibrated on Test, and Test is not used to choose a seed.
+The tables use primary observed references. Count denotes valid pixel-bin positions. Seq2Seq uses prespecified seed 42. Equal-field bootstrap contrasts and five-seed summaries are separate analyses.
 
-Inputs are the nine causal encoder bins (0–62 DAS, M3 view). Forecasts are autoregressive over the twelve decoder bins (63–146 DAS) with no future covariates: E1 uses NDVI only; E2 adds UTM easting, northing and sowing day of year; E3 adds seven agroclimatic variables per encoder bin; E4 uses all of them. Forecasts are written for every Test row (4,339,664 pixels; 2,909 field-seasons: 1,686 in 2024 and 1,223 in 2025), including pixels without observed decoder references.
+### Both seasons
 
-Metrics are pooled over valid observed pixel-bin positions (`src/metrics.py`): R², KGE, MAE, SMAPE, RMSE, RRMSE (denominator = mean observed NDVI), MBE and PBIAS (positive = overestimation). Imputed bins never enter the score. The primary reference mask (32,851,485 pixel-bins: 17,010,739 in 2024, 15,840,746 in 2025) defines the main results; the complementary (unfiltered) mask (34,703,554) is scored with the same predictions for the reference-screening sensitivity. Predictions are not clipped (`predictionClipping=False` in `evaluationProtocol.json`); the counts of predictions below 0 and above 1 (`belowZero`, `aboveOne`) are recorded in each seed's `result.json`, which is not bundled in this copy.
+| model | count | R2 | KGE | MAE | SMAPE | RMSE | RRMSE | MBE | PBIAS |
+|---|---|---|---|---|---|---|---|---|---|
+| E1 | 32847465 | 0.43283 | 0.47045 | 0.092 | 15.02638 | 0.14262 | 19.09069 | 0.04106 | 5.49581 |
+| E2 | 32847465 | 0.70873 | 0.69507 | 0.07157 | 11.83776 | 0.10221 | 13.68088 | 0.01249 | 1.67242 |
+| E3 | 32847465 | 0.64135 | 0.6794 | 0.07508 | 12.2655 | 0.11341 | 15.18093 | 0.02511 | 3.36138 |
+| E4 | 32847465 | 0.70719 | 0.79756 | 0.07066 | 11.47077 | 0.10248 | 13.71695 | -0.00553 | -0.74018 |
+
+### 2024
+
+| model | count | R2 | KGE | MAE | SMAPE | RMSE | RRMSE | MBE | PBIAS |
+|---|---|---|---|---|---|---|---|---|---|
+| E1 | 17006719 | 0.40359 | 0.4559 | 0.10005 | 16.56669 | 0.15178 | 20.60877 | 0.04482 | 6.08557 |
+| E2 | 17006719 | 0.67178 | 0.65559 | 0.07797 | 13.23457 | 0.1126 | 15.28839 | 0.02074 | 2.81663 |
+| E3 | 17006719 | 0.53866 | 0.59797 | 0.08711 | 14.48762 | 0.13349 | 18.12548 | 0.04894 | 6.64433 |
+| E4 | 17006719 | 0.66317 | 0.73083 | 0.07622 | 12.64972 | 0.11407 | 15.48765 | 0.01978 | 2.68577 |
+
+### 2025
+
+| model | count | R2 | KGE | MAE | SMAPE | RMSE | RRMSE | MBE | PBIAS |
+|---|---|---|---|---|---|---|---|---|---|
+| E1 | 15840746 | 0.46563 | 0.48606 | 0.08337 | 13.3727 | 0.13208 | 17.41502 | 0.03702 | 4.88096 |
+| E2 | 15840746 | 0.75343 | 0.74564 | 0.0647 | 10.33814 | 0.08972 | 11.82964 | 0.00364 | 0.47954 |
+| E3 | 15840746 | 0.76906 | 0.78176 | 0.06217 | 9.87983 | 0.08683 | 11.44873 | -0.00046 | -0.06126 |
+| E4 | 15840746 | 0.76087 | 0.87544 | 0.06471 | 10.20504 | 0.08836 | 11.64989 | -0.0327 | -4.3119 |
+
+## Verified tables
+
+- [ndvi_field](../3_6_Model_comparison/data/tables/ndvi_field.csv)
+- [pairedFieldContrasts](../3_6_Model_comparison/data/tables/pairedFieldContrasts.csv)
+- [fieldComparisonCoverage](../3_6_Model_comparison/data/tables/fieldComparisonCoverage.csv)
+- [seedStatistics](../3_6_Model_comparison/data/tables/seedStatistics.csv)
+- [referenceScreeningSensitivity](../3_6_Model_comparison/data/tables/referenceScreeningSensitivity.csv)
 
 ## Notebooks
 
-- [`3_4_E1.ipynb`](3_4_E1.ipynb) · [`3_4_E2.ipynb`](3_4_E2.ipynb) · [`3_4_E3.ipynb`](3_4_E3.ipynb) · [`3_4_E4.ipynb`](3_4_E4.ipynb)
-
-Each notebook verifies the training handoff (study protocol, selected configuration, training protocol, six seed artifacts) and the Test arrays before opening them, freezes `evaluationProtocol.json` (SHA-256 of Test files, model results and source code), evaluates every seed through `src/experimentEvaluation.py` and exports `evaluatedModels.json`. Per seed it writes `predictions.npy` (float32, compact Test row order), `aggregateMetrics.csv`, `horizonMetrics.csv`, `fieldMetrics.csv`, `fieldHorizonMetrics.csv` and `result.json`; seed 42 also writes `pixelMetrics.npy`. Execution mode is `load` (display saved artifacts) or `run` (`ARTICLE_EXECUTION_MODE`); set `ARTICLE_ROOT` to the repository root. The GPU launcher runs the four experiments as independent coordinators: `python 3_NDVI_Seq2Seq_modelling/src/runExperiments.py --stage evaluate --gpus 0,1,2,3`. The `data/` outputs are not bundled.
-
-Primary-seed training summary recovered by the notebooks (best epoch, autoregressive Validation RRMSE): E1 34, 14.21 %; E2 10, 12.35 %; E3 8, 12.21 %; E4 5, 12.27 %.
-
-## Test results, primary seed 42, primary references
-
-Pooled 2024 + 2025 (`7_Results/tables/ndvi_metrics_Both.csv`):
-
-| Experiment | R² | KGE | MAE | SMAPE (%) | RMSE | RRMSE (%) | MBE | PBIAS (%) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| E1 | 0.433 | 0.470 | 0.0920 | 15.03 | 0.1426 | 19.09 | +0.041 | +5.50 |
-| E2 | 0.708 | 0.695 | 0.0716 | 11.85 | 0.1024 | 13.70 | +0.012 | +1.66 |
-| E3 | 0.640 | 0.679 | 0.0751 | 12.27 | 0.1135 | 15.20 | +0.025 | +3.35 |
-| E4 | 0.706 | 0.797 | 0.0707 | 11.48 | 0.1027 | 13.74 | −0.006 | −0.75 |
-
-By season (`ndvi_metrics_2024.csv`, `ndvi_metrics_2025.csv`):
-
-| Experiment | 2024 RRMSE (%) | 2024 KGE | 2025 RRMSE (%) | 2025 KGE |
-| --- | --- | --- | --- | --- |
-| E1 | 20.61 | 0.456 | 17.42 | 0.486 |
-| E2 | 15.32 | 0.656 | 11.83 | 0.746 |
-| E3 | 18.15 | 0.598 | 11.45 | 0.782 |
-| E4 | 15.53 | 0.731 | 11.65 | 0.875 |
-
-Equal-weight field-level RRMSE of the primary seed (mean over eligible field-seasons, 95 % field-cluster bootstrap interval from 3.6; `ndvi_field_*_estimates.csv`): pooled, 2,908 fields: E1 18.93 [18.47, 19.40], E2 13.64 [13.31, 13.99], E3 14.80 [14.46, 15.18], E4 13.40 [13.10, 13.73]. 2024 (1,686 fields): 20.50, 15.07, 17.35, 14.81. 2025 (1,222 fields): 16.77, 11.65, 11.29, 11.45.
-
-Reference screening (`ndvi_reference_screening.csv`): scoring the same predictions on the complementary mask raises pooled RRMSE for every experiment (E1 19.09 → 21.77; E2 13.70 → 16.05; E3 15.20 → 17.65; E4 13.74 → 15.63 %).
-
-![Seq2Seq metrics by decoder bin](../../7_Results/figures/ndviHorizon_Seq2Seq_Both.png)
-
-*Test metrics of the primary Seq2Seq models by decoder bin, 2024 and 2025 pooled. Panels: R², KGE, RRMSE, SMAPE, MBE, PBIAS; lines E1–E4; lower axis weekly bin 9–20, upper axis DAS. KGE, Kling–Gupta efficiency; RRMSE, relative root mean square error; SMAPE, symmetric mean absolute percentage error; MBE, mean bias error; PBIAS, percent bias; DAS, days after sowing. Seasonal versions: [2024](../../7_Results/figures/ndviHorizon_Seq2Seq_2024.png), [2025](../../7_Results/figures/ndviHorizon_Seq2Seq_2025.png).*
-
-## Training-seed variability (replicates 11, 22, 33, 44, 55; descriptive)
-
-`ndvi_seed_variability.csv`, primary references, mean ± SD over the five replicates:
-
-| Experiment | Pooled RRMSE (%) | Pooled KGE | 2024 RRMSE (%) | 2025 RRMSE (%) |
-| --- | --- | --- | --- | --- |
-| E1 | 18.90 ± 0.50 | 0.482 ± 0.027 | 20.46 ± 0.57 | 17.18 ± 0.45 |
-| E2 | 13.72 ± 0.32 | 0.704 ± 0.009 | 15.52 ± 0.43 | 11.61 ± 0.20 |
-| E3 | 15.50 ± 0.85 | 0.678 ± 0.038 | 18.67 ± 1.25 | 11.42 ± 0.28 |
-| E4 | 14.94 ± 0.90 | 0.737 ± 0.036 | 17.82 ± 1.45 | 11.27 ± 0.37 |
-
-The primary seed 42 is prespecified, not selected on Test; see [`trainingSeedVariability.png`](../../7_Results/figures/trainingSeedVariability.png) in 7_Results for the replicate scatter. Seed spread is a training-variability measure and is distinct from the field-bootstrap uncertainty reported in 3.6.
-
-## Validation
-
-`python 3_NDVI_Seq2Seq_modelling/src/testExperimentEvaluation.py` runs synthetic `unittest` cases (no TensorFlow) for Test row alignment, reference masks and metric aggregation. Note that `src/testTargetReconstruction.py` is a byte-identical copy of `targetReconstruction.py`, not a test suite.
+- [3_4_E1.ipynb](3_4_E1.ipynb)
+- [3_4_E2.ipynb](3_4_E2.ipynb)
+- [3_4_E3.ipynb](3_4_E3.ipynb)
+- [3_4_E4.ipynb](3_4_E4.ipynb)
 
 ## References
 

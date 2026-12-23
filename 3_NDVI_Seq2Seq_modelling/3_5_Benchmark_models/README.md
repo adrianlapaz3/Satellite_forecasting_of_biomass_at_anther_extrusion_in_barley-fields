@@ -1,62 +1,63 @@
-# 3.5. Benchmark models
+# Benchmark models
 
-[NDVI modelling overview](../README.md) · [Repository overview](../../README.md)
+## Revised NDVI evaluation
 
-## Purpose
+A post hoc sowing-date review identified one field dated 9 December 2024. All 402 trajectories from this field were excluded from every configuration. The original record is preserved separately. The 2019–2023 training seasons and 2026 validation season are unchanged. The retrospective Test seasons are 2024 and 2025. The retained Test population contains 4,339,262 forecast trajectories and 4,335,474 supervised trajectories across 2,908 and 2,907 field-seasons, respectively.
 
-Provide the comparison set for the Seq2Seq experiments on the same Test partition (2024 and 2025; 4,339,664 forecast pixels; 32,851,485 primary observed decoder pixel-bins), with the same causal M3 encoder (bins 0–8), the same twelve decoder bins (9–20), the same metrics (`src/metrics.py`) and the same two reference masks. Every benchmark is fitted or parameterised on Train (2019–2023), with any selection done on Validation (2026), and frozen in a protocol JSON with SHA-256 fingerprints before Test is opened. None of them clips predictions (`predictionClipping=False`). Outputs per model follow the 3.4 layout: `predictions.npy`, `aggregateMetrics.csv`, `horizonMetrics.csv`, `fieldMetrics.csv`, `fieldHorizonMetrics.csv`, `pixelMetrics.npy`, `result.json` (with `belowZero`/`aboveOne` counts). The `data/` directories are not bundled.
+The tables use primary observed references. Count denotes valid pixel-bin positions. Seq2Seq uses prespecified seed 42. Equal-field bootstrap contrasts and five-seed summaries are separate analyses.
 
-## Models
+### Both seasons
 
-### 3.5.1 Reference models (`src/referenceModels.py`, [`3_5_1_Reference_models.ipynb`](3_5_1_Reference_models.ipynb))
+| model | count | R2 | KGE | MAE | SMAPE | RMSE | RRMSE | MBE | PBIAS |
+|---|---|---|---|---|---|---|---|---|---|
+| Persistence | 32847465 | -0.78494 | 0.06199 | 0.20365 | 31.92646 | 0.25301 | 33.86692 | -0.0933 | -12.48906 |
+| Climatological_mean | 32847465 | 0.4274 | 0.43005 | 0.10499 | 16.76893 | 0.1433 | 19.18185 | 0.03673 | 4.91623 |
+| Anchored_climatology | 32847465 | -0.12566 | 0.44153 | 0.15129 | 24.01618 | 0.20092 | 26.89473 | -0.0358 | -4.7925 |
+| Parametric_curve | 32847465 | 0.06071 | 0.41552 | 0.14504 | 22.55831 | 0.18354 | 24.56759 | -0.03975 | -5.32089 |
+| LightGBM_E1 | 32847465 | 0.46545 | 0.40834 | 0.09612 | 15.6262 | 0.13846 | 18.53349 | 0.02046 | 2.73838 |
+| LightGBM_E2 | 32847465 | 0.70477 | 0.62229 | 0.07654 | 12.57352 | 0.1029 | 13.77344 | -0.00171 | -0.22907 |
+| LightGBM_E3 | 32847465 | 0.70169 | 0.6239 | 0.07671 | 12.59466 | 0.10343 | 13.84512 | -0.00384 | -0.51435 |
+| LightGBM_E4 | 32847465 | 0.689 | 0.60556 | 0.07822 | 12.85434 | 0.10561 | 14.13663 | -0.00283 | -0.37845 |
 
-- Persistence: the last encoder value (bin 8) repeated over bins 9–20.
-- Climatological mean (main): per-bin mean of observed NDVI in supervised Train rows, equal weight per valid pixel position, bins 8–20 (`trainClimatology.csv`). Validation and Test never enter the climatology.
-- Anchored climatology (supplementary): last encoder value plus the Train climatology increment from bin 8 to bin j.
+### 2024
 
-The notebook (saved outputs included) estimates the Train climatology with `fitClimatology` (13 bins, 3.1–4.4 million observed pixel values per bin), verifies the three forecast functions on two illustrative encoders, freezes `referenceProtocol.json` (SHA-256 `4a20e080…`) and `trainClimatology.csv` before Test is opened, binds the Test fingerprints in `referenceEvaluationProtocol.json` and scores the three models on the 4,339,664 Test rows. Predictions outside [0, 1], retained unclipped: 0 for persistence and the climatological mean, 2,558,768 for anchored climatology. Exports: `evaluatedReferenceModels.json`, `referenceSummary.csv`, `referenceHorizonSummary.csv` and three figures (climatology, illustrative forecasts, metrics by decoder bin). Persistence and the climatological mean are the main references; anchored climatology is supplementary regardless of its Test score. The notebook states that, because development includes the 2026 season, the Test evaluation is retrospective rather than strictly forward in time; `testReferenceModels.py` covers the same functions synthetically.
+| model | count | R2 | KGE | MAE | SMAPE | RMSE | RRMSE | MBE | PBIAS |
+|---|---|---|---|---|---|---|---|---|---|
+| Persistence | 17006719 | -0.60051 | 0.06361 | 0.19662 | 31.06983 | 0.24864 | 33.76048 | -0.06835 | -9.28002 |
+| Climatological_mean | 17006719 | 0.42994 | 0.43043 | 0.10805 | 17.68541 | 0.14839 | 20.14832 | 0.04123 | 5.59758 |
+| Anchored_climatology | 17006719 | -0.0267 | 0.45976 | 0.15 | 24.09019 | 0.19915 | 27.03962 | -0.01693 | -2.29882 |
+| Parametric_curve | 17006719 | 0.18491 | 0.45648 | 0.13772 | 21.90991 | 0.17744 | 24.09258 | -0.0127 | -1.72394 |
+| LightGBM_E1 | 17006719 | 0.45015 | 0.40082 | 0.10191 | 16.91668 | 0.14574 | 19.78793 | 0.02483 | 3.37069 |
+| LightGBM_E2 | 17006719 | 0.67609 | 0.58739 | 0.08187 | 13.87477 | 0.11186 | 15.18758 | 0.00716 | 0.97257 |
+| LightGBM_E3 | 17006719 | 0.6631 | 0.57339 | 0.08225 | 13.97981 | 0.11408 | 15.48921 | 0.00914 | 1.24151 |
+| LightGBM_E4 | 17006719 | 0.64688 | 0.55483 | 0.08409 | 14.28915 | 0.11679 | 15.85765 | 0.00964 | 1.30851 |
 
-### 3.5.2 Parametric curve (`src/parametricCurve.py`, [`3_5_2_Parametric_curve.ipynb`](3_5_2_Parametric_curve.ipynb))
+### 2025
 
-A population double-logistic curve is fitted to the Train observed per-bin profile (bins 0–20). For each Test pixel the curve is adapted from the nine encoder values only, with a ridge penalty towards the population parameters. Six candidates (adaptation of amplitude only or basal level plus amplitude; penalty 0.001, 0.01, 0.1) are compared on pooled observed Validation RRMSE; the selected candidate is frozen in `parametricProtocol.json`.
+| model | count | R2 | KGE | MAE | SMAPE | RMSE | RRMSE | MBE | PBIAS |
+|---|---|---|---|---|---|---|---|---|---|
+| Persistence | 15840746 | -1.03286 | 0.07007 | 0.21119 | 32.84615 | 0.25762 | 33.96702 | -0.1201 | -15.83464 |
+| Climatological_mean | 15840746 | 0.41979 | 0.4274 | 0.1017 | 15.78499 | 0.13763 | 18.14667 | 0.0319 | 4.20589 |
+| Anchored_climatology | 15840746 | -0.25997 | 0.42568 | 0.15267 | 23.93671 | 0.20282 | 26.74139 | -0.05607 | -7.39227 |
+| Parametric_curve | 15840746 | -0.10422 | 0.38078 | 0.15291 | 23.25442 | 0.18987 | 25.03408 | -0.0688 | -9.07089 |
+| LightGBM_E1 | 15840746 | 0.4808 | 0.41566 | 0.08991 | 14.24074 | 0.13019 | 17.16606 | 0.01577 | 2.07916 |
+| LightGBM_E2 | 15840746 | 0.73895 | 0.66714 | 0.07082 | 11.1765 | 0.09232 | 12.17223 | -0.01124 | -1.48184 |
+| LightGBM_E3 | 15840746 | 0.74843 | 0.68771 | 0.07077 | 11.10755 | 0.09063 | 11.949 | -0.01778 | -2.34492 |
+| LightGBM_E4 | 15840746 | 0.74012 | 0.66944 | 0.07191 | 11.31392 | 0.09211 | 12.14485 | -0.01621 | -2.1372 |
 
-The notebook (saved outputs included) fits the population curve by count-weighted nonlinear least squares to the 21 Train bin means from nine deterministic starts (all converged): basal 0.189, amplitude 0.699, rise midpoint 5.33, decline midpoint 20.12, rise scale 2.22 and decline scale 1.41 weekly bins, weighted RMSE to the means 0.0059. The shape stays fixed; only the coefficients are adapted per pixel by a vectorised constrained quadratic solve (b ≥ 0, A ≥ 0, b + A ≤ 1), so the curve need not pass through the last encoder value and no timing or senescence parameter is adjusted. Selection on the 1,582,263 supervised Validation pixels (8,162,832 primary references): amplitude only with penalty 0.1 wins (RRMSE 21.121 %), ahead of basal plus amplitude 0.1 (21.124 %), basal plus amplitude 0.01 (24.73 %), amplitude 0.01 (25.64 %), basal plus amplitude 0.001 (25.86 %) and amplitude 0.001 (26.36 %). The frozen protocol (SHA-256 `48ff0a32…`) is written with `trainProfile.csv` and `validationCandidates.csv`; the Test run (`parametricEvaluationProtocol.json`) produced 0 predictions outside [0, 1] and exports `evaluatedParametricModel.json`, `parametricSummary.csv`, `parametricHorizonSummary.csv` and four figures. The notebook also reports the complementary-reference RRMSE (26.80 % pooled, 27.00 % in 2024, 26.60 % in 2025).
+## Verified tables
 
-### 3.5.3 LightGBM direct multi-horizon regressors (`src/lightgbmBenchmark.py`, [`3_5_3_LightGBM.ipynb`](3_5_3_LightGBM.ipynb))
+- [ndvi_field](../3_6_Model_comparison/data/tables/ndvi_field.csv)
+- [pairedFieldContrasts](../3_6_Model_comparison/data/tables/pairedFieldContrasts.csv)
+- [fieldComparisonCoverage](../3_6_Model_comparison/data/tables/fieldComparisonCoverage.csv)
+- [seedStatistics](../3_6_Model_comparison/data/tables/seedStatistics.csv)
+- [referenceScreeningSensitivity](../3_6_Model_comparison/data/tables/referenceScreeningSensitivity.csv)
 
-One booster per decoder bin (12 per experiment, 48 in total) on flattened inputs: nine NDVI bins; plus UTM easting, northing and sowing day of year for E2 and E4; plus seven agroclimatic variables per encoder bin (63 columns) for E3 and E4. Fixed settings: `objective=regression`, `learning_rate=0.05`, `min_data_in_leaf=100`, `lambda_l2=1.0`, `max_bin=255`, up to 1,000 rounds, early stopping after 50 rounds on primary observed Validation references of that bin. Tree capacity (`num_leaves` 31, 63 or 127) is selected on the within-field optimisation subsamples used for Seq2Seq by pooled Validation RRMSE, then the winner is refitted on the full supervised Train population (reconstructed targets) with early stopping repeated on full Validation. Selected and full-Validation RRMSE printed by the notebook: E1 31 leaves, 14.22 %; E2 127, 12.26 %; E3 63, 12.23 %; E4 127, 12.19 %. The notebook reported 0 predictions outside [0, 1] for all four experiments. This is a predefined benchmark search, not the Optuna budget used for Seq2Seq.
+## Notebooks
 
-## Test results, primary references, 2024 + 2025 pooled
-
-`7_Results/tables/ndvi_metrics_Both.csv`; Seq2Seq rows (seed 42) repeated for context.
-
-| Model | R² | KGE | MAE | RMSE | RRMSE (%) | PBIAS (%) |
-| --- | --- | --- | --- | --- | --- | --- |
-| LightGBM E1 | 0.465 | 0.408 | 0.0961 | 0.1385 | 18.53 | +2.74 |
-| LightGBM E2 | 0.705 | 0.622 | 0.0765 | 0.1029 | 13.77 | −0.23 |
-| LightGBM E3 | 0.702 | 0.624 | 0.0767 | 0.1034 | 13.85 | −0.52 |
-| LightGBM E4 | 0.689 | 0.606 | 0.0782 | 0.1056 | 14.14 | −0.38 |
-| Parametric curve | 0.061 | 0.416 | 0.1450 | 0.1835 | 24.57 | −5.32 |
-| Persistence | −0.785 | 0.062 | 0.2036 | 0.2530 | 33.87 | −12.49 |
-| Climatological mean | 0.427 | 0.430 | 0.1050 | 0.1433 | 19.18 | +4.92 |
-| Anchored climatology (supplementary) | −0.126 | 0.442 | 0.1513 | 0.2009 | 26.89 | −4.79 |
-| Seq2Seq E1 / E2 / E3 / E4 | 0.433 / 0.708 / 0.640 / 0.706 | 0.470 / 0.695 / 0.679 / 0.797 | | | 19.09 / 13.70 / 15.20 / 13.74 | +5.50 / +1.66 / +3.35 / −0.75 |
-
-By season, RRMSE (%) (`ndvi_metrics_2024.csv`, `ndvi_metrics_2025.csv`): LightGBM E1–E4 19.79 / 15.19 / 15.49 / 15.86 in 2024 and 17.17 / 12.17 / 11.95 / 12.14 in 2025; persistence 33.76 and 33.97; climatological mean 20.15 and 18.15; anchored climatology 27.04 and 26.74; parametric curve 24.09 and 25.03.
-
-Equal-weight field-level means and paired field-cluster bootstrap contrasts between benchmarks and Seq2Seq are computed in 3.6 (`ndvi_all_field_estimates_Both.csv`, `ndvi_all_field_contrasts_Both.csv`).
-
-![Benchmark metrics by decoder bin](../../7_Results/figures/benchmarkHorizonMetrics.png)
-
-*RRMSE (upper) and KGE (lower) by decoder bin, 2024 and 2025 pooled, primary references: Seq2Seq E1–E4 (solid), LightGBM E1–E4 (dashed), parametric curve, persistence, climatological mean and anchored climatology (supplementary). Lower axis weekly bin 9–20, upper axis DAS. RRMSE, relative root mean square error; KGE, Kling–Gupta efficiency; DAS, days after sowing. LightGBM-only panels: [pooled](../../7_Results/figures/ndviHorizon_LightGBM_Both.png), [2024](../../7_Results/figures/ndviHorizon_LightGBM_2024.png), [2025](../../7_Results/figures/ndviHorizon_LightGBM_2025.png).*
-
-## Run
-
-Execute `3_5_3_LightGBM.ipynb` from the repository root with `ARTICLE_ROOT` set; it reads the compact dataset and sampling indices from 3.1, trains the four experiments in independent CPU processes (32 LightGBM threads each), evaluates on Test and exports `evaluatedLightGBMModels.json`, `lightgbmSummary.csv` and `lightgbmHorizonSummary.csv`. Completed experiments are reused after fingerprint verification. `3_5_1_Reference_models.ipynb` and `3_5_2_Parametric_curve.ipynb` run the same way on CPU only (no GPU), reuse the compact dataset after `verifyTemporalCompact`, and follow the same freeze-then-evaluate sequence through `freezeReferenceProtocol`/`evaluateReference` and `freezeParametricProtocol`/`evaluateParametric`, writing to `data/Reference_models` and `data/Parametric_curve` (about 1.20 GB and 0.40 GB of NumPy arrays). This folder's `figures/` directory is empty in this copy; the three notebooks save their figures there when executed, and the consolidated figures live in `7_Results/figures`.
-
-## Validation
-
-`python 3_NDVI_Seq2Seq_modelling/src/testReferenceModels.py`, `testParametricCurve.py` and `testLightGBMBenchmark.py` run synthetic `unittest` suites (the LightGBM one trains real small boosters) covering Train-only climatology, constrained curve adaptation, candidate selection and Test export integrity.
+- [3_5_1_Reference_models.ipynb](3_5_1_Reference_models.ipynb)
+- [3_5_2_Parametric_curve.ipynb](3_5_2_Parametric_curve.ipynb)
+- [3_5_3_LightGBM.ipynb](3_5_3_LightGBM.ipynb)
 
 ## References
 

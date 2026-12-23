@@ -71,7 +71,15 @@ class Sources:
                                            separators=(",", ":")).encode()).hexdigest()
         require(digest == self.manifest["comparisonProtocolSha256"], "Module 3 protocol/manifest mismatch.")
         self.config = self.json(self.biomass / "data/configuration.json")
-        require(self.config["compactHash"] == self.protocol["testConfigurationSha256"],
+        compatible=self.config["compactHash"] == self.protocol["testConfigurationSha256"]
+        if not compatible and "analysisLineageSha256" in self.protocol:
+            from importlib import import_module
+            module=self.ndvi.parent
+            proof=self.check(module/"analysisLineage.json")
+            compatible=(sha(proof)==self.protocol["analysisLineageSha256"] and
+                import_module(module.name+".src.analyticalReport").verifyLineage(
+                    module,self.config["compactHash"],self.protocol["testConfigurationSha256"]))
+        require(compatible,
                 "Modules 3 and 5 refer to different compact datasets.")
         require(self.config["primarySeed"] == self.protocol["primarySeed"], "Primary seeds differ.")
         require(self.config["forecastDAS"] == 62 and self.config["lastDAS"] == 146,
@@ -137,7 +145,7 @@ class Sources:
             for folder in ("data", "tables", "figures")
         }
         manifest = {"status": "complete", "primarySeed": self.seed,
-                    "compactConfigurationSha256": self.config["compactHash"],
+                    "compactConfigurationSha256": self.protocol["testConfigurationSha256"], "biomassParentCompactSha256": self.config["compactHash"],
                     "sourceFiles": self.used, "optionalOutputsNotAvailable": self.skipped,
                     "outputFiles": files}
         path = self.output / "data/resultsManifest.json"

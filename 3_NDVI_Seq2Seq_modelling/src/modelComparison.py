@@ -82,7 +82,7 @@ def loadEvaluations(moduleDirectory,test):
         if not e:
             upstreamName,upstreamKey = {'Reference_models':('referenceProtocol.json','referenceProtocolSha256'),'Parametric_curve':('parametricProtocol.json','parametricProtocolSha256'),'LightGBM':('lightgbmTrainingProtocol.json','trainingProtocolSha256')}[root.name]
             upstream=readJson(root/upstreamName)
-            if protocol[upstreamKey]!=canonicalDigest(upstream) or manifest[upstreamKey]!=canonicalDigest(upstream) or upstream['compactConfigurationSha256']!=test['configurationSha256']:
+            if protocol[upstreamKey]!=canonicalDigest(upstream) or manifest[upstreamKey]!=canonicalDigest(upstream) or not _compatible_parent(module,upstream['compactConfigurationSha256'],test,protocol):
                 raise ValueError(f'Incompatible benchmark training protocol: {root}')
             provenance[str((root/upstreamName).relative_to(module))]=sha256File(root/upstreamName)
         expected = set(map(str,(42,*REPLICATE_SEEDS))) if e else ({'Persistence','Climatological_mean','Anchored_climatology'} if root.name=='Reference_models' else {'Parametric_curve'} if root.name=='Parametric_curve' else {f'LightGBM_{x}' for x in EXPERIMENTS})
@@ -282,3 +282,10 @@ def verifyPartitionInventory(inventory,configuration):
     digest=hashlib.sha256(canonical.to_csv(index=False,lineterminator='\n').encode()).hexdigest()
     if digest!=configuration['assignmentSha256']:
         raise ValueError('Field inventory differs from the frozen partition assignment.')
+
+def _compatible_parent(module,digest,test,protocol):
+    if digest==test["configurationSha256"]:return True
+    from .analyticalReport import verifyLineage
+    path=module/"analysisLineage.json"
+    return (sha256File(path)==protocol.get("analysisLineageSha256")
+            and verifyLineage(module,digest,test["configurationSha256"]))

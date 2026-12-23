@@ -1,3 +1,5 @@
+> **Historical documentation.** Numerical results below predate the post hoc Test restriction. Use the executed revision and its generated tables for the analytical population.
+
 # 5. Biomass estimation
 
 [Back to the repository overview](../README.md)

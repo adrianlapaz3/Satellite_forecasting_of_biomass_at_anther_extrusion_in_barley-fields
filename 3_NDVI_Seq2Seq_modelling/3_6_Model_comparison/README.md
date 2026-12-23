@@ -1,70 +1,73 @@
-# 3.6. Model comparison
+# Model comparison
 
-[NDVI modelling overview](../README.md) · [Repository overview](../../README.md)
+## Revised NDVI evaluation
 
-## Scope
+A post hoc sowing-date review identified one field dated 9 December 2024. All 402 trajectories from this field were excluded from every configuration. The original record is preserved separately. The 2019–2023 training seasons and 2026 validation season are unchanged. The retrospective Test seasons are 2024 and 2025. The retained Test population contains 4,339,262 forecast trajectories and 4,335,474 supervised trajectories across 2,908 and 2,907 field-seasons, respectively.
 
-Read the frozen Test artifacts of 3.4 (Seq2Seq E1–E4, six seeds each) and 3.5 (LightGBM E1–E4, parametric curve, persistence, climatological mean, anchored climatology), verify them against their manifests and compare the twelve models without fitting or selecting anything (`src/modelComparison.py`, figures in `src/visualization.py`). Test is 2024 and 2025 (4,339,664 forecast pixels; 32,851,485 primary observed decoder pixel-bins). Three distinct quantities are kept apart: pooled pixel-bin metrics, equal-weight field-level RRMSE with field-cluster bootstrap uncertainty, and training-seed variability of the Seq2Seq replicates.
+The tables use primary observed references. Count denotes valid pixel-bin positions. Seq2Seq uses prespecified seed 42. Equal-field bootstrap contrasts and five-seed summaries are separate analyses.
 
-The notebook [`3_6_Model_comparison.ipynb`](3_6_Model_comparison.ipynb) is included with its saved outputs. It verifies the temporal partition protocol of the compact dataset, loads the 24 Seq2Seq runs (E1–E4 × seeds 42, 11, 22, 33, 44, 55) and the eight benchmark configurations, checks every evaluation protocol against the training protocol and `result.json` of each seed, and exports 72 tables and 34 figure files (PNG and PDF) to `data/tables` and `figures/`, fingerprinted in `data/comparisonManifest.json` next to `data/comparisonProtocol.json`. Of those exports only `figures/lossCurve.{png,pdf}` is bundled here; the tables and the remaining figures are the ones consolidated in `7_Results/tables` and `7_Results/figures`, from which every number below is taken. The notebook also records that, because development (Train 2019–2023 and Validation 2026) includes a season later than Test (2024–2025), the Test evaluation is retrospective rather than strictly forward in time.
+### Both seasons
 
-## Procedure
+| model | count | R2 | KGE | MAE | SMAPE | RMSE | RRMSE | MBE | PBIAS |
+|---|---|---|---|---|---|---|---|---|---|
+| E1 | 32847465 | 0.43283 | 0.47045 | 0.092 | 15.02638 | 0.14262 | 19.09069 | 0.04106 | 5.49581 |
+| E2 | 32847465 | 0.70873 | 0.69507 | 0.07157 | 11.83776 | 0.10221 | 13.68088 | 0.01249 | 1.67242 |
+| E3 | 32847465 | 0.64135 | 0.6794 | 0.07508 | 12.2655 | 0.11341 | 15.18093 | 0.02511 | 3.36138 |
+| E4 | 32847465 | 0.70719 | 0.79756 | 0.07066 | 11.47077 | 0.10248 | 13.71695 | -0.00553 | -0.74018 |
+| Persistence | 32847465 | -0.78494 | 0.06199 | 0.20365 | 31.92646 | 0.25301 | 33.86692 | -0.0933 | -12.48906 |
+| Climatological_mean | 32847465 | 0.4274 | 0.43005 | 0.10499 | 16.76893 | 0.1433 | 19.18185 | 0.03673 | 4.91623 |
+| Anchored_climatology | 32847465 | -0.12566 | 0.44153 | 0.15129 | 24.01618 | 0.20092 | 26.89473 | -0.0358 | -4.7925 |
+| Parametric_curve | 32847465 | 0.06071 | 0.41552 | 0.14504 | 22.55831 | 0.18354 | 24.56759 | -0.03975 | -5.32089 |
+| LightGBM_E1 | 32847465 | 0.46545 | 0.40834 | 0.09612 | 15.6262 | 0.13846 | 18.53349 | 0.02046 | 2.73838 |
+| LightGBM_E2 | 32847465 | 0.70477 | 0.62229 | 0.07654 | 12.57352 | 0.1029 | 13.77344 | -0.00171 | -0.22907 |
+| LightGBM_E3 | 32847465 | 0.70169 | 0.6239 | 0.07671 | 12.59466 | 0.10343 | 13.84512 | -0.00384 | -0.51435 |
+| LightGBM_E4 | 32847465 | 0.689 | 0.60556 | 0.07822 | 12.85434 | 0.10561 | 14.13663 | -0.00283 | -0.37845 |
 
-1. `loadTest` memory-maps the compact Test arrays and recounts primary and complementary references per field and bin; `loadEvaluations` reads every model's `aggregateMetrics`, `horizonMetrics`, `fieldMetrics` and `fieldHorizonMetrics`, checks SHA-256 fingerprints and reconciles counts (`verifyCounts`).
-2. `fieldMatrix` builds the common field-season × model matrix of field RRMSE (primary references, seed 42 for Seq2Seq); a field-season needs at least 5 observed references. Coverage (`ndvi_field_coverage.csv`): 2,909 field-seasons, 2,908 eligible, 1 excluded (2025); 1,686 in 2024 and 1,222 in 2025.
-3. `bootstrapMeans`/`compareFields` resample field-seasons with replacement, stratified by season, 2,000 resamples, seed 42, equal field weights; percentile 95 % intervals for each model mean and for every pairwise difference (`ndvi_field_*_estimates.csv`, `ndvi_field_*_contrasts.csv` for Seq2Seq; `ndvi_all_field_estimates_*.csv`, `ndvi_all_field_contrasts_*.csv` for all twelve models).
-4. `seedSummary` gives mean ± SD over replicate seeds 11, 22, 33, 44, 55 (`ndvi_seed_variability.csv`); `screeningSensitivity` contrasts primary and complementary masks (`ndvi_reference_screening.csv`); `reproducibilityTables` recovers the settings and histories actually used.
-5. `strataAnalysis` averages field RRMSE by sowing window and cultivar from the original field inventory (`ndvi_strata.csv`, `sowingDateCorrelations.csv`); `overlapAnalysis` splits Test fields by their maximum polygon overlap with any development field (thresholds 0.10 and 0.50; 10,000 resamples per group) and bootstraps high-minus-low differences (`spatial_overlap.csv`, `spatialOverlapContrasts.csv`). Both diagnostics ran to completion in the saved run.
-6. Figures (`src/visualization.py`, 1300 dpi): loss curves of the primary seed from the 3.3 `history.csv` files, horizon metrics by season for the Seq2Seq and LightGBM families, benchmark horizon metrics, observed-versus-predicted hexbin densities, a single-pixel example chosen by observed support (row 3271, field 13912, pixel 1, 2024, 9 valid decoder references), seed variability, field-level performance, the overlap contrasts and the pixel-level maps of field 17999 (coordinates joined from `1_Satellite_data_acquisition/data/dailyNdvi/17999_dailyNdviPolygon.parquet`, EPSG:32721).
+### 2024
 
-## Main results, 2024 + 2025 pooled, primary references
+| model | count | R2 | KGE | MAE | SMAPE | RMSE | RRMSE | MBE | PBIAS |
+|---|---|---|---|---|---|---|---|---|---|
+| E1 | 17006719 | 0.40359 | 0.4559 | 0.10005 | 16.56669 | 0.15178 | 20.60877 | 0.04482 | 6.08557 |
+| E2 | 17006719 | 0.67178 | 0.65559 | 0.07797 | 13.23457 | 0.1126 | 15.28839 | 0.02074 | 2.81663 |
+| E3 | 17006719 | 0.53866 | 0.59797 | 0.08711 | 14.48762 | 0.13349 | 18.12548 | 0.04894 | 6.64433 |
+| E4 | 17006719 | 0.66317 | 0.73083 | 0.07622 | 12.64972 | 0.11407 | 15.48765 | 0.01978 | 2.68577 |
+| Persistence | 17006719 | -0.60051 | 0.06361 | 0.19662 | 31.06983 | 0.24864 | 33.76048 | -0.06835 | -9.28002 |
+| Climatological_mean | 17006719 | 0.42994 | 0.43043 | 0.10805 | 17.68541 | 0.14839 | 20.14832 | 0.04123 | 5.59758 |
+| Anchored_climatology | 17006719 | -0.0267 | 0.45976 | 0.15 | 24.09019 | 0.19915 | 27.03962 | -0.01693 | -2.29882 |
+| Parametric_curve | 17006719 | 0.18491 | 0.45648 | 0.13772 | 21.90991 | 0.17744 | 24.09258 | -0.0127 | -1.72394 |
+| LightGBM_E1 | 17006719 | 0.45015 | 0.40082 | 0.10191 | 16.91668 | 0.14574 | 19.78793 | 0.02483 | 3.37069 |
+| LightGBM_E2 | 17006719 | 0.67609 | 0.58739 | 0.08187 | 13.87477 | 0.11186 | 15.18758 | 0.00716 | 0.97257 |
+| LightGBM_E3 | 17006719 | 0.6631 | 0.57339 | 0.08225 | 13.97981 | 0.11408 | 15.48921 | 0.00914 | 1.24151 |
+| LightGBM_E4 | 17006719 | 0.64688 | 0.55483 | 0.08409 | 14.28915 | 0.11679 | 15.85765 | 0.00964 | 1.30851 |
 
-Pooled metrics from `ndvi_metrics_Both.csv`; equal-weight field means and 95 % bootstrap intervals from `ndvi_all_field_estimates_Both.csv` (2,908 field-seasons).
+### 2025
 
-| Model | RRMSE (%) | R² | KGE | PBIAS (%) | Mean field RRMSE (%) [95 % CI] |
-| --- | --- | --- | --- | --- | --- |
-| Seq2Seq E1 | 19.09 | 0.433 | 0.470 | +5.50 | 18.93 [18.47, 19.40] |
-| Seq2Seq E2 | 13.70 | 0.708 | 0.695 | +1.66 | 13.64 [13.31, 13.99] |
-| Seq2Seq E3 | 15.20 | 0.640 | 0.679 | +3.35 | 14.80 [14.46, 15.18] |
-| Seq2Seq E4 | 13.74 | 0.706 | 0.797 | −0.75 | 13.40 [13.10, 13.73] |
-| LightGBM E1 | 18.53 | 0.465 | 0.408 | +2.74 | 18.57 [18.20, 18.94] |
-| LightGBM E2 | 13.77 | 0.705 | 0.622 | −0.23 | 13.86 [13.59, 14.14] |
-| LightGBM E3 | 13.85 | 0.702 | 0.624 | −0.52 | 13.95 [13.67, 14.25] |
-| LightGBM E4 | 14.14 | 0.689 | 0.606 | −0.38 | 14.27 [13.99, 14.57] |
-| Parametric curve | 24.57 | 0.061 | 0.416 | −5.32 | 23.85 [23.52, 24.18] |
-| Persistence | 33.87 | −0.785 | 0.062 | −12.49 | 33.29 [32.91, 33.68] |
-| Climatological mean | 19.18 | 0.427 | 0.430 | +4.92 | 19.49 [19.11, 19.86] |
-| Anchored climatology (supplementary) | 26.89 | −0.126 | 0.442 | −4.79 | 25.71 [25.32, 26.11] |
+| model | count | R2 | KGE | MAE | SMAPE | RMSE | RRMSE | MBE | PBIAS |
+|---|---|---|---|---|---|---|---|---|---|
+| E1 | 15840746 | 0.46563 | 0.48606 | 0.08337 | 13.3727 | 0.13208 | 17.41502 | 0.03702 | 4.88096 |
+| E2 | 15840746 | 0.75343 | 0.74564 | 0.0647 | 10.33814 | 0.08972 | 11.82964 | 0.00364 | 0.47954 |
+| E3 | 15840746 | 0.76906 | 0.78176 | 0.06217 | 9.87983 | 0.08683 | 11.44873 | -0.00046 | -0.06126 |
+| E4 | 15840746 | 0.76087 | 0.87544 | 0.06471 | 10.20504 | 0.08836 | 11.64989 | -0.0327 | -4.3119 |
+| Persistence | 15840746 | -1.03286 | 0.07007 | 0.21119 | 32.84615 | 0.25762 | 33.96702 | -0.1201 | -15.83464 |
+| Climatological_mean | 15840746 | 0.41979 | 0.4274 | 0.1017 | 15.78499 | 0.13763 | 18.14667 | 0.0319 | 4.20589 |
+| Anchored_climatology | 15840746 | -0.25997 | 0.42568 | 0.15267 | 23.93671 | 0.20282 | 26.74139 | -0.05607 | -7.39227 |
+| Parametric_curve | 15840746 | -0.10422 | 0.38078 | 0.15291 | 23.25442 | 0.18987 | 25.03408 | -0.0688 | -9.07089 |
+| LightGBM_E1 | 15840746 | 0.4808 | 0.41566 | 0.08991 | 14.24074 | 0.13019 | 17.16606 | 0.01577 | 2.07916 |
+| LightGBM_E2 | 15840746 | 0.73895 | 0.66714 | 0.07082 | 11.1765 | 0.09232 | 12.17223 | -0.01124 | -1.48184 |
+| LightGBM_E3 | 15840746 | 0.74843 | 0.68771 | 0.07077 | 11.10755 | 0.09063 | 11.949 | -0.01778 | -2.34492 |
+| LightGBM_E4 | 15840746 | 0.74012 | 0.66944 | 0.07191 | 11.31392 | 0.09211 | 12.14485 | -0.01621 | -2.1372 |
 
-Selected paired field-level contrasts (difference in mean field RRMSE, percentage points, 95 % bootstrap interval; `ndvi_all_field_contrasts_Both.csv`): E1 − E2 = 5.30 [5.00, 5.61]; E2 − E4 = 0.24 [0.10, 0.37]; E2 − E3 = −1.17 [−1.31, −1.02]; E2 − LightGBM E2 = −0.22 [−0.37, −0.07]; E4 − LightGBM E2 = −0.46 [−0.62, −0.30]; E1 − climatological mean = −0.55 [−0.76, −0.35]; E2 − climatological mean = −5.85 [−6.13, −5.59]; LightGBM E1 − climatological mean = −0.92 [−1.05, −0.78]. All 66 pairwise intervals exclude zero in the pooled analysis. Seasonal tables (`*_2024`, `*_2025`) are provided separately; in 2025 the Seq2Seq field means are E1 16.77, E2 11.65, E3 11.29, E4 11.45 %.
+## Verified tables
 
-Training-seed variability (replicates, pooled RRMSE mean ± SD): E1 18.90 ± 0.50, E2 13.72 ± 0.32, E3 15.50 ± 0.85, E4 14.94 ± 0.90 % ([`trainingSeedVariability.png`](../../7_Results/figures/trainingSeedVariability.png)). Seed SDs of E3 and E4 exceed the width of several field-bootstrap intervals, so contrasts involving E3/E4 should be read together with that spread.
+- [ndvi_field](data/tables/ndvi_field.csv)
+- [pairedFieldContrasts](data/tables/pairedFieldContrasts.csv)
+- [fieldComparisonCoverage](data/tables/fieldComparisonCoverage.csv)
+- [seedStatistics](data/tables/seedStatistics.csv)
+- [referenceScreeningSensitivity](data/tables/referenceScreeningSensitivity.csv)
 
-Spatial recurrence (`spatialOverlapContrasts.csv`, threshold 0.10: 1,716 low-overlap and 1,192 high-overlap field-seasons): high-minus-low differences in mean field RRMSE are E1 +0.83 [−0.10, 1.75], E2 −0.25 [−0.92, 0.42], E3 +0.08 [−0.63, 0.80], E4 −0.05 [−0.68, 0.58] pp; the paired gains E2 − E1 (−1.08 [−1.68, −0.48]) and E4 − E1 (−0.88 [−1.58, −0.16]) are larger in the high-overlap group, whereas E4 − E3 does not differ (−0.13 [−0.39, 0.14]). At threshold 0.50 the pattern is the same (E2 − E1: −1.44 [−2.07, −0.78]).
+## Notebooks
 
-## Figures
-
-<p align="center"><img src="../../7_Results/figures/contrastes_pareados_overlap.png" width="640" alt="Paired contrasts by spatial overlap"></p>
-
-Figure. Paired field-level RRMSE differences E2 − E1, E4 − E3 and E4 − E1 (percentage points, 2024 and 2025 pooled) for Test field-seasons with low (≤ 0.10) and high (> 0.10) maximum polygon overlap with development fields. Boxes: interquartile range and median; triangles: mean; whiskers without outliers. RRMSE, relative root mean square error.
-
-<p align="center"><img src="../../7_Results/figures/pixelLevelRrmseMap_field_17999.png" width="640" alt="Pixel-level RRMSE map, field 17999"></p>
-
-Figure. Pixel-level RRMSE (%) over the twelve decoder bins for Seq2Seq E1–E4 (seed 42) in the illustrative field 17999 (Sentinel-2, 20 m, EPSG:32721), from `pixelMetrics.npy`; the field was fixed before inspecting errors. RRMSE, relative root mean square error.
-
-<p align="center"><img src="figures/lossCurve.png" width="560" alt="Training and validation loss curves"></p>
-
-Figure. Huber loss (delta 0.05) per epoch of the primary seed (42) of E1–E4 on teacher-forced Train (2019–2023, green) and Validation (2026, red), from the `history.csv` files saved in 3.3 and verified against each `result.json`; curves end at the last epoch run before early stopping.
-
-<p align="center"><img src="figures/singlePixelNdviTimeSeries.png" width="640" alt="NDVI trajectory of one test pixel"></p>
-
-Figure. NDVI trajectory of one test pixel (field 17999, 2025, pixel 1507) for Seq2Seq E1–E4 (seed 42): encoder input (blue, bins 0–8), observed decoder values (green, bins 9–20, absent where no screened observation exists), autoregressive forecast (red) and the encoder bin reconstructed by M3 (grey). Dotted line, forecast issue at 62 DAS; upper axis, bin boundaries in DAS. Selection rule: maximum observed decoder bins, minimum reconstructed encoder bins, middle sorted pixel ID within the field, fixed before inspecting errors. NDVI, normalized difference vegetation index; DAS, days after sowing; M3, gap-filling method of module 2.
-
-All 17 figures written by the notebook are in `figures/` (PNG and PDF): `lossCurve`, `temporalEvolutionOfMetricsByExperiment_conSesgo{,_2024,_2025}`, `temporalEvolutionOfMetricsByLightGBM{,_2024,_2025}`, `benchmarkHorizonMetrics`, `observedPredictedNdvi`, `singlePixelNdviTimeSeries`, `trainingSeedVariability`, `fieldMeanRrmseBootstrap`, `contrastes_pareados_overlap`, `pixelLevelRrmseMap_field_17999` and `predictedAndObservedNdviMaps_field_17999_bins{09_12,13_16,17_20}`. The copies consolidated in `7_Results/figures` (`ndviHorizon_Seq2Seq_{Both,2024,2025}.png`, `ndviHorizon_LightGBM_{Both,2024,2025}.png`, `benchmarkHorizonMetrics.png`, `trainingSeedVariability.png`, `contrastes_pareados_overlap.png`, `pixelLevelRrmseMap_field_17999.png`) are the ones used by the manuscript.
-
-## Outputs and validation
-
-The notebook writes CSV and LaTeX tabular fragments (`exportTable`) that 7_Results copies after manifest verification; it refuses to rerun if `comparisonProtocol.json` changed and removes the manifest until every output is complete. Its recorded limitations: field-season bootstrap intervals are conditional on the evaluated Test population and ignore training variability and cross-season spatial dependence; the primary/complementary sensitivity does not rerun the crop-domain filter; no capacity-matched Seq2Seq retraining is included. Individual observed and predicted arrays, trained weights and `data/` directories are not bundled. `python 3_NDVI_Seq2Seq_modelling/src/testModelComparison.py` runs a synthetic end-to-end `unittest` suite (artifact loading, bootstrap statistics, plotting) without any ML runtime.
+- [3_6_Model_comparison.ipynb](3_6_Model_comparison.ipynb)
 
 ## References
 

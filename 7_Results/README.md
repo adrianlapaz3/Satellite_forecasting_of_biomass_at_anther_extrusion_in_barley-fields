@@ -1,165 +1,73 @@
-# 7. Results
+# Results
 
-[Back to the repository overview](../README.md)
+## Revised NDVI evaluation
 
-This module consolidates the test results of the NDVI forecasting models, the APAR–RUE estimation of aboveground dry biomass at Zadoks 65 (Z65), the phenological and radiation sensitivity analyses, and the weekly cumulative biomass maps. It reads the evaluation artifacts of Modules 3, 5 and 6; it does not acquire data, fit forecasts, calibrate RUE or repeat the bootstrap. Every number below comes from `tables/*.csv` written by `7_Results.ipynb`.
+A post hoc sowing-date review identified one field dated 9 December 2024. All 402 trajectories from this field were excluded from every configuration. The original record is preserved separately. The 2019–2023 training seasons and 2026 validation season are unchanged. The retrospective Test seasons are 2024 and 2025. The retained Test population contains 4,339,262 forecast trajectories and 4,335,474 supervised trajectories across 2,908 and 2,907 field-seasons, respectively.
 
-Partition in force (executed 18 Dec 2026; Modules 4–7 rerun 20 Dec 2026): Seq2Seq training 2019–2023 (4,575 field-seasons), validation 2026 entire (1,033 field-seasons; Optuna and early stopping), test 2024 and 2025 (2,953 field-seasons). Biomass is evaluated at 119 sampling points in 80 commercial fields, 64 points (34 fields) in 2024 and 55 points (46 fields) in 2025, all in test seasons.
+The tables use primary observed references. Count denotes valid pixel-bin positions. Seq2Seq uses prespecified seed 42. Equal-field bootstrap contrasts and five-seed summaries are separate analyses.
 
-## Run
+### Both seasons
 
-Execute `7_Results.ipynb` from VS Code or Jupyter with the environment of the preceding modules. The repository root is detected automatically; set `ARTICLE_ROOT` otherwise. Run first:
+| model | count | R2 | KGE | MAE | SMAPE | RMSE | RRMSE | MBE | PBIAS |
+|---|---|---|---|---|---|---|---|---|---|
+| E1 | 32847465 | 0.43283 | 0.47045 | 0.092 | 15.02638 | 0.14262 | 19.09069 | 0.04106 | 5.49581 |
+| E2 | 32847465 | 0.70873 | 0.69507 | 0.07157 | 11.83776 | 0.10221 | 13.68088 | 0.01249 | 1.67242 |
+| E3 | 32847465 | 0.64135 | 0.6794 | 0.07508 | 12.2655 | 0.11341 | 15.18093 | 0.02511 | 3.36138 |
+| E4 | 32847465 | 0.70719 | 0.79756 | 0.07066 | 11.47077 | 0.10248 | 13.71695 | -0.00553 | -0.74018 |
+| Persistence | 32847465 | -0.78494 | 0.06199 | 0.20365 | 31.92646 | 0.25301 | 33.86692 | -0.0933 | -12.48906 |
+| Climatological_mean | 32847465 | 0.4274 | 0.43005 | 0.10499 | 16.76893 | 0.1433 | 19.18185 | 0.03673 | 4.91623 |
+| Anchored_climatology | 32847465 | -0.12566 | 0.44153 | 0.15129 | 24.01618 | 0.20092 | 26.89473 | -0.0358 | -4.7925 |
+| Parametric_curve | 32847465 | 0.06071 | 0.41552 | 0.14504 | 22.55831 | 0.18354 | 24.56759 | -0.03975 | -5.32089 |
+| LightGBM_E1 | 32847465 | 0.46545 | 0.40834 | 0.09612 | 15.6262 | 0.13846 | 18.53349 | 0.02046 | 2.73838 |
+| LightGBM_E2 | 32847465 | 0.70477 | 0.62229 | 0.07654 | 12.57352 | 0.1029 | 13.77344 | -0.00171 | -0.22907 |
+| LightGBM_E3 | 32847465 | 0.70169 | 0.6239 | 0.07671 | 12.59466 | 0.10343 | 13.84512 | -0.00384 | -0.51435 |
+| LightGBM_E4 | 32847465 | 0.689 | 0.60556 | 0.07822 | 12.85434 | 0.10561 | 14.13663 | -0.00283 | -0.37845 |
 
-1. `3_NDVI_Seq2Seq_modelling/3_6_Model_comparison/3_6_Model_comparison.ipynb`
-2. `5_Biomass_estimation/5_Biomass_estimation.ipynb` with all benchmark models, both observed-NDVI diagnostic references and endpoint sensitivity enabled (±3, ±7 and ±14 days).
-3. `6_Weekly_cumulative_biomass/6_Weekly_cumulative_biomass.ipynb` for the selected field, experiment, seed and number of weeks (default field 17999, E3, seed 42, 20 weeks; illustrative, not selected by test accuracy).
+### 2024
 
-Dependencies: NumPy, pandas, Matplotlib, Pillow, IPython and a pandas-compatible Parquet engine (e.g. pyarrow). Source files: `src/results.py` (artifact loading, hash checks, summaries), `src/tables.py` (CSV and LaTeX export), `src/visualization.py` (figures).
+| model | count | R2 | KGE | MAE | SMAPE | RMSE | RRMSE | MBE | PBIAS |
+|---|---|---|---|---|---|---|---|---|---|
+| E1 | 17006719 | 0.40359 | 0.4559 | 0.10005 | 16.56669 | 0.15178 | 20.60877 | 0.04482 | 6.08557 |
+| E2 | 17006719 | 0.67178 | 0.65559 | 0.07797 | 13.23457 | 0.1126 | 15.28839 | 0.02074 | 2.81663 |
+| E3 | 17006719 | 0.53866 | 0.59797 | 0.08711 | 14.48762 | 0.13349 | 18.12548 | 0.04894 | 6.64433 |
+| E4 | 17006719 | 0.66317 | 0.73083 | 0.07622 | 12.64972 | 0.11407 | 15.48765 | 0.01978 | 2.68577 |
+| Persistence | 17006719 | -0.60051 | 0.06361 | 0.19662 | 31.06983 | 0.24864 | 33.76048 | -0.06835 | -9.28002 |
+| Climatological_mean | 17006719 | 0.42994 | 0.43043 | 0.10805 | 17.68541 | 0.14839 | 20.14832 | 0.04123 | 5.59758 |
+| Anchored_climatology | 17006719 | -0.0267 | 0.45976 | 0.15 | 24.09019 | 0.19915 | 27.03962 | -0.01693 | -2.29882 |
+| Parametric_curve | 17006719 | 0.18491 | 0.45648 | 0.13772 | 21.90991 | 0.17744 | 24.09258 | -0.0127 | -1.72394 |
+| LightGBM_E1 | 17006719 | 0.45015 | 0.40082 | 0.10191 | 16.91668 | 0.14574 | 19.78793 | 0.02483 | 3.37069 |
+| LightGBM_E2 | 17006719 | 0.67609 | 0.58739 | 0.08187 | 13.87477 | 0.11186 | 15.18758 | 0.00716 | 0.97257 |
+| LightGBM_E3 | 17006719 | 0.6631 | 0.57339 | 0.08225 | 13.97981 | 0.11408 | 15.48921 | 0.00914 | 1.24151 |
+| LightGBM_E4 | 17006719 | 0.64688 | 0.55483 | 0.08409 | 14.28915 | 0.11679 | 15.85765 | 0.00964 | 1.30851 |
 
-## Evaluation and outputs
+### 2025
 
-- NDVI: aggregate and decoder-bin metrics on valid observed pixel-week positions (63–146 DAS); equal-field mean RRMSE with paired field-season bootstrap contrasts stratified by season; seed variability from five training replicates; reference-screening, sowing-window, cultivar and spatial-overlap diagnostics; an illustrative single-pixel trajectory and the pixel-level RRMSE map of the illustrative field, both copied from Module 3.6 (section 3.4 of the notebook).
-- Biomass at Z65: metrics for both test seasons pooled and separately for Seq2Seq E1–E4, LightGBM E1–E4, simple NDVI benchmarks passed through the same chain, and cross-season direct regressions (fit on one season, evaluated on the other). The regression on NDVI at 62 DAS plus days to observed Z65 ("REG NDVI62 + DAS Z65") shares the endpoint information used by the chain and is the fair comparator. NDVI_obs references (reconstructed observed NDVI) are retrospective diagnostics, excluded from the predictive ranking.
-- Point-pooled biomass RRMSE with field-cluster bootstrap intervals (2,000 resamples) and paired contrasts on common support; these differ from the NDVI equal-field scores.
-- Effective RUE (measured biomass / retrospective accumulated APAR) as a diagnostic ratio, biomass strata, endpoint sensitivity on available points and on fixed common support, radiation sensitivity and radiation validation.
-- Weekly maps and trajectory from the completed Module 6 run. Pixel percentiles are spatial variability, not confidence intervals; weekly maps are not validated by destructive sampling.
+| model | count | R2 | KGE | MAE | SMAPE | RMSE | RRMSE | MBE | PBIAS |
+|---|---|---|---|---|---|---|---|---|---|
+| E1 | 15840746 | 0.46563 | 0.48606 | 0.08337 | 13.3727 | 0.13208 | 17.41502 | 0.03702 | 4.88096 |
+| E2 | 15840746 | 0.75343 | 0.74564 | 0.0647 | 10.33814 | 0.08972 | 11.82964 | 0.00364 | 0.47954 |
+| E3 | 15840746 | 0.76906 | 0.78176 | 0.06217 | 9.87983 | 0.08683 | 11.44873 | -0.00046 | -0.06126 |
+| E4 | 15840746 | 0.76087 | 0.87544 | 0.06471 | 10.20504 | 0.08836 | 11.64989 | -0.0327 | -4.3119 |
+| Persistence | 15840746 | -1.03286 | 0.07007 | 0.21119 | 32.84615 | 0.25762 | 33.96702 | -0.1201 | -15.83464 |
+| Climatological_mean | 15840746 | 0.41979 | 0.4274 | 0.1017 | 15.78499 | 0.13763 | 18.14667 | 0.0319 | 4.20589 |
+| Anchored_climatology | 15840746 | -0.25997 | 0.42568 | 0.15267 | 23.93671 | 0.20282 | 26.74139 | -0.05607 | -7.39227 |
+| Parametric_curve | 15840746 | -0.10422 | 0.38078 | 0.15291 | 23.25442 | 0.18987 | 25.03408 | -0.0688 | -9.07089 |
+| LightGBM_E1 | 15840746 | 0.4808 | 0.41566 | 0.08991 | 14.24074 | 0.13019 | 17.16606 | 0.01577 | 2.07916 |
+| LightGBM_E2 | 15840746 | 0.73895 | 0.66714 | 0.07082 | 11.1765 | 0.09232 | 12.17223 | -0.01124 | -1.48184 |
+| LightGBM_E3 | 15840746 | 0.74843 | 0.68771 | 0.07077 | 11.10755 | 0.09063 | 11.949 | -0.01778 | -2.34492 |
+| LightGBM_E4 | 15840746 | 0.74012 | 0.66944 | 0.07191 | 11.31392 | 0.09211 | 12.14485 | -0.01621 | -2.1372 |
 
-`tables/` holds 58 CSV tables and their LaTeX fragments; `figures/` holds 22 PNG files with PDF copies. Spatial maps and the Module 3.6 diagnostic figures are copied from their upstream analyses, not recomputed. `data/resultsManifest.json` records source and output SHA-256 hashes and the optional diagnostics that were unavailable. Module 3 tables and copied figures must agree with the upstream manifest; Modules 3 and 5 must refer to the same compact dataset and seed; Module 6 must match the Module 5 configuration. Missing core artifacts stop execution. The notebook writes only its own outputs. No training data, model files or point-level measurements are bundled.
+## Verified tables
 
-## Main results
+- [ndvi_field](../3_NDVI_Seq2Seq_modelling/3_6_Model_comparison/data/tables/ndvi_field.csv)
+- [pairedFieldContrasts](../3_NDVI_Seq2Seq_modelling/3_6_Model_comparison/data/tables/pairedFieldContrasts.csv)
+- [fieldComparisonCoverage](../3_NDVI_Seq2Seq_modelling/3_6_Model_comparison/data/tables/fieldComparisonCoverage.csv)
+- [seedStatistics](../3_NDVI_Seq2Seq_modelling/3_6_Model_comparison/data/tables/seedStatistics.csv)
+- [referenceScreeningSensitivity](../3_NDVI_Seq2Seq_modelling/3_6_Model_comparison/data/tables/referenceScreeningSensitivity.csv)
 
-### NDVI forecasts
+## Notebooks
 
-![Seq2Seq metrics along the forecast horizon](figures/ndviHorizon_Seq2Seq_Both.png)
-
-Temporal evolution of metrics by experiment, pooled test seasons: R², KGE, RRMSE, SMAPE, MBE and PBIAS for E1–E4 at each decoder bin (bins 9–20, 63–146 DAS). KGE, Kling–Gupta efficiency; RRMSE, relative root mean square error; SMAPE, symmetric mean absolute percentage error; MBE, mean bias error; PBIAS, percent bias.
-
-![NDVI trajectory of one test pixel, Seq2Seq E1–E4](figures/singlePixelNdviTimeSeries.png)
-
-NDVI trajectory of one test pixel (field 17999, 2025, pixel 1507) for Seq2Seq E1–E4 (seed 42): encoder input (blue, bins 0–8), observed decoder values (green, bins 9–20, absent where no screened observation exists), autoregressive forecast (red) and the encoder bin reconstructed by M3 (grey). Dotted line, forecast issue at 62 DAS; upper axis, bin boundaries in DAS. The pixel identity is read from the Module 3.6 manifest (selection rule: most observed decoder bins, fewest reconstructed encoder bins, fixed before inspecting errors). NDVI, normalized difference vegetation index; DAS, days after sowing; M3, gap-filling method of Module 2.
-
-Pooled pixel-week metrics (`ndvi_metrics_Both.csv`, n = 32,851,485):
-
-| Model | R² | KGE | RRMSE (%) | PBIAS (%) |
-|---|---|---|---|---|
-| E1 | 0.43 | 0.47 | 19.09 | 5.50 |
-| E2 | 0.71 | 0.70 | 13.70 | 1.66 |
-| E3 | 0.64 | 0.68 | 15.20 | 3.35 |
-| E4 | 0.71 | 0.80 | 13.74 | −0.75 |
-| LightGBM E1 / E2 / E3 / E4 | 0.47 / 0.70 / 0.70 / 0.69 | 0.41 / 0.62 / 0.62 / 0.61 | 18.53 / 13.77 / 13.85 / 14.14 | 2.74 / −0.23 / −0.52 / −0.38 |
-| Persistence | −0.78 | 0.06 | 33.87 | −12.49 |
-| Climatological mean | 0.43 | 0.43 | 19.18 | 4.92 |
-| Anchored climatology | −0.13 | 0.44 | 26.89 | −4.79 |
-| Parametric curve | 0.06 | 0.42 | 24.57 | −5.32 |
-
-Seasonal RRMSE (`ndvi_metrics_2024.csv`, `ndvi_metrics_2025.csv`): E1 20.61 / 17.42, E2 15.32 / 11.83, E3 18.15 / 11.45, E4 15.53 / 11.65 % for 2024 / 2025. Field-level mean RRMSE on 2,908 eligible field-seasons (`ndvi_field_Both_estimates.csv`): E4 13.40 [13.10, 13.73], E2 13.64 [13.31, 13.99], E3 14.80 [14.46, 15.18], E1 18.93 [18.47, 19.40] %; all six pairwise Seq2Seq contrasts exclude zero (`ndvi_field_Both_contrasts.csv`). Between-seed RRMSE SD over five replicates ranges from 0.32 (E2) to 0.90 (E4) percentage points pooled (`ndvi_seed_variability.csv`).
-
-![Benchmark horizon metrics](figures/benchmarkHorizonMetrics.png)
-
-Metrics by decoder bin for the simple benchmarks and LightGBM (copied from Module 3.6). Same abbreviations as above.
-
-![Training seed variability](figures/trainingSeedVariability.png)
-
-Seed-to-seed variability of the Seq2Seq configurations across five training replicates (copied from Module 3.6).
-
-### Biomass at Z65
-
-![Observed versus estimated biomass, Seq2Seq](figures/biomassObservedEstimated_Seq2Seq.png)
-
-Observed versus estimated dry biomass at Z65 for E1–E4, hybrid radiation, both test seasons (symbols by season), 1:1 line and panel statistics (n, KGE, RMSE, RRMSE, MAE, MAPE). Companion panels: `biomassObservedEstimated_LightGBM.png`, `_NDVI_benchmarks.png`, `_direct.png`, `_retrospective.png`.
-
-Pooled point metrics, n = 119 (`biomass_metrics_Both.csv`; RMSE in kg ha^-1, RRMSE and PBIAS in %):
-
-| Configuration | R² | KGE | RMSE | RRMSE | PBIAS |
-|---|---|---|---|---|---|
-| E1 | 0.44 | 0.62 | 1,405 | 18.54 | −7.62 |
-| E2 | 0.38 | 0.66 | 1,479 | 19.52 | −5.98 |
-| E3 | 0.32 | 0.65 | 1,548 | 20.43 | −4.14 |
-| E4 | 0.37 | 0.70 | 1,489 | 19.65 | −3.98 |
-| LightGBM E1 / E2 / E3 / E4 | 0.12 / 0.19 / 0.18 / 0.18 | 0.49 / 0.56 / 0.55 / 0.55 | 1,765 / 1,690 / 1,700 / 1,702 | 23.29 / 22.31 / 22.44 / 22.46 | −15.00 / −13.33 / −13.19 / −13.40 |
-| Climatological mean | −0.03 | 0.16 | 1,905 | 25.15 | −11.85 |
-| Persistence | −2.24 | 0.39 | 3,378 | 44.58 | −36.19 |
-| REG NDVI62 | 0.06 | 0.25 | 1,815 | 23.95 | 4.11 |
-| REG NDVI62 + DAS Z65 | 0.20 | 0.39 | 1,683 | 22.21 | 3.29 |
-| NDVI_obs (retrospective) | 0.57 | 0.80 | 1,236 | 16.31 | 4.87 |
-
-Seasonal RRMSE (`biomass_metrics_2024.csv`, `biomass_metrics_2025.csv`): E1 18.28 / 18.64, E2 17.43 / 20.99, E3 18.06 / 22.09, E4 17.98 / 20.84 % for 2024 / 2025; REG NDVI62 + DAS Z65 23.61 / 20.82 %.
-
-![Predictive comparison of biomass RRMSE](figures/biomassPredictiveComparison.png)
-
-Pooled point RRMSE of every predictive configuration (Seq2Seq, LightGBM, direct regressions, NDVI benchmarks), sorted; retrospective NDVI_obs references excluded.
-
-Paired field-cluster contrasts (`biomass_predictive_contrasts_Both.csv`, `biomass_endpoint_matched_*.csv`): every Seq2Seq configuration is resolved lower than persistence, climatological mean, anchored climatology, parametric curve, all four LightGBM models and the direct regressions without endpoint information. Pooled over both seasons, no Seq2Seq configuration resolves an advantage over the endpoint-informed regression REG NDVI62 + DAS Z65: differences of −3.67 (E1), −2.69 (E2), −1.78 (E3) and −2.56 (E4) percentage points, all 95 % intervals including zero. By season, none is resolved in 2024; in 2025 only E1 is resolved lower (−2.18, [−4.68, −0.21]). Contrasts among E1–E4 are not resolved pooled or in 2024; in 2025 E1 is lower than E2 and E3. In biomass, the Seq2Seq chain therefore does not demonstrate an advantage over a regression that uses the same endpoint information.
-
-Diagnostics: observed radiation instead of hybrid changes pooled Seq2Seq RRMSE by −0.71 to −1.25 points (`biomass_radiation_sensitivity.csv`); accumulated radiation PBIAS of the climatology is 0.53 % in 2024 and −6.75 % in 2025 (`radiation_validation.csv`). Effective RUE has median 2.30 g MJ^-1 in both seasons (means 2.30 and 2.36, SD 0.33 and 0.34; `effective_rue.csv`) against the fixed 2.50. Displacing the endpoint by +3 days lowers E2 RRMSE from 19.52 to 18.55 %, and ±14 days raises it to 26–38 % (`z65_sensitivity_E2.csv`); this is a sensitivity, not a calibrated endpoint.
-
-![Effective RUE](figures/effectiveRUE.png)
-
-Distribution of effective RUE by season (box, mean marker) and the fixed RUE of 2.50 g MJ^-1 APAR. RUE, radiation use efficiency.
-
-### Weekly cumulative biomass
-
-![Weekly cumulative biomass maps](figures/weeklyCumulativeBiomass_17999_E3_seed42_w20.png)
-
-Weekly cumulative biomass maps across field 17999 (2025), E3, seed 42, hybrid radiation; weeks 0–19, common colour scale, highlighted panel at the median sampled Z65 (128.5 DAS). Weeks 0–8 use the encoder NDVI, weeks 9–19 the Seq2Seq forecast. Spatial mean at 139 DAS is 8,920 kg ha^-1 with pixel P10–P90 of 7,308–10,241 kg ha^-1 (`weekly_biomass_17999_E3_seed42_w20.csv`; full table in the Module 6 README).
-
-## Table index (`tables/`, CSV with matching `.tex`)
-
-NDVI pooled
-- `ndvi_metrics_{Both,2024,2025}.csv`: pixel-week metrics for E1–E4, LightGBM E1–E4 and four simple benchmarks.
-- `ndvi_seed_variability.csv`: mean and SD of RRMSE and KGE over five seeds.
-- `ndvi_reference_screening.csv`: metrics under primary versus complementary reference screening.
-
-NDVI field-level
-- `ndvi_field_coverage.csv`: eligible field-seasons (minimum five references).
-- `ndvi_field_{Both,2024,2025}_estimates.csv`, `_contrasts.csv`: equal-field mean RRMSE of E1–E4 with paired bootstrap intervals; `ndvi_field_*.tex` is the combined LaTeX table.
-- `ndvi_all_field_estimates_*.csv`, `ndvi_all_field_contrasts_*.csv`: same estimand for all twelve models.
-
-NDVI diagnostics
-- `ndvi_strata.csv`: field RRMSE by sowing window and cultivar.
-- `spatial_overlap.csv`, `spatialOverlapContrasts.csv`: RRMSE by low/high spatial recurrence group and their contrasts.
-- `sowingDateCorrelations.csv`: Spearman correlation between field RRMSE and sowing date.
-
-Biomass metrics
-- `biomass_metrics_{Both,2024,2025}.csv`: point metrics for all predictive and retrospective configurations.
-- `biomass_apar_rue.csv`: chain configurations only (E1–E4, NDVI_obs, NDVI_obs + Rs_obs).
-- `biomass_strata.csv`: metrics by measured-biomass class and productivity zone.
-- `effective_rue.csv`: effective RUE summary by season.
-
-Biomass bootstrap
-- `biomass_comparison_coverage.csv`: expected, available and common points and fields per configuration.
-- `biomass_predictive_estimates_*.csv`, `biomass_predictive_contrasts_*.csv`: point-pooled RRMSE with field-cluster intervals and all paired predictive contrasts.
-- `biomass_endpoint_matched_*.csv`: E1–E4 versus REG NDVI62 + DAS Z65.
-- `biomass_field_*_estimates.csv`, `_contrasts.csv`: Seq2Seq-only subset; `biomass_field_*.tex` combined table.
-- `biomass_diagnostic_estimates.csv`, `biomass_diagnostic_contrasts.csv`: retrospective comparisons (NDVI_obs, observed radiation).
-
-Sensitivity
-- `z65_sensitivity_E{1..4}.csv`, `_common.csv`, `z65_sensitivity_coverage.csv`: RRMSE and PBIAS for endpoint shifts of −14 to +14 days, on available points and on the 113-point common support.
-- `biomass_radiation_sensitivity.csv`: hybrid, observed and climatological radiation per configuration.
-- `radiation_validation.csv`: daily and accumulated climatology error against observed radiation at the sampling points.
-
-Weekly
-- `weekly_biomass_17999_E3_seed42_w20.csv`: weekly field summary of Module 6.
-
-## Figure index (`figures/`, PNG and PDF)
-
-- `ndviHorizon_Seq2Seq_{Both,2024,2025}.png`, `ndviHorizon_LightGBM_{Both,2024,2025}.png`: six metrics by decoder bin for E1–E4 and LightGBM E1–E4.
-- `benchmarkHorizonMetrics.png`, `trainingSeedVariability.png`, `contrastes_pareados_overlap.png`, `singlePixelNdviTimeSeries.png`, `pixelLevelRrmseMap_field_17999.png`: copied Module 3.6 diagnostics (benchmark horizon, seed variability, paired contrasts by spatial overlap, single-pixel trajectory and pixel-level RRMSE map of the illustrative field).
-- `biomassObservedEstimated_{Seq2Seq,LightGBM,NDVI_benchmarks,direct,retrospective}.png`: observed versus estimated biomass by model family.
-- `biomassPredictiveComparison.png`: sorted pooled RRMSE bars.
-- `effectiveRUE.png`: effective RUE distribution by season.
-- `biomassEndpointSensitivity.png`, `biomassEndpointSensitivity_common.png`: RRMSE and PBIAS versus endpoint displacement, E1–E4, by season.
-- `weeklyCumulativeBiomass_17999_E3_seed42_w20.png` (copied from Module 6), `weeklyBiomassTrajectory.png`: weekly maps and field trajectory.
-
-## Validation
-
-The synthetic end-to-end test of this module is `../6_Weekly_cumulative_biomass/src/testResults.py` (it imports `7_Results.src.results`; there is no copy under `7_Results/src/`). From the project root:
-
-```bash
-python 6_Weekly_cumulative_biomass/src/testResults.py
-```
-
-It builds its fixture in a temporary directory, needs no research data or Earth Engine access, and produces no research outputs.
+- [7_Results.ipynb](7_Results.ipynb)
 
 ## References
 

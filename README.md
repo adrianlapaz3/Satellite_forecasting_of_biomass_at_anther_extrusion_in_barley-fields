@@ -1,3 +1,13 @@
+## Revised analytical population
+
+After a post hoc review of sowing dates, the revised inventory contains 8,560 field-seasons. Of these, 8,318 support forecasts and 8,313 have observed decoder references. Forecast and supervised counts are 12,046,896 and 12,021,644 trajectories, respectively. The original study archive retains the excluded 2024 record. Training and validation arrays were verified against the original versions.
+
+[Revised NDVI evaluation](3_NDVI_Seq2Seq_modelling/3_4_Experiment_evaluation/README.md)
+
+---
+
+> **Historical documentation.** Numerical results below predate the post hoc Test restriction. Use the executed revision and its generated tables for the analytical population.
+
 # Satellite forecasting of biomass at anther extrusion in barley fields
 
 Research workflow behind the manuscript of the same title (Lapaz Olveira, Paruelo and Berger). Weekly Sentinel-2 NDVI of commercial malting barley fields in Uruguay is forecast from the first 62 days after sowing (DAS) with an LSTM sequence-to-sequence (Seq2Seq) model, and the forecast trajectory is propagated through an APAR–RUE chain (absorbed photosynthetically active radiation times radiation use efficiency) to estimate aboveground dry biomass at Zadoks 65 (Z65, anther extrusion).

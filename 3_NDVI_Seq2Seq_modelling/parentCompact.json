@@ -1,0 +1,191 @@
+{
+  "protocolVersion": 3,
+  "reconstructionSourceSha256": "85dafb75c35f66d41ee1c8c112794ed8a4185c5ca4a6161e45dd0c6c78378377",
+  "sourceMetadataSha256": {
+    "forecastingDatasetConfiguration.json": "7b7535705baf9c1a075bd6c8769f541f49ae7733980614435ffdea99ab2f641e",
+    "auxiliaryNormalization.json": "e70de39f416ac788de56ad7035835f1dad161e6eab9b41adb2d0245d795cb94f",
+    "modelFieldIndex.csv": "f89fcf4e4c09bc5c3b3fd8dbd9143e38a6da8c6848c180a7e19e0609a321369a",
+    "weeklyWeatherNormalized.parquet": "69a934b25cd4d72456182df5db25409938ea89a640f3e5954fe7cc722e459d10",
+    "staticInputsNormalized.parquet": "f5087573724cd81ef962ce12e0434b66846903cfe883b765c2f24237cdb04799",
+    "populationSummary.csv": "701124724ff36f63f0ac05cbbd7991d265974228cb198414cf89ceb42f35bc5a"
+  },
+  "sourceShardAggregateSha256": "f2a4916df265673cc2cced2569897db748de3c4a0d47eefaabd1c030544f14d9",
+  "assignmentSha256": "cc8ffcbd15c46c14fa8419c5c46eec40dbeca9beda01cf3a824becb691a1bcef",
+  "cropDomainMode": "retrospective",
+  "encoderBins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "decoderBins": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "experimentFeatures": {
+    "E1": [
+      "ndvi"
+    ],
+    "E2": [
+      "ndvi",
+      "utmEasting",
+      "utmNorthing",
+      "sowingDayOfYear"
+    ],
+    "E3": [
+      "ndvi",
+      "meanTemperature",
+      "precipitation",
+      "solarRadiation",
+      "photoperiodHours",
+      "cumulativePrecipitation",
+      "cumulativeGrowingDegreeDays",
+      "photothermalQuotient"
+    ],
+    "E4": [
+      "ndvi",
+      "utmEasting",
+      "utmNorthing",
+      "sowingDayOfYear",
+      "meanTemperature",
+      "precipitation",
+      "solarRadiation",
+      "photoperiodHours",
+      "cumulativePrecipitation",
+      "cumulativeGrowingDegreeDays",
+      "photothermalQuotient"
+    ]
+  },
+  "weatherPredictors": [
+    "meanTemperature",
+    "precipitation",
+    "solarRadiation",
+    "photoperiodHours",
+    "cumulativePrecipitation",
+    "cumulativeGrowingDegreeDays",
+    "photothermalQuotient"
+  ],
+  "staticDescriptors": [
+    "utmEasting",
+    "utmNorthing",
+    "sowingDayOfYear"
+  ],
+  "flatOrdering": "NDVI bins 0\u20138, static features if applicable, weather row-major by bin then feature",
+  "targetReconstruction": {
+    "partitions": [
+      "train",
+      "validation"
+    ],
+    "window": "jointBins0To20",
+    "internal": "linearAcrossBoundary",
+    "leading": "firstObservedValue",
+    "trailing": "lastObservedValue",
+    "encoderViews": [
+      "causalM3",
+      "jointDevelopment"
+    ],
+    "noObservedTarget": "excludeFromSupervision",
+    "maskMeaning": "filledPositions"
+  },
+  "normalization": "reuseUpstreamTrainFittedParameters",
+  "testReconstruction": false,
+  "arrayFiles": {
+    "train": [
+      "encoderCrossBoundaryMask.npy",
+      "encoderJointMask.npy",
+      "encoderObserved.npy",
+      "fieldIndex.npy",
+      "isReconstructed.npy",
+      "isSupervisedEligible.npy",
+      "isTargetLeadingFill.npy",
+      "isTargetTrailingFill.npy",
+      "jointLeadingMask.npy",
+      "jointTrailingMask.npy",
+      "ndviEncoder.npy",
+      "ndviEncoderJoint.npy",
+      "pixelId.npy",
+      "static.npy",
+      "targetObserved.npy",
+      "targetObservedMask.npy",
+      "targetReconstructed.npy",
+      "targetReconstructedMask.npy",
+      "targetUnfiltered.npy",
+      "targetUnfilteredMask.npy",
+      "weather.npy"
+    ],
+    "validation": [
+      "encoderCrossBoundaryMask.npy",
+      "encoderJointMask.npy",
+      "encoderObserved.npy",
+      "fieldIndex.npy",
+      "isReconstructed.npy",
+      "isSupervisedEligible.npy",
+      "isTargetLeadingFill.npy",
+      "isTargetTrailingFill.npy",
+      "jointLeadingMask.npy",
+      "jointTrailingMask.npy",
+      "ndviEncoder.npy",
+      "ndviEncoderJoint.npy",
+      "pixelId.npy",
+      "static.npy",
+      "targetObserved.npy",
+      "targetObservedMask.npy",
+      "targetReconstructed.npy",
+      "targetReconstructedMask.npy",
+      "targetUnfiltered.npy",
+      "targetUnfilteredMask.npy",
+      "weather.npy"
+    ],
+    "test": [
+      "encoderObserved.npy",
+      "fieldIndex.npy",
+      "isReconstructed.npy",
+      "isSupervisedEligible.npy",
+      "ndviEncoder.npy",
+      "pixelId.npy",
+      "static.npy",
+      "targetObserved.npy",
+      "targetObservedMask.npy",
+      "targetUnfiltered.npy",
+      "targetUnfilteredMask.npy",
+      "weather.npy"
+    ]
+  },
+  "partitionCounts": {
+    "train": 6117844,
+    "validation": 1589790,
+    "test": 4339664
+  },
+  "partitionPolicy": "temporalHoldout2026",
+  "partitionSeasons": {
+    "train": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "validation": [
+      2026
+    ],
+    "test": [
+      2024,
+      2025
+    ]
+  }
+}

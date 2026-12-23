@@ -1,3 +1,5 @@
+> **Historical documentation.** Numerical results below predate the post hoc Test restriction. Use the executed revision and its generated tables for the analytical population.
+
 # 3.2. Hyperparameter optimization
 
 [NDVI modelling overview](../README.md) · [Repository overview](../../README.md)

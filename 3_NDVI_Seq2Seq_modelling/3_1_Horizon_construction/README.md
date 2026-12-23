@@ -1,3 +1,13 @@
+## Revised analytical population
+
+After a post hoc review of sowing dates, the revised inventory contains 8,560 field-seasons. Of these, 8,318 support forecasts and 8,313 have observed decoder references. Forecast and supervised counts are 12,046,896 and 12,021,644 trajectories, respectively. The original study archive retains the excluded 2024 record. Training and validation arrays were verified against the original versions.
+
+[Revised NDVI evaluation](../3_4_Experiment_evaluation/README.md)
+
+---
+
+> **Historical documentation.** Numerical results below predate the post hoc Test restriction. Use the executed revision and its generated tables for the analytical population.
+
 # 3.1. Horizon and dataset construction
 
 [NDVI modelling overview](../README.md) · [Repository overview](../../README.md)
