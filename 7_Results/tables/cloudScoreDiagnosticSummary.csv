@@ -1,0 +1,11 @@
+season,qa60,fields,acquisitions,meanCloudyFraction,medianCloudyFraction,shareAcquisitionsCloudyAbove10pct,shareAcquisitionsCloudyAbove40pct
+2019,present,120,2321,0.027,0.0,0.0564,0.0276
+2020,present,120,2273,0.0244,0.0,0.0524,0.0233
+2021,present,120,2626,0.0169,0.0,0.0392,0.0156
+2022,absent,120,2976,0.0191,0.0,0.0413,0.0175
+2023,absent,120,2390,0.0322,0.0,0.0699,0.0301
+2024,present,120,2123,0.0222,0.0,0.0499,0.0212
+2025,present,120,3222,0.0308,0.0,0.0692,0.0286
+2026,present,120,1727,0.0433,0.0,0.1054,0.0388
+QA60 absent,absent,240,5366,0.0249,0.0,0.054,0.0231
+QA60 present,present,720,14292,0.0268,0.0,0.0605,0.0253

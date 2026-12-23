@@ -224,3 +224,103 @@ def plotPixelTemporalFiltering(table, fieldId, pixelId, outputPath=None):
         outputPath.parent.mkdir(parents=True, exist_ok=True)
         figure.savefig(outputPath, dpi=300, bbox_inches='tight')
     return figure, axis
+
+def cloudScoreContaminationTable(fields, dailyNdviDirectory, earthEngineProject,
+                                 fieldsPerSeason=None, randomSeed=42, clearThreshold=0.60,
+                                 workers=8, qa60MaskedSeasons=(2022, 2023)):
+    """Fraction of cloudy field pixels by Cloud Score+ (cs_cdf < clearThreshold) in the
+    daily NDVI acquisitions already retained by the pipeline. Returns (detail, summary).
+
+    Field geometries follow the acquisition path (parseGeoJson + ee.Geometry) and the
+    same-day selection keeps the clearest tile, as the retrospective filter does.
+    No Parquet file is written or changed.
+    """
+    import sys
+    import time
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    import ee
+    from .fieldGeometries import parseGeoJson
+
+    ee.Initialize(project=earthEngineProject)
+    cloudScore = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED').select('cs_cdf')
+
+    inventory = fields[['fieldId', 'sowingDate', 'polygonGeoJson']].copy()
+    inventory['fieldId'] = inventory['fieldId'].astype(str)
+    inventory['season'] = pd.to_datetime(inventory['sowingDate']).dt.year
+    inventory = inventory[[getDailyNdviPolygonParquetPath(f, dailyNdviDirectory).is_file()
+                           for f in inventory['fieldId']]]
+    if fieldsPerSeason is not None:
+        inventory = inventory.groupby('season', group_keys=False).apply(
+            lambda g: g.sample(min(fieldsPerSeason, len(g)), random_state=randomSeed))
+    print(f'{len(inventory)} field-seasons evaluated', file=sys.stderr)
+
+    def contaminationOfField(row):
+        base = {'fieldId': row.fieldId, 'season': row.season}
+        try:
+            daily = pd.read_parquet(getDailyNdviPolygonParquetPath(row.fieldId, dailyNdviDirectory),
+                                    columns=['date'])
+            dates = sorted(pd.to_datetime(daily['date']).dt.strftime('%Y-%m-%d').unique())
+            geometry = ee.Geometry(parseGeoJson(row.polygonGeoJson))
+
+            def perDate(d):
+                d = ee.String(d)
+                images = cloudScore.filterBounds(geometry).filterDate(ee.Date(d), ee.Date(d).advance(1, 'day'))
+                image = images.max()
+                stats = (image.lt(clearThreshold).rename('cloudy')
+                         .addBands(image.mask().rename('valid'))
+                         .reduceRegion(ee.Reducer.mean(), geometry, 20, maxPixels=1e8))
+                empty = ee.Dictionary({'cloudy': None, 'valid': None, 'noCloudScore': 1})
+                return ee.Feature(None, ee.Dictionary(
+                    ee.Algorithms.If(images.size().gt(0), stats, empty))).set('date', d)
+
+            for attempt in range(4):
+                try:
+                    result = ee.FeatureCollection(ee.List(dates).map(perDate)).getInfo()
+                    break
+                except Exception:
+                    if attempt == 3:
+                        raise
+                    time.sleep(5 * (attempt + 1))
+            return [dict(base, date=f['properties'].get('date'),
+                         cloudyFraction=f['properties'].get('cloudy'),
+                         validFraction=f['properties'].get('valid'),
+                         noCloudScore=f['properties'].get('noCloudScore'), error=None)
+                    for f in result['features']]
+        except Exception as exc:
+            return [dict(base, date=None, cloudyFraction=None, validFraction=None,
+                         noCloudScore=None, error=str(exc)[:120])]
+
+    rows, done = [], 0
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        futures = [executor.submit(contaminationOfField, row) for row in inventory.itertuples()]
+        for future in as_completed(futures):
+            rows.extend(future.result())
+            done += 1
+            if done % 50 == 0 or done == len(futures):
+                print(f'{done}/{len(futures)} fields', file=sys.stderr)
+
+    detail = pd.DataFrame(rows)
+    valid = detail.dropna(subset=['cloudyFraction']).copy()
+    valid['qa60'] = valid['season'].map(lambda s: 'absent' if s in qa60MaskedSeasons else 'present')
+
+    def summarize(group):
+        return pd.Series({
+            'fields': group['fieldId'].nunique(),
+            'acquisitions': len(group),
+            'meanCloudyFraction': round(group['cloudyFraction'].mean(), 4),
+            'medianCloudyFraction': round(group['cloudyFraction'].median(), 4),
+            'shareAcquisitionsCloudyAbove10pct': round((group['cloudyFraction'] > 0.10).mean(), 4),
+            'shareAcquisitionsCloudyAbove40pct': round((group['cloudyFraction'] > 0.40).mean(), 4),
+        })
+
+    bySeason = valid.groupby('season').apply(summarize)
+    bySeason.insert(0, 'qa60', ['absent' if s in qa60MaskedSeasons else 'present' for s in bySeason.index])
+    byGroup = valid.groupby('qa60').apply(summarize)
+    byGroup.insert(0, 'qa60', byGroup.index)
+    byGroup.index = [f'QA60 {k}' for k in byGroup.index]
+    summary = pd.concat([bySeason, byGroup])
+    summary.index.name = 'season'
+    print('fields with errors:', int(detail['error'].notna().sum()),
+          '| acquisitions without Cloud Score+ image:', int(detail['noCloudScore'].fillna(0).sum()),
+          file=sys.stderr)
+    return detail, summary
