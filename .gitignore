@@ -59,7 +59,7 @@ service-account*.json
 backup_*/
 *.bak
 *.log
-*:Zone.Identifier
+*Zone.Identifier
 .DS_Store
 Thumbs.db
 
